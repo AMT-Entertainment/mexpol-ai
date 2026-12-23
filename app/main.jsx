@@ -15,7 +15,7 @@ function VaultGate(){
 function Shell(){
  const {state,t,call,page,navigate}=useApp()
  const [menu,M]=useState(false)
- return <><header><Brand/><div className="row"><Button label={state.open?'lock':'unlock'} only icon={state.open?LockOpen:Lock} onClick={()=>state.open?call('lock'):navigate('settings')}/><Button label="menu" icon={Menu} onClick={()=>M(!menu)}/></div></header>
+ return <><header><Brand/><div id="centerbar"/><div className="row"><Button label={state.open?'lock':'unlock'} only icon={state.open?LockOpen:Lock} onClick={()=>state.open?call('lock'):navigate('settings')}/><Button label="menu" icon={Menu} onClick={()=>M(!menu)}/></div></header>
  {menu&&<Modal close={()=>M(false)}><div className="stack">{['home','machines','knowledge','settings'].map(x=><Button key={x} label={x} onClick={()=>{M(false);navigate(x)}}/>)}</div></Modal>}
  <ErrorBox/>{page==='home'?<Home/>:<main><Button label="home" onClick={()=>navigate('home')}/><h1>{t(page)}</h1>{page==='settings'&&<><Providers/><Roles/><VoiceSettings/></>}</main>}</>
 }
@@ -29,7 +29,7 @@ function App(){
  useEffect(()=>{if(state?.open){const id=setInterval(refresh,2000);return ()=>clearInterval(id)}},[state?.open])
  if(!state)return null
  const {p,step,open}=state,t=(...a)=>translate(p.lang,...a)
- document.documentElement.lang=p.lang;document.documentElement.dataset.theme=p.theme
+ document.documentElement.lang=p.lang;document.documentElement.dataset.theme=p.theme;document.documentElement.dataset.motion=p.motion||'full'
  const setup=d=>call('setup',{step,...d}),set=d=>call('settings',d)
  const admin=x=>!['home','machines'].includes(x)
  function navigate(x){setError('');if(admin(x)&&!open)return D(x);if(admin(page)&&!admin(x)&&p.leave)call('lock');G(x)}

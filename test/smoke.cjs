@@ -25,6 +25,8 @@ const {_electron}=require('playwright-core'),fs=require('fs'),os=require('os'),p
  })
  assert.equal(result,'531 rpm')
  await w.reload()
+ await w.locator('.entry textarea').waitFor()
+ if(process.env.SHOT)await w.screenshot({path:'/tmp/mexidle.png',scale:'css'})
  await w.locator('.entry textarea').fill('TUB max rpm')
  await w.locator('.entry textarea').press('Enter')
  await w.getByText('4500 rpm',{exact:true}).waitFor()
