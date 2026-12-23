@@ -421,5 +421,19 @@
   "continue": "Zapisz i kontynuuj",
   "value": "Wartość",
   "updated": "Dane zaktualizowane",
-  "questionAgain": "Użyj tych danych"
+  "questionAgain": "Użyj tych danych",
+  "photoText": "Tekst ze zdjęcia",
+  "camera": "Aparat",
+  "capture": "Zrób zdjęcie",
+  "cameraError": "Zezwól na aparat w ustawieniach lub wybierz plik.",
+  "crop": "Przytnij",
+  "blur": "Rozmyj",
+  "privacyPhoto": "Zaznacz obszar na zdjęciu. Przytnij lub rozmyj twarze i poufne dane. Sprawdź odczyt na oryginale.",
+  "analyze": "Analizuj zdjęcie",
+  "scanning": "Odczytywanie zdjęcia…",
+  "undo": "Cofnij",
+  "width": "Szerokość",
+  "height": "Wysokość",
+  "left": "Od lewej",
+  "top": "Od góry"
 }

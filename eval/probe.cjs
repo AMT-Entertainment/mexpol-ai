@@ -1,5 +1,15 @@
 const {llm}=require('../core/llm.cjs')
 module.exports=async(s,mode)=>{
+ if(mode==='image'){
+ const c=require('@napi-rs/canvas').createCanvas(800,320),ctx=c.getContext('2d')
+ ctx.fillStyle='white';ctx.fillRect(0,0,800,320);ctx.fillStyle='black';ctx.font='64px Arial'
+ ctx.fillText('DEMO AX 42',100,140)
+ s.p.roles.vision=s.p.roles.agent;s.save=()=>{};s.p.history=false
+ const r=await require('../core/vision.cjs').inspect(s,{question:'Read this label',image:c.toDataURL('image/png'),allowed:['groq']})
+ console.log(r.turn.answer.answer_short.slice(0,100),r.findings.length)
+ require('node:assert').match(r.turn.answer.answer_short,/42/)
+ return
+ }
  if(mode==='manual'){
  const {extract,blank}=require('../core/extract.cjs')
  const {PDFDocument}=require('pdf-lib')

@@ -87,3 +87,10 @@ input[type=range]{accent-color:var(--accent);cursor:pointer}
 .cursor{position:fixed;top:0;left:0;z-index:6;pointer-events:none;color:var(--accent);opacity:0;transition:opacity .15s,transform .38s cubic-bezier(.15,.82,.22,1.08);filter:drop-shadow(0 3px 8px #2760e945)}.cursor b{display:block;color:white;background:#2056e5;padding:6px 12px;border-radius:4px 14px 14px;margin:-4px 0 0 20px;font-size:.81rem}
 .sticky{position:sticky;top:0;z-index:3}.pdfPage{max-width:78vw;max-height:76vh}
 .ring{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:radial-gradient(closest-side,var(--panel) 79%,transparent 80%),conic-gradient(var(--accent) var(--value),var(--line) 0)}
+.scan,.photoEdit{position:relative;max-width:100%;width:fit-content;margin:auto;overflow:hidden;border-radius:20px;isolation:isolate}.scan img,.photoEdit img,video{max-width:100%;max-height:42vh;display:block}.photoEdit{touch-action:none;cursor:crosshair}.photoEdit i{position:absolute;border:2px dashed white;box-shadow:0 0 0 1px #163869,0 0 0 1000px #0f1d4055;pointer-events:none}
+.scan:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(transparent 62%,#091c4c40)}
+.scanning img{transform:scale(1.02)}.scanning:before{content:'';position:absolute;inset:0;z-index:1;background:radial-gradient(#9bdaff 1px,transparent 1.5px) 0 0 / 12px 12px;animation:breathe 1s infinite alternate}
+.laser{position:absolute;inset:0;z-index:2;border-top:3px solid #6bddff;filter:drop-shadow(0 0 7px #007bff);background:linear-gradient(#00aeff40,transparent 21%);animation:sweep 2.2s ease-in-out infinite}
+@keyframes sweep{from{transform:translateY(-8%)}to{transform:translateY(102%)}}
+.detect{position:absolute;padding:0;min-height:0;border:2px solid #50d7ff;background:#129aff14;border-radius:5px;animation:snap var(--spring);box-shadow:0 0 8px #007bff77}.detect:hover{background:#129aff30}.detect span{position:absolute;top:0;left:0;padding:4px 8px;font-size:.82rem;background:#133f9d;color:white;border-radius:0 0 8px;white-space:nowrap}
+@keyframes snap{from{opacity:0;transform:scale(1.12)}}.entry .ghost{padding-inline:15px}.entry{gap:4px}

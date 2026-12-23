@@ -1,3 +1,4 @@
+import {Scan} from './photo'
 import React,{useEffect,useRef,useState} from 'react'
 import {ArrowLeft,Plus,FileText,Check,Factory,Trash,MousePointer2,Mic,Lock,Download,Edit3,Settings2} from 'lucide-react'
 import {Button,Intro,Modal,useApp} from './ui'
@@ -138,7 +139,7 @@ export function Editor({initial,close,readOnly=false,after,review}){
  {allow&&<Consent roles={['extractor','vision','embeddings']} close={()=>C(false)} proceed={start}/>}
  {form&&<>
  {busy&&<div className="spread note sticky"><Type text={info}/><Button label="stop" onClick={()=>call('cancel')}/></div>}
- {scan&&<div className="scan"><img src={scan}/></div>}
+ {scan&&<Scan image={scan} busy/>}
  {edit?<><div className="grid">{['name','manufacturer','type','aliases','notes'].map(k=><Field key={k} label={k==='type'?'typeName':k} value={Array.isArray(m[k])?m[k].join(','):m[k]} on={v=>change({[k]:Array.isArray(m[k])?v.split(','):v})}/>)}</div>
  <Field label="allUnknown" type="checkbox" value={all} on={H}/></>:<p>{m.manufacturer} · {m.type} {m.notes.join(' ')}</p>}
  {Object.entries(groups).map(([k,fields])=><section className="stack" key={k}><h2>{t(k)}</h2><div className="grid fields">{fields.map(field=><FieldCard key={field} k={field} edit={edit} f={m.fields[field]} all={all} update={(d,bulk)=>update(field,d,bulk)}/>)}</div></section>)}

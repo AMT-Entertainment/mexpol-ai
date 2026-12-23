@@ -61,6 +61,13 @@ const {_electron}=require('playwright-core'),fs=require('fs'),os=require('os'),p
  await w.locator('dialog input[type=number]').fill('123')
  await w.getByRole('button',{name:'Speichern und fortfahren'}).click()
  await w.getByText('123 mm',{exact:true}).waitFor()
+ await w.getByRole('button',{name:'Foto anhängen'}).click()
+ const c=require('@napi-rs/canvas').createCanvas(480,240)
+ const context=c.getContext('2d');context.fillStyle='#eee';context.fillRect(0,0,480,240)
+ await w.locator('dialog input[type=file]').setInputFiles({name:'fixture.png',mimeType:'image/png',buffer:c.toBuffer('image/png')})
+ await w.getByRole('button',{name:'Zuschneiden'}).click()
+ await w.waitForFunction(()=>document.querySelector('.photoEdit img')?.naturalWidth===384)
+ await w.keyboard.press('Escape')
  console.log('Electron smoke OK')
  }finally{await app.close();fs.rmSync(dir,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exitCode=1})

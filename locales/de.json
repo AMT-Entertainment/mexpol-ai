@@ -421,5 +421,19 @@
   "continue": "Speichern und fortfahren",
   "value": "Wert",
   "updated": "Eintrag aktualisiert",
-  "questionAgain": "Angaben übernehmen"
+  "questionAgain": "Angaben übernehmen",
+  "photoText": "Bildabschrift",
+  "camera": "Kamera",
+  "capture": "Aufnehmen",
+  "cameraError": "Kamerazugriff in Systemeinstellungen erlauben oder Datei wählen.",
+  "crop": "Zuschneiden",
+  "blur": "Unkenntlich machen",
+  "privacyPhoto": "Bereich im Bild aufziehen. Gesichter und vertrauliche Details zuschneiden oder verwischen. Angaben am Original prüfen.",
+  "analyze": "Bild analysieren",
+  "scanning": "Bild wird gelesen…",
+  "undo": "Rückgängig",
+  "width": "Breite",
+  "height": "Höhe",
+  "left": "Links",
+  "top": "Oben"
 }

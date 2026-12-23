@@ -1,7 +1,7 @@
 const {Store,check,defaults,write}=require('./store.cjs')
 const {Vault}=require('./vault.cjs')
 const providers=require('./providers.cjs'),{roles,list}=require('./models.cjs')
-const modules=[providers,require('./data.cjs'),require('./agent.cjs'),require('./voice.cjs'),require('./ratings.cjs'),require('./settings.cjs'),require('./transfer.cjs'),require('./extract.cjs'),require('./knowledge.cjs'),require('./continuation.cjs')]
+const modules=[providers,require('./data.cjs'),require('./agent.cjs'),require('./voice.cjs'),require('./ratings.cjs'),require('./settings.cjs'),require('./transfer.cjs'),require('./extract.cjs'),require('./knowledge.cjs'),require('./continuation.cjs'),require('./vision.cjs')]
 function profile(){return {...defaults,providers:[],roles:{},efforts:{},presets:[],local:false,restricted:false,retries:1}}
 class Application extends Store{
  init(){

@@ -421,5 +421,19 @@
   "continue": "Save and continue",
   "value": "Value",
   "updated": "Record updated",
-  "questionAgain": "Use these details"
+  "questionAgain": "Use these details",
+  "photoText": "Image transcription",
+  "camera": "Camera",
+  "capture": "Capture",
+  "cameraError": "Allow camera access in system settings or select a file.",
+  "crop": "Crop",
+  "blur": "Blur",
+  "privacyPhoto": "Drag on the image to select a region. Crop or blur faces and confidential details before sending. Verify all readings against the original.",
+  "analyze": "Analyze image",
+  "scanning": "Reading image…",
+  "undo": "Undo",
+  "width": "Width",
+  "height": "Height",
+  "left": "Left",
+  "top": "Top"
 }

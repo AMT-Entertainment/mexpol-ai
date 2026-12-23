@@ -4,6 +4,7 @@ import {Button,Modal,useApp} from './ui'
 import {Field} from './providers'
 import {Consent,Editor} from './machines'
 import {Drop} from './transfer'
+import {Scan} from './photo'
 import {Type} from './motion'
 function Scope({value,on,all=false}){
  const {t,state:{machines}}=useApp()
@@ -73,7 +74,7 @@ export function FileManager({machine='',after}){
  {meta.id&&<div className="row"><Button label="save" onClick={async()=>{if(await call('fileMeta',meta))M({...meta,id:undefined})}}/><Button label="cancel" onClick={()=>M({...meta,id:undefined})}/>{meta.hash&&<Button label="reindex" onClick={()=>C('reindex')}/>}</div>}
  <Button className="primary" disabled={busy||!files.length} label={meta.id?'replace':'addFiles'} onClick={()=>C('add')}/>
  {busy&&<div className="row">{t('index')} {progress}<Button label="stop" onClick={()=>call('cancel')}/></div>}
- {scan&&<div className="scan"><img src={scan}/></div>}
+ {scan&&<Scan image={scan} busy/>}
  {consent&&<Consent roles={['vision','embeddings']} close={()=>C(false)} proceed={add}/>}
  </div>
  <input placeholder={t('search')} value={query} onChange={e=>Q(e.target.value)}/>
