@@ -70,6 +70,10 @@ jobs:
             [[ ${#files[@]} == 1 && -s "${files[0]}" && "${files[0]}" == *"$VERSION"* ]]
           done
           [[ "$(sha256sum *.dmg | cut -d' ' -f1)" == "$DMG_SHA" ]]
+          # GitHub replaces spaces with dots on upload. Hash the final filenames.
+          for file in *.exe *.AppImage *.deb; do
+            if [[ "$file" == *" "* ]]; then mv -- "$file" "${file// /.}"; fi
+          done
           sha256sum *.dmg *.exe *.deb *.AppImage > SHA256SUMS.txt
           gh release upload "$tag" *.exe *.AppImage *.deb SHA256SUMS.txt --clobber
           gh release edit "$tag" --draft=false --latest
