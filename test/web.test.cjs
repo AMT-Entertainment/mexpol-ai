@@ -88,3 +88,65 @@ test('model can provide a standalone anonymous function for the code tool', asyn
   const answer = await converse(s, { question: 'Use code to solve this example' })
   assert.equal(answer.headline, '42')
 })
+function chainFixture() {
+  const s = fixture()
+  Object.defineProperty(s, 'db', { value: { machines: [], materials: [], files: [] } })
+  s.p.efforts = {}
+  s.p.retries = 0
+  return s
+}
+test('catalog then calculator skips network', async () => {
+  const a = await converse(chainFixture(), {
+    question: 'Check the database for TUS 325 maximum spindle speed then calculate half of it.',
+  })
+  assert.equal(a.headline, '1100 rpm')
+  assert.deepEqual(
+    a.trace.map((x) => x.name),
+    ['search_knowledge', 'catalog_lookup', 'calculate'],
+  )
+})
+test('missing local data uses public evidence and deterministic calculator', async (t) => {
+  const s = chainFixture()
+  let calls = 0
+  t.mock.method(global, 'fetch', async (url, { body }) => {
+    const b = JSON.parse(body)
+    calls++
+    if (b.tools) {
+      assert.equal(b.messages[1].content, 'tower height')
+      return Response.json({
+        choices: [
+          {
+            message: {
+              content: 'Height 330 m',
+              executed_tools: [
+                { type: 'browser.open', search_results: { results: [{ url: 'https://tower.example/' }] } },
+              ],
+            },
+          },
+        ],
+      })
+    }
+    return Response.json({
+      choices: [
+        {
+          message: {
+            content: JSON.stringify(
+              calls === 1
+                ? { action: 'web', query: 'tower height' }
+                : { action: 'calculate', expression: 'v1 * v2', unit: 'm' },
+            ),
+          },
+        },
+      ],
+    })
+  })
+  const a = await converse(s, {
+    question: 'Check database for tower height then search online if missing and multiply by 3',
+  })
+  assert.equal(a.headline, '990 m')
+  assert.equal(a.sources[0].url, 'https://tower.example/')
+  assert.deepEqual(
+    a.trace.map((x) => x.name),
+    ['search_knowledge', 'web_search', 'calculate'],
+  )
+})

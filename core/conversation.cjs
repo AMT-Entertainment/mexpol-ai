@@ -175,9 +175,17 @@ async function classify(s, key, q, history, normalized, photo) {
   if (['browser_search', 'web_search', 'search_web'].includes(route?.intent)) route.intent = 'web'
   if (route?.intent === 'run_code') route.intent = 'code'
   check(
-    [...(photo ? ['photo'] : []), 'chat', 'machine', 'drawing', 'math', 'formula', 'web', 'code'].includes(
-      route?.intent,
-    ),
+    [
+      ...(photo ? ['photo'] : []),
+      'chat',
+      'machine',
+      'drawing',
+      'math',
+      'formula',
+      'web',
+      'code',
+      'chain',
+    ].includes(route?.intent),
     'unsupported',
   )
   const n = norm(q)
@@ -236,6 +244,9 @@ async function converse(s, d) {
     (d.parent && s.last?.id === d.parent ? [s.last] : [])
   const prev = turns.at(-1),
     expression = arithmetic(normalized)
+  const chain = require('./chain.cjs')
+  if (selected && !d.formula && !d.photo && !taskWords.test(n) && !hasDrawing(n) && chain.requested(n))
+    return chain.run(s, d, key, t, base)
   const browse = web.explicit(n)
   const script = /^javascript\s*:/i.test(q)
   if (!browse && !script && !d.formula && !hasDrawing(n) && !taskWords.test(n)) {
@@ -328,6 +339,7 @@ async function converse(s, d) {
     base.plan = key
   }
   const fmt = (v) => v.toLocaleString(s.p.lang, { maximumFractionDigits: 8, useGrouping: false })
+  if (route.intent === 'chain') return chain.run(s, d, key, t, base)
   if (route.intent === 'web') {
     const query = q.trim()
     if (
