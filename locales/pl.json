@@ -536,5 +536,10 @@
   "howChat": "Mexpol rozróżnia rozmowę, obliczenia, rysunki i dane maszyn. AI może się mylić. Sprawdź instrukcję oraz źródła i kroki, aby zobaczyć wartości, wzory i limity. Maszyny przykładowe są fikcyjne.",
   "identityReply": "Jestem Mexpol AI, asystentem w oprogramowaniu Mexpol AI firmy Mexpol. Odpowiadam na pytania o maszyny Mexpol.",
   "describePhoto": "Co widzisz na tym zdjęciu?",
-  "photoCheck": "Analiza obrazu przez AI · Sprawdź szczegóły na zdjęciu"
+  "photoCheck": "Analiza obrazu przez AI · Sprawdź szczegóły na zdjęciu",
+  "photoActive": "Zdjęcie aktywne · Kolejne pytania użyją tego zdjęcia",
+  "photoReuse": "Przy kolejnych pytaniach w tym czacie zdjęcie może zostać ponownie wysłane do wskazanego dostawcy. Usuń je nad polem wiadomości, aby zakończyć.",
+  "detach": "Usuń zdjęcie z kontekstu",
+  "catalogNote": "Dane katalogowe. Sprawdź wersję maszyny.",
+  "catalogMissing": "Nie mam potwierdzonych danych katalogowych. Podaj jeden model i jeden parametr."
 }

@@ -296,6 +296,7 @@ export function Home({ historyOpen = false }) {
     inFlight = useRef(false)
   function select(rows) {
     if (rows) {
+      I()
       L(rows)
       Fresh('')
       D(false)
@@ -423,6 +424,19 @@ export function Home({ historyOpen = false }) {
         machine: machine || turn?.answer.machine,
         chat: turn?.chat,
         parent: turn?.id,
+        photo:
+          scan && !formula && !option
+            ? {
+                image: scan.image,
+                allowed: scan.allowed,
+                model: scan.model,
+                context: turns
+                  .slice(turns.indexOf(scan.turn))
+                  .filter((x) => x.answer.basis === 'photo')
+                  .slice(-2)
+                  .map((x) => [x.question.slice(0, 200), x.answer.headline.slice(0, 400)]),
+              }
+            : undefined,
         resolved,
       })
       if (r) {
@@ -592,6 +606,19 @@ export function Home({ historyOpen = false }) {
         </div>
       )}
       <div className="dock">
+        {scan && (
+          <div className="row">
+            <img
+              alt=""
+              src={scan.image}
+              style={{ width: 36, height: 36, objectFit: 'cover', borderRadius: 5 }}
+            />
+            <small>{t('photoActive')}</small>
+            <button type="button" aria-label={t('detach')} title={t('detach')} onClick={() => I()}>
+              ×
+            </button>
+          </div>
+        )}
         <div className="live" aria-live="polite">
           {mic.phase ? (
             <>

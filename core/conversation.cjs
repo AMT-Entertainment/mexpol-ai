@@ -7,7 +7,11 @@ const { formulas } = require('./formulas.cjs')
 const drawings = require('./drawings.cjs')
 
 function social(n) {
-  if (/^(who are you|what s your name|what is your name|who made you|what is mexpol ai|what software are you running in|introduce yourself|wer bist du|wie heisst du|wer hat dich entwickelt|was ist mexpol ai|stell dich vor|kim jestes|jak sie nazywasz|kto cie stworzyl|czym jest mexpol ai|przedstaw sie)$/.test(n))
+  if (
+    /^(who are you|what s your name|what is your name|who made you|what is mexpol ai|what software are you running in|introduce yourself|wer bist du|wie heisst du|wer hat dich entwickelt|was ist mexpol ai|stell dich vor|kim jestes|jak sie nazywasz|kto cie stworzyl|czym jest mexpol ai|przedstaw sie)$/.test(
+      n,
+    )
+  )
     return 'identityReply'
   if (
     /^(?:(?:hi|hello|hallo|hey|ok|okay|ein|einmal|just|nur|a|das ist ein|this is a|to jest|mikrofon|mic|microphone|voice|audio|sound|kurzer) )*(?:test(?:ing|en|owy|uje)?|probe|check|can you hear me|horst du mich|kannst du mich horen|slyszysz mnie|czy mnie slyszysz)(?: (?:\d+|one|two|three|eins|zwei|drei|raz|dwa|trzy|test|ok|mikrofon))*$/.test(
@@ -23,12 +27,7 @@ function social(n) {
     return 'greeting'
   if (/^(thanks|thank you|danke|vielen dank|dzieki|dziekuje)( very much| sehr| schon| bardzo)?$/.test(n))
     return 'thankReply'
-  if (
-    /^(help|hilfe|pomoc|what can you do|was kannst du|co potrafisz)$/.test(
-      n,
-    )
-  )
-    return 'helpReply'
+  if (/^(help|hilfe|pomoc|what can you do|was kannst du|co potrafisz)$/.test(n)) return 'helpReply'
 }
 const hasDrawing = (n) =>
   /\b(drawings?|blueprints?|schematics?|zeichnung\w*|schaltplan\w*|bauplan\w*|rysun(?:ek|k\w*)|schemat\w*)\b/.test(
@@ -154,18 +153,28 @@ function localIntent(n, q, hasContext) {
     return 'machine'
   return 'chat'
 }
-async function classify(s, key, q, history, normalized) {
+async function classify(s, key, q, history, normalized, photo) {
   const r = await llm(
     s,
     'agent',
     [
-      { role: 'system', content: prompt('intent') },
+      {
+        role: 'system',
+        content:
+          prompt('intent') +
+          (photo
+            ? '\nAn image is active. Use additional intent "photo" for any question about its contents, including implicit references to depicted objects. Do not answer visual questions yourself.'
+            : ''),
+      },
       { role: 'user', content: JSON.stringify({ language: s.p.lang, history, question: q }) },
     ],
     { key, max: 1050 },
   )
   const route = parse(r.message.content)
-  check(['chat', 'machine', 'drawing', 'math', 'formula'].includes(route?.intent), 'unsupported')
+  check(
+    [...(photo ? ['photo'] : []), 'chat', 'machine', 'drawing', 'math', 'formula'].includes(route?.intent),
+    'unsupported',
+  )
   const n = norm(q)
   if (route.intent === 'chat') {
     check(
@@ -222,6 +231,24 @@ async function converse(s, d) {
     (d.parent && s.last?.id === d.parent ? [s.last] : [])
   const prev = turns.at(-1),
     expression = arithmetic(normalized)
+  if (!d.formula && !taskWords.test(n)) {
+    const spec = require('./catalog.cjs').lookup(q, s.p.lang, prev?.answer.catalog)
+    if (spec) {
+      s.emit({ type: 'plan', key: 'planLookup' })
+      if (spec.missing) return reply(t.catalogMissing, { basis: 'none', plan: 'planLookup' })
+      const text = [spec.model + ' · ' + spec.label, spec.display + ' ' + spec.unit].join(' · ').trim()
+      return reply(text, {
+        basis: 'knowledge_file',
+        catalog: spec,
+        plan: 'planLookup',
+        answer_short: t.catalogNote,
+        speak: text + '. ' + t.catalogNote,
+        sources: [{ file: 'Mexpol · ' + spec.model }],
+        details: [{ text: spec.url }],
+        trace: [{ name: 'catalog_lookup', args: { model: spec.model }, result: spec }],
+      })
+    }
+  }
   const previousTechnical = turns.findLast(
     (x) =>
       x.answer.machine &&
@@ -238,6 +265,14 @@ async function converse(s, d) {
   if (d.formula) route = { intent: 'formula' }
   else if (expression) route = { intent: 'math', expression }
   else if (Object.keys(d.resolved || {}).length) route = { intent: 'machine' }
+  else if (
+    d.photo &&
+    /\b(colou?r\w*|farbe\w*|farbig\w*|kolor\w*|bild|photo|picture|image|foto|zdjec\w*|foreground|background|hintergrund|vordergrund)\b/.test(
+      n,
+    ) &&
+    !taskWords.test(n)
+  )
+    route = { intent: 'photo' }
   else if (relative) route = { intent: 'machine' }
   else if (
     previousTechnical &&
@@ -247,15 +282,13 @@ async function converse(s, d) {
   )
     route = { intent: 'machine' }
   else if (selected) {
-    const history = turns
-      .slice(-3)
-      .map((x) => ({
-        question: x.question.slice(0, 240),
-        kind: x.answer.basis,
-        ...(x.answer.basis === 'chat' ? { reply: x.answer.headline.slice(0, 350) } : {}),
-      }))
+    const history = turns.slice(-3).map((x) => ({
+      question: x.question.slice(0, 240),
+      kind: x.answer.basis,
+      ...(x.answer.basis === 'chat' ? { reply: x.answer.headline.slice(0, 350) } : {}),
+    }))
     try {
-      route = await classify(s, key, q, history, normalized)
+      route = await classify(s, key, q, history, normalized, !!d.photo)
     } catch (e) {
       if (s.controller?.signal.aborted) throw e
       if (fallback === 'chat')
@@ -263,6 +296,8 @@ async function converse(s, d) {
     }
   }
   route ??= { intent: fallback, reply: t.helpReply }
+  if (route.intent === 'photo' && d.photo)
+    return require('./vision.cjs').inspect(s, { ...d.photo, question: q }, true)
   base.metrics = route.metrics || []
   if (route.intent === 'chat') return reply(route.reply.trim().slice(0, 2000))
   function announce(key) {

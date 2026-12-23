@@ -222,12 +222,70 @@ test('multilingual document search requires a verbatim quote and supported numbe
   assert(!(await ask()).answer.headline.includes('75'))
 })
 test('Mexpol identity is available without retrieval and in the agent prompts', async () => {
-  for (const [lang, question] of [['en','Who are you?'],['de','Wer bist du?'],['pl','Kim jesteś?']]) {
-    const a=await converse({p:{...profile(),lang},emit(){}},{question,machine:'tba'})
-    assert.equal(a.basis,'chat')
-    assert.match(a.headline,/Mexpol AI/)
-    assert.equal(a.trace.length,0)
+  for (const [lang, question] of [
+    ['en', 'Who are you?'],
+    ['de', 'Wer bist du?'],
+    ['pl', 'Kim jesteś?'],
+  ]) {
+    const a = await converse({ p: { ...profile(), lang }, emit() {} }, { question, machine: 'tba' })
+    assert.equal(a.basis, 'chat')
+    assert.match(a.headline, /Mexpol AI/)
+    assert.equal(a.trace.length, 0)
   }
-  for(const name of ['intent','agent.system','document.answer','drawings'])
-    assert.match(require('../core/llm.cjs').prompt(name),/Mexpol AI software by Mexpol/)
+  for (const name of ['intent', 'agent.system', 'document.answer', 'drawings'])
+    assert.match(require('../core/llm.cjs').prompt(name), /Mexpol AI software by Mexpol/)
+})
+test('catalog models do not borrow fictional TUB values or silently select a motor option', async (t) => {
+  const { s } = app(t)
+  await s.command('sample')
+  const first = await s.command('ask', { question: 'TUB 600 motor power' })
+  assert.equal(first.answer.catalog.display, '11 / 15')
+  const follow = await s.command('ask', { question: 'And the spindle bore?', chat: first.chat })
+  assert.equal(follow.answer.catalog.value, 80)
+  const unknown = await s.command('ask', { question: 'TUB 999 max rpm' })
+  assert.equal(unknown.answer.basis, 'none')
+  assert(!unknown.answer.sample)
+})
+test('photo follow-ups use the same approved vision destination without storing image bytes', async (t) => {
+  const { s } = app(t),
+    requests = []
+  const server = http.createServer(async (req, res) => {
+    let body = ''
+    for await (const chunk of req) body += chunk
+    requests.push(JSON.parse(body))
+    res.end(
+      JSON.stringify({
+        choices: [{ message: { content: JSON.stringify({ text: 'The tower looks brown.', findings: [] }) } }],
+      }),
+    )
+  })
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+  t.after(() => server.close())
+  s.p.providers = [
+    {
+      id: 'dev',
+      name: 'test',
+      enabled: true,
+      consent: true,
+      hosting: 'local',
+      url: 'http://127.0.0.1:' + server.address().port,
+      models: [{ id: 'one', vision: true }],
+      timeout: 3,
+    },
+  ]
+  s.p.roles.vision = 'dev:one'
+  const photo = {
+    image: 'data:image/jpeg;base64,AAAA',
+    allowed: ['dev'],
+    context: [['Describe this', 'A windmill']],
+  }
+  const answer = (await s.command('ask', { photo, question: 'What color is it?' })).answer
+  assert.equal(answer.basis, 'photo')
+  assert.equal(requests[0].messages[1].content[0].image_url.url, photo.image)
+  assert(!fs.readFileSync(s.file('state.json'), 'utf8').includes(photo.image))
+  await s.command('ask', { photo, question: 'Thank you' })
+  await assert.rejects(
+    s.command('ask', { photo: { ...photo, allowed: [] }, question: 'Welche Farbe hat die Mühle?' }),
+  )
+  assert.equal(requests.length, 1)
 })

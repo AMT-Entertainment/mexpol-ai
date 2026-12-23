@@ -55,3 +55,9 @@ To add a language, translate a complete locale JSON, extend locale validation an
 Machine records and chat history are shared within the device account. The PIN limits administrative actions. OCR, interpretation of tables, model routing, speech recognition and translations can fail. The document importer supports readable text and optional OCR. It will leave unsupported values blank. Uploaded drawings are rendered PDF or raster files. Export CAD drawings to one of the supported formats first.
 
 Review [Security](SECURITY.md), [Compliance](docs/COMPLIANCE.md), [Architecture](docs/ARCHITECTURE.md), [Formats](docs/FORMATS.md) and [Decisions](DECISIONS.md). There is no employee monitoring service. Before adding any such feature, obtain jurisdiction-specific employment and privacy review, including employee representative consultation requirements in Germany and Poland.
+
+### Photo follow-ups and Mexpol technical tables
+
+After analyzing a photo, leave its thumbnail active and ask another question by microphone or keyboard. The image is sent again for visual questions. Detach it with ×. For immediate voice submission, turn off transcript review in General settings.
+
+Ask for the full model designation, for example “Wie groß ist die Spindelbohrung der TUB 400?” Built-in published tables for TUS 325, TUB 400 and TUB 600 are static catalog references separate from sample and site records. Confirm the machine variant and options against its manual. Run `node eval/mexpol.cjs` to reproduce the [30 catalog checks](eval/mexpol-results.md).

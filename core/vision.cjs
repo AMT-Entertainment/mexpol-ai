@@ -21,7 +21,7 @@ function validate(raw) {
   }
   return { text, findings }
 }
-async function inspect(s, d) {
+async function inspect(s, d, followup = false) {
   const selected = list(s.p).find((x) => x.key === (s.p.restricted ? s.p.roles.agent : d.model))
   const key = selected?.vision ? selected.key : s.p.roles.vision
   check(key && list(s.p).some((x) => x.key === key && x.vision), 'needVision')
@@ -31,8 +31,10 @@ async function inspect(s, d) {
       /^data:image\/(png|jpeg|webp);base64,/.test(d.image),
   )
   check(Array.isArray(d.allowed) && typeof d.question === 'string' && d.question.length <= 3000)
-  s.controller?.abort()
-  s.controller = new AbortController()
+  if (!followup) {
+    s.controller?.abort()
+    s.controller = new AbortController()
+  }
   const t = require('../locales/' + s.p.lang + '.json')
   const question = d.question.trim() || t.describePhoto
   const result = await llm(
@@ -44,7 +46,18 @@ async function inspect(s, d) {
         role: 'user',
         content: [
           { type: 'image_url', image_url: { url: d.image } },
-          { type: 'text', text: question + '\nAnswer language: ' + s.p.lang },
+          {
+            type: 'text',
+            text:
+              (followup
+                ? 'Previous visual exchanges for resolving references only. Recheck the photo directly. ' +
+                  JSON.stringify(d.context || []).slice(0, 1500) +
+                  '\nCurrent question: '
+                : '') +
+              question +
+              '\nAnswer language: ' +
+              s.p.lang,
+          },
         ],
       },
     ],
@@ -65,6 +78,7 @@ async function inspect(s, d) {
     trace: [],
     metrics: [result.metrics],
   }
+  if (followup) return answer
   const turn = { id: crypto.randomUUID(), question, answer, at: Date.now() }
   s.last = turn
   s.record?.(turn, d)

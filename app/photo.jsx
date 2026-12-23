@@ -8,7 +8,10 @@ import { list } from '../core/models.cjs'
 export function Scan({ image, findings = [], busy = false }) {
   const { t } = useApp()
   function jump(e) {
-    e.currentTarget.closest('.center')?.nextElementSibling?.querySelector('.answer')?.scrollIntoView({ block: 'nearest' })
+    e.currentTarget
+      .closest('.center')
+      ?.nextElementSibling?.querySelector('.answer')
+      ?.scrollIntoView({ block: 'nearest' })
   }
   return (
     <div className="center">
@@ -162,7 +165,7 @@ export function Photo({ model, question, close, complete, chat }) {
       image: src,
       allowed: targets.map((x) => x.id),
     })
-    if (result) complete({ ...result, image: src })
+    if (result) complete({ ...result, image: src, model, allowed: targets.map((x) => x.id) })
     B(false)
   }
   return (
@@ -253,6 +256,7 @@ export function Photo({ model, question, close, complete, chat }) {
                 <strong>
                   {t('vision')} · {available.id}
                 </strong>
+                <small>{t('photoReuse')}</small>
                 {targets.map((x) => (
                   <Notice key={x.id} p={x} />
                 ))}

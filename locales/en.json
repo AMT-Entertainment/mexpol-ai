@@ -536,5 +536,10 @@
   "howChat": "Mexpol chooses between conversation, math, drawings and machine records. Your model may make mistakes. Check the original manual and open sources and steps to see the inputs, formulas and limits. Sample machines are fictional.",
   "identityReply": "I’m Mexpol AI. I run inside the Mexpol AI software by Mexpol, and I’m here to answer questions about Mexpol machines.",
   "describePhoto": "What can you see in this image?",
-  "photoCheck": "AI interpretation · Check details against the image"
+  "photoCheck": "AI interpretation · Check details against the image",
+  "photoActive": "Photo active · Follow-ups reuse this image",
+  "photoReuse": "For follow-up questions, this photo can be sent again to the listed provider in this chat. Remove it above the message box to stop.",
+  "detach": "Remove photo from context",
+  "catalogNote": "Catalog specification. Check the version on your machine.",
+  "catalogMissing": "I don’t have a confirmed catalog value for this request. Please specify one model and one specification."
 }

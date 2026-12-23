@@ -11,3 +11,7 @@ Short greetings, acknowledgements and direct arithmetic can run locally. For a n
 The optional [Xenova Whisper Tiny model](https://huggingface.co/Xenova/whisper-tiny) is listed as Apache-2.0. Downloading its weights connects to Hugging Face. Transcription then runs locally. Browser recognition and provider recognition require separate opt-in. The browser may send audio to its own service. Local-only mode disables them except for an explicitly local transcription provider. A browser recognition failure can fall back to installed offline weights. Microphone samples and chat photo pixels are held in memory. Transcripts and recognized text can enter history.
 
 History defaults to 30 days. Review cases, topic coverage, saved machine documents, import drafts and backups have separate lifetimes. Disable feedback and coverage separately if required. Deleting a record can leave its original for backup restoration. Wiping application data clears the owned storage, including drafts, local backups and downloaded voice files. Manage exported copies, scheduled external backups, provider copies and OS backups separately.
+
+## Photo follow-ups
+
+A photo remains in the current chat view's memory while its thumbnail is active. A spoken or typed visual follow-up can send the same image and up to two recent image exchanges back to the approved vision provider. Use the × next to the thumbnail to detach it. Starting a new chat, switching chats or leaving the chat view also clears active image context. Saved text history does not restore image pixels.

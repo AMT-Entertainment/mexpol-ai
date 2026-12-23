@@ -536,5 +536,10 @@
   "howChat": "Mexpol unterscheidet Gespräche, Rechnungen, Zeichnungen und Maschinendaten. Die KI kann Fehler machen. Prüfe das Originalhandbuch. Unter Quellen und Rechenweg findest du Eingaben, Formeln und Grenzen. Die Beispielmaschinen sind fiktiv.",
   "identityReply": "Ich bin Mexpol AI, der Assistent in der Software Mexpol AI von Mexpol. Ich beantworte Fragen zu Maschinen von Mexpol.",
   "describePhoto": "Was siehst du auf diesem Bild?",
-  "photoCheck": "KI-Bildanalyse · Details am Bild prüfen"
+  "photoCheck": "KI-Bildanalyse · Details am Bild prüfen",
+  "photoActive": "Foto aktiv · Rückfragen verwenden dieses Bild",
+  "photoReuse": "Bei Rückfragen kann das Foto in diesem Chat erneut an den angegebenen Anbieter gesendet werden. Entferne es über dem Eingabefeld, um das zu beenden.",
+  "detach": "Foto aus dem Kontext entfernen",
+  "catalogNote": "Katalogangabe. Prüfe die Ausführung deiner Maschine.",
+  "catalogMissing": "Dafür fehlt mir eine bestätigte Katalogangabe. Bitte nenne ein Modell und einen technischen Wert."
 }
