@@ -4,3 +4,10 @@ dist/
 .DS_Store
 *.log
 .env*
+/Mexpol Builder.app/
+/Installers/
+*.pem
+*.p12
+*.key
+*.mexpol
+/storage/

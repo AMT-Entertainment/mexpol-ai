@@ -61,3 +61,13 @@ Review [Security](SECURITY.md), [Compliance](docs/COMPLIANCE.md), [Architecture]
 After analyzing a photo, leave its thumbnail active and ask another question by microphone or keyboard. The image is sent again for visual questions. Detach it with ×. For immediate voice submission, turn off transcript review in General settings.
 
 Ask for the full model designation, for example “Wie groß ist die Spindelbohrung der TUB 400?” Built-in published tables for TUS 325, TUB 400 and TUB 600 are static catalog references separate from sample and site records. Confirm the machine variant and options against its manual. Run `node eval/mexpol.cjs` to reproduce the [30 catalog checks](eval/mexpol-results.md).
+
+## Mexpol Builder for macOS
+
+Double-click **Mexpol Builder.app** in the project folder. Keep it next to the launcher folder. After a fresh clone, run `bash launcher/make.sh` using Xcode command line tools. The launcher relies on Git, GitHub CLI authentication and SSH access to the private AMT-Entertainment/mexpol-ai repository.
+
+* **Sync with GitHub** previews changed files, commits all nonignored changes to main and pushes them. It can fast-forward a clean checkout. It stops on conflicting histories. Check the file list for private content before confirming.
+* **Build all platforms** syncs first, then dispatches the desktop workflow on GitHub Actions. Each new run uses its run number as the patch version. A retry of the same run keeps its version. The GitHub account’s Actions usage limits and charges apply.
+* **Download latest successful build** saves the last complete set under Installers in this project and opens Finder. The build status link opens the private Actions page. GitHub artifacts expire according to repository retention settings.
+
+The workflow produces Apple Silicon and Intel DMGs, Windows x64 NSIS setup with an installed uninstaller, and Linux x64 AppImage and Debian packages. Windows removal is available through Installed apps. These are private test artifacts without publisher certificates or Apple notarization. They are not published as public releases.
