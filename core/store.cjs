@@ -50,7 +50,7 @@ class Store{
  case 'unlock':this.verify(d.pin);this.touch();return
  case 'enroll':check(!this.auth.pin);return this.enroll(d.pin)
  case 'recover':this.verify(d.code,'recovery');return this.enroll(d.pin)
- case 'reset':check(d.phrase==='RESET MEXPOL');await this.reset?.();this.lock();this.db.p={...defaults};this.db.step=0;this.save();this.auth={fail:0};this.credential();return
+ case 'reset':check(d.phrase==='RESET MEXPOL');await this.reset?.();this.lock();this.db.p={...defaults};this.db.step=0;this.init?.();this.save();this.auth={fail:0};this.credential();return
  case 'setup':
  check(this.db.step<13&&[0,1,2].includes(d.step))
  if(this.auth.pin)this.guard()

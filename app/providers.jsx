@@ -11,8 +11,8 @@ export function Field({label,value,on,options,type='text',children,...props}){
 export function Notice({p}){const {t}=useApp();let host=p.url;try{host=new URL(p.url).host}catch{}
  return <div className="note">{t('sendTo',{name:p.name,host})} {p.hosting==='other'&&t('outside')}</div>}
 function ProviderForm({initial,close}){
- const {t,call,error}=useApp(),[p,P]=useState(initial||{preset:'Ollama',name:'Ollama',url:presets.Ollama,hosting:'local',models:[],timeout:60,effortField:'reasoning_effort'}),[show,V]=useState(false),[busy,B]=useState(false),[ms,T]=useState(),[id,I]=useState('')
- function update(delta){T();P({...p,...delta,...('url'in delta?{consent:false,key:'',headers:'',models:[]}: {})})}
+ const {t,call,error}=useApp(),[p,P]=useState(initial||{preset:'Groq',name:'Groq',url:presets.Groq,hosting:'other',models:['openai/gpt-oss-20b','openai/gpt-oss-120b'].map(model),timeout:60,effortField:'reasoning_effort'}),[show,V]=useState(false),[busy,B]=useState(false),[ms,T]=useState(),[id,I]=useState('')
+ function update(delta){T();P({...p,...delta,...('url'in delta?{consent:false,key:'',headers:'',models:delta.preset==='Groq'?['openai/gpt-oss-20b','openai/gpt-oss-120b'].map(model):[]}: {})})}
  const field=(k,type,options)=><Field label={k} value={p[k]} type={type} options={options} on={v=>update({[k]:v})} onCopy={['key','headers'].includes(k)?e=>e.preventDefault():undefined}/>
  async function send(test){
  B(true);const models=[...p.models]

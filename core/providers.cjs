@@ -41,6 +41,7 @@ async function request(s,p,path,body,signal,secret){
  s.emit({type:'network',name:p.name,active:true,remote:p.hosting!=='local'})
  try{
  const r=await fetch(endpoint(p.url,p.hosting)+path,{method:body?'POST':'GET',headers,body:form?body:body?JSON.stringify(body):undefined,redirect:'error',signal:AbortSignal.any([signal,abort.signal??abort,controller.signal].filter(Boolean))})
+ if(r.status===429)throw Object.assign(Error('rate'),{retryAfter:Math.min(60,Number(r.headers.get('retry-after'))||0)})
  if(!r.ok)throw Error(({401:'unauthorized',403:'unauthorized',429:'rate',404:'noModels',400:'unsupported'})[r.status]||'offline')
  if(body?.stream&&r.headers.get('content-type')?.includes('text/event-stream'))return await stream(r,s)
  return await r.json()
@@ -70,7 +71,7 @@ function assign(p){
  const models=list(p)
  for(const role of roles){
  if(models.some(m=>m.key===p.roles[role]))continue
- const pick=models.find(m=>recommended(m,role))||(role!=='embeddings'?models[0]:null)
+ const pick=models.find(m=>recommended(m,role))||(['agent','extractor'].includes(role)?models[0]:null)
  p.roles[role]=pick?.key||''
  }}
 async function discover(s,p,secret){
@@ -90,6 +91,13 @@ const handlers={
  if(old)all[idx]=p;else all.push(p)
  assign(s.p);s.save()
  if(!d.skip&&p.enabled){await discover(s,p,secret);assign(s.p);s.save()}
+ if(p.preset==='Groq'&&!s.p.presets.length){
+ for(const [suffix,effort] of [['20b','low'],['120b','high']]){
+ const m=p.models.find(x=>x.id==='openai/gpt-oss-'+suffix)
+ if(m){const key=p.id+':'+m.id;s.p.presets.push({name:'GPT-OSS '+suffix.toUpperCase(),model:key,effort});s.p.efforts[key]=effort}
+ }
+ s.save()
+ }
  return p.id
  },
  async test(s,d){const p=provider(d),start=Date.now();return {models:await discover(s,p,validSecret(d,p)),ms:Date.now()-start}},

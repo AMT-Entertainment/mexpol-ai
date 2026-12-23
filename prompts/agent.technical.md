@@ -1,0 +1,1 @@
+Show the retrieved formula, inputs, substitutions, intermediate values, units, conversions, assumptions, limits and citations if supplied. Never add unsupported numbers. Do not reveal private reasoning.

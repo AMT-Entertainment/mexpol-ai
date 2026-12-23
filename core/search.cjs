@@ -8,12 +8,13 @@ function near(x,y){
  return x.slice(i+1)===y.slice(i)||x.slice(i)===y.slice(i+1)||x.slice(i+1)===y.slice(i+1)||(x[i]===y[i+1]&&y[i]===x[i+1]&&x.slice(i+2)===y.slice(i+2))
 }
 function resolve(text,entries){
- const q=' '+norm(text)+' ',parts=words(text),choices=[]
+ const parts=norm(text).split(' '),choices=[]
  for(const x of entries)for(const a of [x.name,...x.aliases||[]]){
  const n=norm(a);if(!n)continue
- if(q.includes(' '+n+' ')||parts.some(w=>near(n,w)))choices.push({id:x.id,n})
+ const terms=n.split(' ')
+ parts.forEach((_,i)=>{if(terms.every((term,j)=>parts[i+j]&&near(term,parts[i+j])))choices.push({id:x.id,start:i,end:i+terms.length})})
  }
- return [...new Set(choices.filter(x=>!choices.some(y=>y.n!==x.n&&(' '+y.n+' ').includes(' '+x.n+' '))).map(x=>x.id))]
+ return [...new Set(choices.filter(x=>!choices.some(y=>y.start<=x.start&&y.end>=x.end&&(y.start<x.start||y.end>x.end))).map(x=>x.id))]
 }
 function rank(rows,query,vector){
  const q=[...new Set(words(query))],docs=rows.map(x=>words(x.text)),N=docs.length,avg=docs.reduce((a,x)=>a+x.length,0)/(N||1)||1

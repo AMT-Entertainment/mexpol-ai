@@ -3,9 +3,14 @@ import {createRoot} from 'react-dom/client'
 import {Menu,Lock,LockOpen,ShieldCheck,Mic} from 'lucide-react'
 import "@fontsource-variable/inter"
 import './style.css'
+import {Home} from './home'
 import {Providers,Roles,Traffic,Picker,Field} from './providers'
 import {Context,useApp,translate,Brand,Button,Modal,ErrorBox,Pin,Wizard} from './ui'
-function Home(){const {t}=useApp();return <main className="center"><Picker value={useApp().state.p.roles.agent} on={model=>device.call('homeModel',{model,remember:true})}/><h1>{t('ask')}</h1><button className="primary orb"><Mic size={70}/></button><input placeholder={t('type')}/></main>}
+function VaultGate(){
+ const {call,t,state}=useApp(),[pass,P]=useState(''),[skip,K]=useState(false)
+ if(!state.fallback||!state.open||skip)return null
+ return <Modal close={()=>K(true)}><div className="stack"><Field type="password" label="fallback" value={pass} on={P}/><Button label="unlock" onClick={()=>call('vault',{pass})}/></div></Modal>
+}
 function Shell(){
  const {state,t,call,page,navigate}=useApp()
  const [menu,M]=useState(false)
@@ -30,6 +35,6 @@ function App(){
  const required=!open&&((step<13&&state.pin)||(step===13&&admin(page)))
  return <Context.Provider value={{state,t,call,refresh,setup,set,page,navigate,error,setError}}>
  {required||pending?<main className="wizard"><div><Pin done={()=>{if(pending)G(pending);D('')}} close={step===13?()=>{D('');G('home');setError('')}:null}/><ErrorBox/></div></main>:step<13?<Wizard/>:<Shell/>}
- <Traffic/><footer><ShieldCheck size={18}/>{t('notice')}</footer></Context.Provider>
+ <VaultGate/><Traffic/><footer><ShieldCheck size={18}/>{t('notice')}</footer></Context.Provider>
 }
 createRoot(document.getElementById('root')).render(<App/>)

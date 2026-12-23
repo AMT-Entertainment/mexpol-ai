@@ -17,6 +17,19 @@ const {_electron}=require('playwright-core'),fs=require('fs'),os=require('os'),p
  await w.locator('[type=checkbox]').check();await w.getByText('Weiter').click()
  await w.waitForFunction(async()=> (await device.call('state')).value.step===3)
  assert.equal((await w.evaluate(()=>device.call('state'))).value.step,3)
+ const result=await w.evaluate(async()=>{
+ const call=async(op,data)=>{const r=await device.call(op,data);if(r.error)throw Error(r.error);return r.value}
+ await call('provider',{name:'Offline',preset:'Ollama',hosting:'local',url:'http://localhost:11434/v1',skip:true,consent:true,models:[{id:'gpt-oss-20b'}]})
+ await call('sample');await call('step',{step:13})
+ return (await call('ask',{question:'Wie viele U/min für Edelstahl, 12 mm Bohrer, TBA?'})).answer.headline
+ })
+ assert.equal(result,'531 rpm')
+ await w.reload()
+ await w.locator('.entry textarea').fill('TUB max rpm')
+ await w.locator('.entry textarea').press('Enter')
+ await w.getByText('4500 rpm',{exact:true}).waitFor()
+ if(process.env.SHOT)await w.screenshot({path:'/tmp/mexhome.png',scale:'css'})
+ assert.equal(await w.locator('.slider').count(),1)
  console.log('Electron smoke OK')
  }finally{await app.close();fs.rmSync(dir,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exitCode=1})

@@ -29,3 +29,8 @@ test('real PDF text and rasterization, docx and xlsx zip structures',async()=>{
  assert.equal(office(zipSync({'word/document.xml':strToU8('<w:p><w:t>abc</w:t></w:p>')}),'docx')[0].trim(),'abc')
  assert.equal(office(zipSync({'xl/worksheets/sheet1.xml':strToU8('<row><c><v>12</v></c></row>')}),'xlsx')[0].trim(),'12')
 })
+test('decimal cross-check catches cancellation error',()=>{
+ const {crossCheck}=require('../core/math.cjs')
+ for(const expr of ['2*(3+sqrt(16))^2','1 inch to mm','100 ft/min to m/min','-2^2','(pi*3)/12','4^-2'])assert(crossCheck(calculate(expr)),expr)
+ assert(!crossCheck(calculate('10000000000000000+1-10000000000000000')))
+})

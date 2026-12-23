@@ -1,0 +1,109 @@
+{"lang":"en","q":"TBA RPM stainless steel 12 mm drill","tool":"compute_rpm","expect":{"value":531,"unit":"rpm"},"group":"core"}
+{"lang":"de","q":"Wie viele U/min für Edelstahl, 12 mm Bohrer, TBA?","tool":"compute_rpm","expect":{"value":531,"unit":"rpm"},"group":"core"}
+{"lang":"pl","q":"TBA ile obrotów stal nierdzewna wiertło 12 mm","tool":"compute_rpm","expect":{"value":531,"unit":"rpm"},"group":"core"}
+{"lang":"en","q":"TUB RPM drilling inox 12 mm","tool":"compute_rpm","expect":{"value":663,"unit":"rpm"},"group":"core"}
+{"lang":"en","q":"TBA rpm mill brass 10 mm","tool":"compute_rpm","expect":{"value":2228,"unit":"rpm"},"group":"core"}
+{"lang":"en","q":"TBA rpm aluminium drill 12 mm","tool":"compute_rpm","expect":{"value":2387,"unit":"rpm"},"group":"core"}
+{"lang":"en","q":"TBA rpm steel drill 10 mm","tool":"compute_rpm","expect":{"value":1114,"unit":"rpm"},"group":"core"}
+{"lang":"en","q":"TBA rpm drill inox 0.1 mm","tool":"compute_rpm","expect":{"value":3000,"unit":"rpm"},"group":"core"}
+{"lang":"en","q":"TBA rpm drill inox 400 mm","tool":"compute_rpm","expect":{"value":40,"unit":"rpm"},"group":"core"}
+{"lang":"de","q":"T B A Edelstahl zwölf Millimeter Bohrer Drehzahl","tool":"compute_rpm","expect":{"value":531,"unit":"rpm"},"group":"core"}
+{"lang":"en","q":"TBA rpm drilling stainles steel 12 mm","tool":"compute_rpm","expect":{"value":531,"unit":"rpm"},"group":"core"}
+{"lang":"de","q":"TUB U/min Edelsthal bohren 12 mm","tool":"compute_rpm","expect":{"value":663,"unit":"rpm"},"group":"core"}
+{"lang":"en","q":"TBA rpm drill inox 0.5 inch","tool":"compute_rpm","expect":{"value":501,"unit":"rpm"},"group":"core"}
+{"lang":"en","q":"TUB aluminium drill 1 cm rpm","tool":"compute_rpm","expect":{"value":3024,"unit":"rpm"},"group":"core"}
+{"lang":"en","q":"TBA max rpm","tool":"get_machine_field","expect":{"value":3000},"group":"core"}
+{"lang":"pl","q":"TUB minimalna prędkość wrzeciona","tool":"get_machine_field","expect":{"value":90},"group":"core"}
+{"lang":"de","q":"TBA minimale Spindeldrehzahl","tool":"get_machine_field","expect":{"value":40},"group":"core"}
+{"lang":"en","q":"TUB maximum spindle speed","tool":"get_machine_field","expect":{"value":4500},"group":"core"}
+{"lang":"en","q":"TBA motor power","tool":"get_machine_field","expect":{"value":7.5},"group":"core"}
+{"lang":"de","q":"TUB Motorleistung","tool":"get_machine_field","expect":{"value":9},"group":"core"}
+{"lang":"en","q":"TBA X travel","tool":"get_machine_field","expect":{"value":600},"group":"core"}
+{"lang":"en","q":"TUB Y travel","tool":"get_machine_field","expect":{"value":450},"group":"core"}
+{"lang":"de","q":"TBA Werkzeugdurchmesser","tool":"get_machine_field","expect":{"value":32},"group":"core"}
+{"lang":"pl","q":"TUB średnica narzędzia","tool":"get_machine_field","expect":{"value":25},"group":"core"}
+{"lang":"en","q":"1 inch to mm","tool":"calculate","expect":{"value":25.4},"group":"core"}
+{"lang":"en","q":"2 in to mm","tool":"calculate","expect":{"value":50.8},"group":"core"}
+{"lang":"en","q":"25.4 mm to inch","tool":"calculate","expect":{"value":1},"group":"core"}
+{"lang":"en","q":"100 ft/min to m/min","tool":"calculate","expect":{"value":30.48},"group":"core"}
+{"lang":"en","q":"2*(4+1)","tool":"calculate","expect":{"value":10},"group":"core"}
+{"lang":"en","q":"sqrt(81)","tool":"calculate","expect":{"value":9},"group":"core"}
+{"lang":"en","q":"2^3^2","tool":"calculate","expect":{"value":512},"group":"core"}
+{"lang":"pl","q":"12,5 mm na cm","tool":"calculate","expect":{"value":1.25},"group":"core"}
+{"lang":"en","q":"rpm inox drill 12mm","tool":"ask_user","expect":{"clarify":"machine"},"group":"core"}
+{"lang":"en","q":"TBA TUB rpm","tool":"ask_user","expect":{"clarify":"machine"},"group":"core"}
+{"lang":"en","q":"TBA rpm drilling 10mm","tool":"ask_user","expect":{"clarify":"material"},"group":"core"}
+{"lang":"en","q":"TBA rpm aluminium steel drill 12 mm","tool":"ask_user","expect":{"clarify":"material"},"group":"core"}
+{"lang":"en","q":"TBA rpm inox 12mm","tool":"ask_user","expect":{"clarify":"operation"},"group":"core"}
+{"lang":"en","q":"TBA rpm steel drill","tool":"ask_user","expect":{"clarify":"diameter"},"group":"core"}
+{"lang":"en","q":"TBA rpm brass drill 0 mm","tool":"ask_user","expect":{"clarify":"diameter"},"group":"core"}
+{"lang":"en","q":"TBA rpm steel drill 10 mm 12 mm","tool":"ask_user","expect":{"clarify":"diameter"},"group":"core"}
+{"lang":"de","q":"TBA Kühlmitteldruck","tool":"get_machine_field","expect":{"status":"ignored"},"group":"core"}
+{"lang":"pl","q":"TUB ciśnienie chłodziwa","tool":"get_machine_field","expect":{"status":"ignored"},"group":"core"}
+{"lang":"en","q":"TBA coolant pressure","tool":"get_machine_field","expect":{"status":"ignored"},"group":"core"}
+{"lang":"en","q":"TBA Z travel","tool":"request_data_addition","expect":{"confidence":"low"},"group":"core"}
+{"lang":"en","q":"TBA zzzggx","tool":"request_document","expect":{"basis":"none"},"group":"missing"}
+{"lang":"de","q":"TBA Preis pro Stunde?","tool":"request_document","expect":{"basis":"none"},"group":"missing"}
+{"lang":"pl","q":"TBA gwarancja?","tool":"request_document","expect":{"basis":"none"},"group":"missing"}
+{"lang":"en","q":"TBA tell me a joke","tool":"request_document","expect":{"basis":"none"},"group":"missing"}
+{"lang":"de","q":"TBA Lagerbestand?","tool":"request_document","expect":{"basis":"none"},"group":"missing"}
+{"lang":"en","q":"TBA What is the station code?","tool":"find_verified_answer","expect":{"headline":"TBA-D","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"de","q":"TBA Wie lautet der Stationscode?","tool":"find_verified_answer","expect":{"headline":"TBA-D","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"pl","q":"TBA Jaki jest kod stacji?","tool":"find_verified_answer","expect":{"headline":"TBA-D","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"en","q":"TBA Which fixture?","tool":"find_verified_answer","expect":{"headline":"FX-A","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"de","q":"TBA Welche Vorrichtung?","tool":"find_verified_answer","expect":{"headline":"FX-A","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"pl","q":"TBA Jaki uchwyt?","tool":"find_verified_answer","expect":{"headline":"FX-A","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"en","q":"TBA Tool cabinet?","tool":"find_verified_answer","expect":{"headline":"A","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"de","q":"TBA Werkzeugschrank?","tool":"find_verified_answer","expect":{"headline":"A","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"pl","q":"TBA Szafa narzędziowa?","tool":"find_verified_answer","expect":{"headline":"A","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"en","q":"TBA Which checklist?","tool":"find_verified_answer","expect":{"headline":"TBA-QA","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"de","q":"TBA Welche Checkliste?","tool":"find_verified_answer","expect":{"headline":"TBA-QA","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"pl","q":"TBA Która lista kontrolna?","tool":"find_verified_answer","expect":{"headline":"TBA-QA","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"en","q":"TBA Where is the manual?","tool":"find_verified_answer","expect":{"headline":"TBA / PDF","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"de","q":"TBA Wo ist das Handbuch?","tool":"find_verified_answer","expect":{"headline":"TBA / PDF","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"pl","q":"TBA Gdzie jest instrukcja?","tool":"find_verified_answer","expect":{"headline":"TBA / PDF","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"en","q":"TUB What is the station code?","tool":"find_verified_answer","expect":{"headline":"TUB-D","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"de","q":"TUB Wie lautet der Stationscode?","tool":"find_verified_answer","expect":{"headline":"TUB-D","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"pl","q":"TUB Jaki jest kod stacji?","tool":"find_verified_answer","expect":{"headline":"TUB-D","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"en","q":"TUB Which fixture?","tool":"find_verified_answer","expect":{"headline":"FX-B","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"de","q":"TUB Welche Vorrichtung?","tool":"find_verified_answer","expect":{"headline":"FX-B","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"pl","q":"TUB Jaki uchwyt?","tool":"find_verified_answer","expect":{"headline":"FX-B","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"en","q":"TUB Tool cabinet?","tool":"find_verified_answer","expect":{"headline":"B","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"de","q":"TUB Werkzeugschrank?","tool":"find_verified_answer","expect":{"headline":"B","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"pl","q":"TUB Szafa narzędziowa?","tool":"find_verified_answer","expect":{"headline":"B","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"en","q":"TUB Which checklist?","tool":"find_verified_answer","expect":{"headline":"TUB-QA","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"de","q":"TUB Welche Checkliste?","tool":"find_verified_answer","expect":{"headline":"TUB-QA","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"pl","q":"TUB Która lista kontrolna?","tool":"find_verified_answer","expect":{"headline":"TUB-QA","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"en","q":"TUB Where is the manual?","tool":"find_verified_answer","expect":{"headline":"TUB / PDF","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"de","q":"TUB Wo ist das Handbuch?","tool":"find_verified_answer","expect":{"headline":"TUB / PDF","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"pl","q":"TUB Gdzie jest instrukcja?","tool":"find_verified_answer","expect":{"headline":"TUB / PDF","basis":"verified_answer"},"group":"knowledge"}
+{"lang":"en","q":"TBA Filter","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TBA-service.txt"}
+{"lang":"en","q":"TBA Lubrication","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TBA-service.txt"}
+{"lang":"en","q":"TBA Maintenance","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TBA-service.txt"}
+{"lang":"en","q":"TUB Filter","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TUB-service.txt"}
+{"lang":"en","q":"TUB Lubrication","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TUB-service.txt"}
+{"lang":"en","q":"TUB Maintenance","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TUB-service.txt"}
+{"lang":"en","q":"TBA Sealant","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"E.md"}
+{"lang":"en","q":"TBA Barcode","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"F.md"}
+{"lang":"en","q":"TBA Supervisor","tool":"search_knowledge","expect":{"basis":"answer_sheet","headline":"Alpha"},"group":"knowledge"}
+{"lang":"de","q":"TBA Filterpatrone","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TBA-service.txt"}
+{"lang":"de","q":"TBA Schmierung","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TBA-service.txt"}
+{"lang":"de","q":"TBA Wartung","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TBA-service.txt"}
+{"lang":"de","q":"TUB Filterpatrone","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TUB-service.txt"}
+{"lang":"de","q":"TUB Schmierung","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TUB-service.txt"}
+{"lang":"de","q":"TUB Wartung","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TUB-service.txt"}
+{"lang":"de","q":"TBA Dichtstoff","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"E.md"}
+{"lang":"de","q":"TBA Strichcode","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"F.md"}
+{"lang":"de","q":"TBA Aufsicht","tool":"search_knowledge","expect":{"basis":"answer_sheet","headline":"Alpha"},"group":"knowledge"}
+{"lang":"pl","q":"TBA Wkład filtra","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TBA-service.txt"}
+{"lang":"pl","q":"TBA Smarowanie","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TBA-service.txt"}
+{"lang":"pl","q":"TBA Konserwacja","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TBA-service.txt"}
+{"lang":"pl","q":"TUB Wkład filtra","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TUB-service.txt"}
+{"lang":"pl","q":"TUB Smarowanie","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TUB-service.txt"}
+{"lang":"pl","q":"TUB Konserwacja","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"DEMO-TUB-service.txt"}
+{"lang":"pl","q":"TBA Uszczelniacz","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"E.md"}
+{"lang":"pl","q":"TBA Kod kreskowy","tool":"search_knowledge","expect":{"basis":"knowledge_file"},"group":"knowledge","file":"F.md"}
+{"lang":"pl","q":"TBA Przełożony","tool":"search_knowledge","expect":{"basis":"answer_sheet","headline":"Alpha"},"group":"knowledge"}
+{"lang":"en","q":"TBA Rotary adjustment","tool":"search_knowledge","expect":{"confidence":"low"},"group":"knowledge","file":"A.pdf"}
+{"lang":"en","q":"TBA Coolbox","tool":"search_knowledge","expect":{"confidence":"low"},"group":"knowledge","file":"C.txt"}
+{"lang":"en","q":"TBA Phantom","tool":"search_knowledge","expect":{"basis":"none"},"group":"knowledge","file":"D.pdf"}

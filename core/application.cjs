@@ -1,7 +1,7 @@
 const {Store,check,defaults,write}=require('./store.cjs')
 const {Vault}=require('./vault.cjs')
 const providers=require('./providers.cjs'),{roles,list}=require('./models.cjs')
-const modules=[providers,require('./data.cjs')]
+const modules=[providers,require('./data.cjs'),require('./agent.cjs')]
 function profile(){return {...defaults,providers:[],roles:{},efforts:{},presets:[],local:false,restricted:false,retries:1}}
 class Application extends Store{
  init(){
@@ -25,7 +25,7 @@ class Application extends Store{
  settings(d){
  const p=this.p
  for(const k of ['technical','restricted','local','leave'])if(typeof d[k]==='boolean')p[k]=d[k]
- if(d.local)for(const r of this.requests)r.abort()
+ if(d.local){for(const r of this.requests)r.abort();providers.assign(p)}
  if(['en','pl','de'].includes(d.lang))p.lang=d.lang
  if(d.role){
  check(roles.some(r=>d.role===r||d.role===r+'Fallback'))

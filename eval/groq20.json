@@ -1,0 +1,14 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "cases": 109,
+  "critic": true,
+  "liveTurns": 35,
+  "pass": 105,
+  "passRate": 0.963302752293578,
+  "toolAccuracy": 0.963302752293578,
+  "hallucinations": 0,
+  "averageMs": 462,
+  "averageTokens": 121,
+  "retrievalCases": 26,
+  "recallAt5": 1
+}

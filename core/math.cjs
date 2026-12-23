@@ -46,3 +46,38 @@ function rpm(machine,row,d){
  return {value,unit:'rpm',formula:'n = ('+speed+' m/min × 1000 mm/m) / (π × '+d+' mm)',raw:result,checked:other,limits:[min.value,max.value],material:row.material,operation:row.operation,warnings:[...value!==result?['clamped']:[],...tool?.status==='known'&&d>convert(tool.value,tool.unit,'mm').value?['oversize']:[]],sources:[row.source,min.source,max.source].filter(Boolean)}
 }
 module.exports={calculate,convert,rpm,units}
+
+// A second evaluator uses a decimal stack and the shunting-yard algorithm.
+// Conversions are checked by reversing the scale transformation.
+function crossCheck(result){
+ if(result.unit){
+ const match=result.formula.match(/^(-?[.\de+-]+) (\S+)/)
+ const back=convert(result.value,result.unit,match[2]).value
+ return Math.abs(back-Number(match[1]))<=1e-10*Math.max(Math.abs(back),1e-12)
+ }
+ const Decimal=require('decimal.js').clone({precision:36})
+ const ops=[],stack=[],rank={'+':1,'-':1,'*':2,'/':2,'^':4,negate:3,sqrt:5}
+ const apply=()=>{
+ const op=ops.pop(),b=stack.pop()
+ if(op==='negate')return stack.push(b.neg())
+ if(op==='sqrt')return stack.push(b.sqrt())
+ const a=stack.pop()
+ stack.push(op==='+'?a.add(b):op==='-'?a.sub(b):op==='*'?a.mul(b):op==='/'?a.div(b):a.pow(b))
+ }
+ let start=true
+ for(const x of result.formula.replaceAll(',','.').replaceAll('×','*').replaceAll('÷','/').replaceAll('π','pi').match(/(?:\d+\.?\d*|\.\d+)|[a-zA-Z_]\w*|[^\s]/g)){
+ if(x==='('||x==='sqrt')ops.push(x)
+ else if(x===')'){while(ops.length&&ops.at(-1)!=='(')apply();ops.pop();if(ops.at(-1)==='sqrt')apply();start=false;continue}
+ else if(start&&x==='-')ops.push('negate')
+ else if(start&&x==='+')continue
+ else if(Object.hasOwn(rank,x)){
+ while(ops.length&&(rank[ops.at(-1)]>rank[x]||rank[ops.at(-1)]===rank[x]&&x!=='^'))apply()
+ ops.push(x)
+ }else{stack.push(x==='pi'?Decimal.acos(-1):new Decimal(result.variables[x]??x));start=false;continue}
+ start=true
+ }
+ while(ops.length)apply()
+ result.checked=Number(stack[0])
+ return stack.length===1&&Math.abs(result.checked-result.value)<1e-10*Math.max(Math.abs(result.value),1e-12)
+}
+module.exports.crossCheck=crossCheck
