@@ -1,5 +1,6 @@
 import React,{createContext,useContext,useState,useEffect,useRef} from 'react'
 import {Check,ChevronLeft,ArrowRight,Delete,LockKeyhole,ShieldCheck,Globe2,Printer,Download,SlidersHorizontal,MessageSquare,ArrowLeft,X} from 'lucide-react'
+import {Providers,Roles} from './providers'
 import dict from '../bundle/i18n.json'
 import {IntlMessageFormat} from 'intl-messageformat'
 export const Context=createContext(null),useApp=()=>useContext(Context)
@@ -44,8 +45,8 @@ export function Wizard(){
  const pin=step===2&&!state.confirmed
  return <><header><Brand/><div className="progress"><div><strong>{t('setup')}</strong><span>{t('step',{n:step+1})}</span></div><div className="track">{Array.from({length:13},(_,i)=><i key={i} className={i<=step?'filled':''}/>)}</div></div></header>
  <main className="wizard"><section className={'stage s'+step} key={step}>
- {step===0?<><Intro icon={Globe2} title="lang" help="langHelp"/><Languages/><small className="hint"><SlidersHorizontal size={17}/>{t('laterLang')}</small></>:step===1?<><Intro icon={MessageSquare} title="welcome" help="literacy"/><div className="choices">{['simple','technical'].map((l,i)=><button key={l} aria-pressed={p.technical===!!i} onClick={()=>setup({technical:!!i})}><strong>{t(l)}</strong><small>{t(i?'expanded':'summary')}</small></button>)}</div></>:pin?<Pin mode={state.pin?'change':'create'} done={()=>go(3)}/>:<Intro icon={ShieldCheck} title="finish"/>}
+ {step===0?<><Intro icon={Globe2} title="lang" help="langHelp"/><Languages/><small className="hint"><SlidersHorizontal size={17}/>{t('laterLang')}</small></>:step===1?<><Intro icon={MessageSquare} title="welcome" help="literacy"/><div className="choices">{['simple','technical'].map((l,i)=><button key={l} aria-pressed={p.technical===!!i} onClick={()=>setup({technical:!!i})}><strong>{t(l)}</strong><small>{t(i?'expanded':'summary')}</small></button>)}</div></>:step===3||step===4?<><Intro title={step===3?'addProvider':'providers'} help="providerHelp"/><Providers/></>:step===5?<><Intro title="models" help="modelHelp"/><Roles/></>:pin?<Pin mode={state.pin?'change':'create'} done={()=>go(3)}/>:<Intro icon={ShieldCheck} title="finish"/>}
  <ErrorBox/>
- {!pin&&<nav className="row">{step>0&&<Button icon={ArrowLeft} className="ghost" label="back" onClick={()=>go(step-1)}/>}<button className="primary" onClick={()=>go(step>=2?13:step+1)}>{t(step>=2?'start':'next')}<ArrowRight/></button></nav>}
+ {!pin&&<nav className="row">{step>0&&<Button icon={ArrowLeft} className="ghost" label="back" onClick={()=>go(step-1)}/>}<button className="primary" onClick={()=>go(step>=6?13:step+1)}>{t(step>=6?'start':'next')}<ArrowRight/></button></nav>}
  </section></main></>
 }

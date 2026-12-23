@@ -39,3 +39,10 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
 @media print{header,footer,button,label{display:none}}
 .choices strong{font-weight:680}
 @media(max-height:820px){.wizard{padding-block:20px}.tile{margin-bottom:14px}.choices{margin:28px auto 18px}.stage nav{margin-top:30px}header{min-height:80px;padding-block:12px}}
+.card,.note{border-radius:var(--r);background:var(--panel);border:1px solid var(--line);padding:24px;overflow-wrap:anywhere}.note{background:var(--soft);border:0;padding:16px;font-size:.94rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:16px}
+.field{flex:1;align-items:stretch;flex-direction:column;justify-content:center;gap:6px;min-width:0;font-weight:600}.field input,.field select,.field textarea{font-weight:450;width:100%}.stack>label,.row>label{margin:0}.row:has(.field){align-items:end}
+.stage .intro+.stack,.stage .intro+.grid{margin-top:24px}
+.picker{max-width:100%;overflow-wrap:anywhere}.modelList{width:min(600px,75vw)}.modelList button{flex-wrap:wrap;overflow-wrap:anywhere;justify-content:space-between}
+details[open]>summary{margin-bottom:14px}details>button{width:100%;margin-block:6px;overflow-wrap:anywhere}
+.traffic{position:fixed;bottom:15px;right:15px;padding:12px;border-radius:16px;background:var(--ink);color:var(--panel);display:flex;align-items:center;gap:12px;z-index:10}
