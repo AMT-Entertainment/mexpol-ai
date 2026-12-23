@@ -99,19 +99,22 @@ const handlers={
  check(f&&/^[a-f0-9]{64}$/.test(f.hash)&&Number.isInteger(d.page)&&d.page>0)
  const data=await pdf(fs.readFileSync(s.file('files/'+f.hash)),null,d.page);s.guard();return data
  },
- commitMachine(s,d){
+ async commitMachine(s,d){
  const m=d.machine
  const duplicate=s.db.machines.find(x=>norm(x.name)===norm(m.name))
  if(duplicate&&duplicate.id!==m.id)check(d.merge,'exists')
  const existing=s.db.machines.find(x=>x.id===m.id)
  if(existing)check(d.overwrite,'exists')
  if(duplicate&&d.merge){m.id=duplicate.id;m.sample=duplicate.sample}
- const files=s.pending?.files||[]
+ const files=d.manual?[]:s.pending?.files||[]
  if(!existing&&!duplicate&&!s.pending)check(d.manual)
  for(const f of [...Object.values(m.fields),...m.rows])if(f.confidence<.8)check(f.confirmed,'review')
  require('./data.cjs').validate(m)
- for(const f of files){f.scope=[m.id];s.db.files.push(f)}
- saveMachine(s,m,!!existing||!!duplicate);s.pending=null;return m.id
+ const db=structuredClone(s.db)
+ for(const f of files){f.scope=[m.id];db.files.push(f)}
+ saveMachine({db,guard:()=>s.guard(),save(){}},m,!!existing||!!duplicate)
+ await require('./knowledge.cjs').approve(s,d,db)
+ s.pending=null;return m.id
  },
  discard(s){s.pending=null},
  deleteMachine(s,{id}){

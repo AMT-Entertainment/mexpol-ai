@@ -91,7 +91,7 @@ function Rows({m,edit,update}){
  <Source source={r.source}/></div>)}
  {edit&&<Button icon={Plus} label="add" onClick={()=>update([...m.rows,{material:materials[0]?.id,operation:'drilling',vc:0,unit:'m/min',source:{file:'manual'},confidence:1}])}/>}</div>
 }
-export function Editor({initial,close,readOnly=false,after}){
+export function Editor({initial,close,readOnly=false,after,review}){
  const {state:{machines,step,changes},t,call,navigate,setError}=useApp()
  const [m,M]=useState(initial||blank('')),[files,D]=useState([]),[form,F]=useState(!!initial),[busy,B]=useState(false),[allow,C]=useState(false),[info,S]=useState(''),[all,H]=useState(false),[saved,A]=useState(''),[scan,I]=useState()
  const queue=useRef([]),locked=useRef(new Set())
@@ -126,7 +126,7 @@ export function Editor({initial,close,readOnly=false,after}){
  if(!confirm(t('review')+'?'))return
  let machine=m
  if(merge&&duplicate)machine={...duplicate,...m,fields:{...duplicate.fields,...Object.fromEntries(Object.entries(m.fields).filter(([k,f])=>f.status==='known'||duplicate.fields[k].status!=='known'))},rows:[...duplicate.rows.filter(r=>!m.rows.some(x=>x.material===r.material&&x.operation===r.operation)),...m.rows]}
- const id=await call('commitMachine',{machine,manual:!files.length,merge,overwrite:!!initial})
+ const id=await call('commitMachine',{machine,manual:!files.length,merge,overwrite:!!initial,review})
  if(id){A(id);after?.(id)}
  }
  if(saved)return <div className="center card"><Intro title="machineSaved" icon={Check}/>{step===13&&<><Button label="draft" onClick={()=>{sessionStorage.setItem('sheetMachine',saved);navigate('knowledge')}}/><Button label="addFiles" onClick={()=>{sessionStorage.setItem('fileMachine',saved);navigate('knowledge')}}/></>}<Button label="back" onClick={close}/></div>
