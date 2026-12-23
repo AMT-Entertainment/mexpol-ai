@@ -1,0 +1,3 @@
+# Implementation decisions
+
+Electron bundles Chromium for consistent rendering and audio capture. OS voice availability still varies. React and Lucide are compiled with esbuild. No remote UI, CDN, web server or remote scripts. Inter Latin and Latin Extended are bundled. English is initially selected, with native language labels throughout setup. Electric blue indicates selection. Use local OS account scope and one device-wide lock. Scrypt derives verifiers. Interrupted recovery-code creation requires authentication to rotate the code. Machine reads remain public, writes use a default-deny command boundary.

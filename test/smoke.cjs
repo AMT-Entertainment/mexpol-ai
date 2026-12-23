@@ -1,0 +1,22 @@
+const {_electron}=require('playwright-core'),fs=require('fs'),os=require('os'),path=require('path'),assert=require('assert/strict')
+;(async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'mexpol-'))
+ const app=await _electron.launch({args:['.'],env:{...process.env,MEXPOL_TEST:dir}})
+ try{
+ const w=await app.firstWindow();w.setDefaultTimeout(5000)
+ w.on('pageerror',e=>console.error(e));w.on('console',m=>{if(m.type()==='error')console.error(m.text())})
+ await w.getByText('Choose your language').waitFor()
+ if(process.env.SHOT)await w.screenshot({path:'/tmp/mex.png'})
+ await w.getByText('Deutsch',{exact:true}).click()
+ await w.getByText('Weiter').click()
+ await w.getByText('Weiter').click()
+ await w.locator('input').first().waitFor()
+ for(const i of await w.locator('input').all())await i.fill('7639')
+ await w.getByText('Weiter').click()
+ await w.locator('code').waitFor()
+ await w.locator('[type=checkbox]').check();await w.getByText('Weiter').click()
+ await w.waitForFunction(async()=> (await device.call('state')).value.step===3)
+ assert.equal((await w.evaluate(()=>device.call('state'))).value.step,3)
+ console.log('Electron smoke OK')
+ }finally{await app.close();fs.rmSync(dir,{recursive:true,force:true})}
+})().catch(e=>{console.error(e);process.exitCode=1})
