@@ -414,5 +414,12 @@
   "text": "Text",
   "langLabel": "Sprache",
   "all": "Alle",
-  "approveHelp": "Nur geprüfte Angaben speichern. Personenbezogene Daten aus Fragen und Notizen entfernen."
+  "approveHelp": "Nur geprüfte Angaben speichern. Personenbezogene Daten aus Fragen und Notizen entfernen.",
+  "addNow": "Jetzt ergänzen",
+  "needField": "Fehlender Wert für {machine}",
+  "needDocument": "Dokument oder Schnitttabelle zu dieser Frage hinzufügen.",
+  "continue": "Speichern und fortfahren",
+  "value": "Wert",
+  "updated": "Eintrag aktualisiert",
+  "questionAgain": "Angaben übernehmen"
 }

@@ -1,5 +1,6 @@
 import React,{useEffect,useState,useRef} from 'react'
 import {Chats} from './transfer'
+import {RequestCard} from './continuation'
 import {Rating} from './rating'
 import {Headline,Type} from './motion'
 import {createPortal} from 'react-dom'
@@ -25,7 +26,7 @@ export function Answer({turn,send}){
  {a.confidence==='low'&&<div className="warn">{t('unverified')}</div>}
  <Headline text={a.headline}/><p><Type text={a.answer_short}/></p>
  <div className="row">{a.sources.map((v,i)=><span className="chip" key={i}><BookOpen size={16}/> {v.file} {v.page&&t('page')+' '+v.page} {v.trust&&t(v.trust)} {v.date}</span>)}</div>
- {a.options?.length>0&&<div className="row">{a.options.map(v=><button key={v} onClick={()=>send(turn.question,v)}>{v}</button>)}</div>}
+ {a.request&&<RequestCard turn={turn} send={send}/>}{a.options?.length>0&&<div className="row">{a.options.map(v=><button key={v} onClick={()=>send(turn.question,v)}>{v}</button>)}</div>}
  <details open={p.technical}><summary>{t('details')} · {t(a.basis)}<ChevronDown/></summary>
  {a.details.map((v,i)=><div className="note" key={i}>{v.formula&&<strong>{v.formula}</strong>} {v.file} {v.text} {v.output}{v.limits&&<p>{v.raw} rpm · {v.limits.join(' – ')} rpm</p>}{v.steps?.map((x,i)=><p key={i}>{x}</p>)}{v.results?.join(' / ')}</div>)}
  {a.trace.map((v,i)=><details key={i}><summary><Check/>{v.name}</summary><pre>{JSON.stringify(v,null,2)}</pre>{v.name==='run_code'&&<Button label="againRun" onClick={()=>send(turn.question)}/>}</details>)}

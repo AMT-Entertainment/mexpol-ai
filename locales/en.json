@@ -414,5 +414,12 @@
   "text": "Text",
   "langLabel": "Language",
   "all": "All",
-  "approveHelp": "Save only checked content. Remove personal data from questions and notes."
+  "approveHelp": "Save only checked content. Remove personal data from questions and notes.",
+  "addNow": "Add it now",
+  "needField": "Missing value for {machine}",
+  "needDocument": "Add a document or cutting table for this question.",
+  "continue": "Save and continue",
+  "value": "Value",
+  "updated": "Record updated",
+  "questionAgain": "Use these details"
 }

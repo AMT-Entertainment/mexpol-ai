@@ -414,5 +414,12 @@
   "text": "Tekst",
   "langLabel": "Język",
   "all": "Wszystkie",
-  "approveHelp": "Zapisuj tylko sprawdzone treści. Usuń dane osobowe z pytań i notatek."
+  "approveHelp": "Zapisuj tylko sprawdzone treści. Usuń dane osobowe z pytań i notatek.",
+  "addNow": "Dodaj teraz",
+  "needField": "Brakująca wartość dla {machine}",
+  "needDocument": "Dodaj dokument lub tabelę skrawania dla tego pytania.",
+  "continue": "Zapisz i kontynuuj",
+  "value": "Wartość",
+  "updated": "Dane zaktualizowane",
+  "questionAgain": "Użyj tych danych"
 }
