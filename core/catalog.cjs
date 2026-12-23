@@ -1,6 +1,4 @@
 const { norm } = require('./search.cjs')
-const base =
-  'https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/'
 const models = ['TUS 325', 'TUB 400', 'TUB 600']
 // Values in model order, taken from the respective Mexpol technical tables.
 const fields = [
@@ -154,39 +152,103 @@ const fields = [
     18,
     20,
   ],
+
+  [
+    /^(?!.*(?:quill|pinolen|tulei|over|uber|nad |tool|werkzeug)).*(?:diameter|durchmesser|srednica)/,
+    'Diameter',
+    'Durchmesser',
+    'Średnica',
+    'mm',
+  ],
+  [/length|lange|dlugosc/, 'Length', 'Länge', 'Długość', 'mm'],
+  ...['x', 'y', 'z'].map((axis) => [
+    new RegExp('(?:travel|verfahrweg|przesuw) ' + axis + '|' + axis + ' (?:axis |)travel'),
+    'Travel ' + axis,
+    'Verfahrweg ' + axis,
+    'Przesuw ' + axis,
+    'mm',
+  ]),
 ]
-function lookup(q, lang, prev) {
-  const n = norm(q).replace(/\bt u ([bs])\b/g, 'tu$1')
-  const codes = [...n.matchAll(/\b(tub|tus) *(\d{3,4})([a-z]*)\b/g)]
-  const hits = fields.filter(([pattern]) => pattern.test(n))
-  if (!codes.length && (!prev || !hits.length || /\b(tba|tub|tus)\b/.test(n))) return
-  const code = codes[0]
-  const model = code ? (code[1] + ' ' + code[2] + code[3]).toUpperCase() : prev.model
-  const index = models.indexOf(model)
+const data = require('./demos.json')
+const keys = {
+  6: 'motor_power',
+  13: 'spindle_rpm_max',
+  14: 'spindle_rpm_min',
+  17: 'travel_x',
+  18: 'travel_y',
+  19: 'travel_z',
+}
+function demos(lang) {
+  return data.map(({ name, family, url, values }) => {
+    const index = models.indexOf(name)
+    return {
+      name,
+      family,
+      url,
+      specs: fields.flatMap((f, i) => {
+        const value = index >= 0 ? f[5 + index] : values[i]
+        return value == null
+          ? []
+          : [{ attr: i, key: keys[i], label: f[{ en: 1, de: 2, pl: 3 }[lang] || 1], unit: f[4], value }]
+      }),
+    }
+  })
+}
+const aliases = data
+  .filter((x) => /\d/.test(x.name) || x.name === 'KND-HD')
+  .flatMap((x) =>
+    x.name.split(' / ').map((name) => {
+      const code =
+        name === 'KND-HD'
+          ? 'knd *hd'
+          : norm(name.replace(/ Hanka| Maryna| Giewont/, ''))
+              .replace(/ /g, '')
+              .replace(/([a-z]+|\d+)/g, '$1 ')
+              .trim()
+              .replaceAll(' ', ' *')
+      return { name: x.name, re: new RegExp('\\b' + code + '\\b') }
+    }),
+  )
+function lookup(q, lang, prev, hasMachine = () => false) {
+  const n = norm(q)
+    .replace(/\bt u ([bs])\b/g, 'tu$1')
+    .replace(/(\d) (mn|mt|m|rd|c|t|tm|th)\b/g, '$1$2')
+  const codes = [...new Map(aliases.filter((a) => a.re.test(n)).map((a) => [a.name, a])).values()]
+  const hits = fields.flatMap(([p], i) => (p.test(n) ? [i] : []))
+  if (!codes.length && (!prev || !hits.length || /\b(tba|tub|tus|cu)\b/.test(n)))
+    return /\b(tub|tus) *\d/.test(n) ? { missing: true } : undefined
+  const model = codes[0]?.name || prev.model
+  const compact = (x) => norm(x).replaceAll(' ', '')
+  if (hasMachine(model)) return
+  if (codes.length > 1 || /\b(calculate|berechne|oblicz|cutting|bohren|drilling|rpm at)\b/.test(n))
+    return { missing: true }
+  const demo = demos(lang).find((d) => d.name === model)
+  if (!demo) return
   const attr =
     hits.length === 1
-      ? fields.indexOf(hits[0])
+      ? hits[0]
       : hits.length === 0 && prev && /^(and|und|a |what about)/.test(n)
         ? prev.attr
         : -1
-  if (
-    index < 0 ||
-    codes.length > 1 ||
-    attr < 0 ||
-    /\b(cnc|calculate|berechne|oblicz|cutting|bohren|drilling|mm|rpm at)\b/.test(n)
-  )
+  const spec = demo.specs.find((s) => s.attr === attr)
+  if (!spec) {
+    if (
+      !hits.length &&
+      (/\b(overview|specs|specifications|daten|dane|tell me about)\b/.test(n) ||
+        compact(n) === compact(model))
+    )
+      return {
+        model,
+        url: demo.url,
+        label: demo.family,
+        display: demo.specs
+          .slice(0, 4)
+          .map((s) => s.label + ' ' + s.value + ' ' + s.unit)
+          .join(' · '),
+        unit: '',
+      }
     return { missing: true }
-  const row = fields[attr],
-    value = row[5 + index]
-  const display = typeof value === 'number' ? value.toLocaleString(lang, { useGrouping: false }) : value
-  return {
-    model,
-    attr,
-    value,
-    unit: row[4],
-    label: row[{ en: 1, de: 2, pl: 3 }[lang]],
-    display,
-    url: base + model.toLowerCase().replace(' ', '-'),
   }
+  return { ...spec, model, url: demo.url, display: spec.value.toLocaleString(lang, { useGrouping: false }) }
 }
-module.exports = { lookup }
+module.exports = { lookup, demos }

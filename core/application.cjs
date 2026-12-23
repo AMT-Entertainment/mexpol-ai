@@ -11,6 +11,7 @@ const modules = [
   require('./settings.cjs'),
   require('./transfer.cjs'),
   require('./extract.cjs'),
+  require('./editor.cjs'),
   require('./knowledge.cjs'),
   require('./continuation.cjs'),
   require('./vision.cjs'),

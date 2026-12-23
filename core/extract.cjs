@@ -261,11 +261,10 @@ const handlers = {
       for (const input of d.documents) {
         active()
         const doc = input.hash ? reopen(s, input.hash) : input
-        check(doc.name.toLowerCase().endsWith('.pdf'))
         try {
           const f = await ingest(
             s,
-            { ...doc, allowEmpty: true, scope: [machine.id], trust: 'official' },
+            { ...doc, local: d.local, allowEmpty: true, scope: [machine.id], trust: 'official' },
             async (image, page) => {
               active()
               if (!d.local)

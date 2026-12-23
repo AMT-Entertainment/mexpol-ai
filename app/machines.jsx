@@ -1,3 +1,4 @@
+import { Viewer } from './drawings'
 import { Scan } from './photo'
 import React, { useEffect, useRef, useState } from 'react'
 import {
@@ -129,7 +130,7 @@ function Source({ source }) {
   const { call, t } = useApp(),
     [image, I] = useState()
   if (!source) return null
-  if (!source.id)
+  if (!source.id || !/\.pdf$/i.test(source.file))
     return (
       <small>
         {source.file === 'manual' ? t('manual') : source.file} {source.page}
@@ -330,7 +331,7 @@ function Rows({ m, edit, update }) {
     </div>
   )
 }
-export function Editor({ initial, close, readOnly = false, after, review }) {
+export function Editor({ initial, seed, close, readOnly = false, after, review }) {
   const {
     state: { machines, step, changes, files: library = [] },
     t,
@@ -338,9 +339,8 @@ export function Editor({ initial, close, readOnly = false, after, review }) {
     navigate,
     setError,
   } = useApp()
-  const [m, M] = useState(initial || blank('')),
+  const [m, M] = useState(() => initial || seed || blank('')),
     [files, D] = useState([]),
-    [form, F] = useState(!!initial),
     [busy, B] = useState(false),
     [allow, C] = useState(false),
     [info, S] = useState(''),
@@ -353,9 +353,7 @@ export function Editor({ initial, close, readOnly = false, after, review }) {
     [peek, Peek] = useState(),
     [warn, Warn] = useState(false)
   const input = useRef()
-  const linked = library.filter(
-    (f) => f.kind !== 'drawing' && !f.archived && f.scope.includes(m.id) && /\.pdf$/i.test(f.name),
-  )
+  const linked = library.filter((f) => f.kind !== 'drawing' && !f.archived && f.scope.includes(m.id))
   const absent = Object.keys(m.fields).filter((k) => ['deferred', 'unknown'].includes(m.fields[k].status))
   const reload = () => call('listDrafts').then((x) => x && Storage(x))
   useEffect(() => {
@@ -368,6 +366,51 @@ export function Editor({ initial, close, readOnly = false, after, review }) {
     (x) => x.name.trim().toLowerCase() === m.name.trim().toLowerCase() && x.id !== m.id,
   )
   const edit = !readOnly
+  const [thread, post] = useState([]),
+    [message, type] = useState(''),
+    [permission, permit] = useState(),
+    [pending, wait] = useState(false),
+    [undo, remember] = useState(),
+    [agent, enable] = useState()
+  const log = useRef()
+  useEffect(() => {
+    if (log.current) log.current.scrollTop = log.current.scrollHeight
+  }, [thread, pending])
+  const say = (text, more = {}) => post((old) => [...old, { text, ...more }])
+  async function send(q, allowed = agent, retry = false) {
+    if (!q || pending || busy) return
+    if (!retry) {
+      say(q, { user: true })
+      type('')
+    }
+    wait(true)
+    try {
+      const answer = await call('editorChat', {
+        machine: m,
+        q,
+        allowed,
+        history: thread.slice(-4).map((x) => x.text),
+      })
+      if (!answer) return
+      if (!answer.edits) return say(answer.text, { retry: answer.retry ? q : null })
+      const fields = { ...m.fields },
+        next = { ...m, fields }
+      const lines = Object.entries(answer.edits)
+        .map(([k, v]) => {
+          if (catalog[k]) fields[k] = v
+          else next[k] = v
+          return t(k === 'type' ? 'typeName' : k) + ' · ' + (catalog[k] ? v.value + ' ' + v.unit : String(v))
+        })
+        .join('\n')
+      if (answer.propose && !confirm(t('review') + '?\n' + lines)) return say(t('unchanged'))
+      remember({ before: m, after: next, locks: new Set(locked.current) })
+      for (const k of Object.keys(answer.edits)) locked.current.add(k)
+      M(next)
+      say(t('updatedDraft') + '\n' + lines)
+    } finally {
+      wait(false)
+    }
+  }
   const change = (delta) => M((x) => ({ ...x, ...delta }))
   function update(k, d, bulk = false) {
     locked.current.add(k)
@@ -398,7 +441,6 @@ export function Editor({ initial, close, readOnly = false, after, review }) {
   async function start(allowed, local = false) {
     C(false)
     B(true)
-    F(true)
     try {
       queue.current = []
       Warn(false)
@@ -413,6 +455,16 @@ export function Editor({ initial, close, readOnly = false, after, review }) {
         queue.current = []
         const { importReport, ...out } = result
         Attach(importReport.files)
+        say(
+          t('updatedDraft') +
+            ' · ' +
+            documents.map((x, i) => x.name || files[i].name).join(', ') +
+            '\n' +
+            Object.entries(out.fields)
+              .filter(([k, f]) => f.status === 'known' && !locked.current.has(k))
+              .map(([k, f]) => t(k) + ' · ' + f.value + ' ' + f.unit)
+              .join('\n'),
+        )
         Warn(importReport.errors.length > 0)
         D([])
         const remaining = Object.keys(out.fields).filter(
@@ -491,16 +543,19 @@ export function Editor({ initial, close, readOnly = false, after, review }) {
   }
   function resume(d) {
     locked.current.clear()
+    post([])
+    enable()
     M(d.machine)
     Attach(d.files)
-    F(true)
     D([])
   }
-  function choose(next) {
+  function choose(next, immediate = false) {
     if (!next.length) return
     Missing(false)
-    D(next)
-    if (form) C(true)
+    const combined = [...new Set([...files, ...next])]
+    if (combined.length > 20) return setError(t('batchLimit'))
+    D(combined)
+    if (immediate) C(true)
   }
   const importActions = (
     <>
@@ -562,7 +617,7 @@ export function Editor({ initial, close, readOnly = false, after, review }) {
         multiple
         accept=".pdf"
         onChange={(e) => {
-          choose([...e.target.files])
+          choose([...e.target.files], true)
           e.target.value = ''
         }}
       />
@@ -570,7 +625,9 @@ export function Editor({ initial, close, readOnly = false, after, review }) {
         !busy &&
         storage.drafts
           .filter((d) =>
-            !form ? !machines.some((x) => x.id === d.machine.id) : d === draft && !attached.length,
+            !initial && !seed && !attached.length
+              ? !machines.some((x) => x.id === d.machine.id)
+              : d === draft && !attached.length,
           )
           .map((d) => (
             <div className="spread note" key={d.machine.id}>
@@ -591,212 +648,304 @@ export function Editor({ initial, close, readOnly = false, after, review }) {
               />
             </div>
           ))}
-      {!form && (
-        <>
-          <p>{t('importHelp')}</p>
-          <Field label="name" value={m.name} on={(name) => change({ name })} />
-          <Drop accept=".pdf" multiple on={choose} />
-          <small>{t('attachHelp')}</small>
-        </>
-      )}
-      {form && edit && !m.sample && (
-        <div className="stack card">
-          <div className="spread">
-            <strong>{t('linkedPDF')}</strong>
-            <Button icon={Plus} label="addPDF" disabled={busy} onClick={pick} />
-          </div>
-          <small>{t(attached.length ? 'saveDraftHint' : 'attachHelp')}</small>
-          {[...linked, ...attached].map((f) => (
-            <div className="row" key={f.id}>
-              <Source source={{ id: f.id, file: f.name, page: 1 }} />
-              {!f.count && <small className="warn">{t('noText')}</small>}
-            </div>
-          ))}
-        </div>
-      )}
-      {edit && !busy && !m.sample && storage.loose.length > 0 && (
-        <details open={!form}>
-          <summary>{t('recoverPDF')}</summary>
-          {storage.loose.map((f) => (
-            <div key={f.hash} className="spread">
-              <Button
-                icon={FileText}
-                onClick={async () => Peek(await call('previewLoose', { hash: f.hash }))}
-              >
-                {f.name} · {f.size} KB
-              </Button>
-              <Button
-                label="attach"
-                icon={Plus}
-                onClick={() => choose([...files.filter((d) => d.hash !== f.hash), f])}
-              />
-            </div>
-          ))}
-        </details>
-      )}
-      {peek && (
-        <Modal close={() => Peek()}>
-          <img className="pdfPage" src={peek} alt="PDF" />
-        </Modal>
-      )}
-      {edit && (!form || !!files.length) && !busy && (
-        <>
-          <small>{files.map((f) => f.name).join(' · ')}</small>
-          {importActions}
-          {!form && (
-            <Button
-              label="manualForm"
-              onClick={() => {
-                D([])
-                F(true)
-              }}
-            />
-          )}
-        </>
-      )}
-      {warn && <small className="warn">{t('importWarn')}</small>}
-      {missing && (
-        <Modal close={() => Missing(false)}>
-          <div className="stack">
-            <h2>{t('incomplete')}</h2>
-            <p>{t('missingHelp')}</p>
-            {warn && <small className="warn">{t('importWarn')}</small>}
-            <ul>
-              {absent.map((k) => (
-                <li key={k}>{t(k)}</li>
-              ))}
-              {!m.rows.length && <li>{t('rows')}</li>}
-            </ul>
-            {!m.sample && <Button label="addPDF" className="primary" icon={Plus} onClick={pick} />}
-            <Button label="reviewFields" onClick={() => Missing(false)} />
-            <Button label="laterAll" onClick={defer} />
-          </div>
-        </Modal>
-      )}
-      {allow && (
-        <Consent
-          roles={['extractor', 'vision', 'embeddings']}
-          close={() => C(false)}
-          local={() => start([], true)}
-          proceed={start}
-        />
-      )}
-      {form && (
-        <>
-          {busy && (
-            <div className="spread note sticky">
-              <Type text={info} />
-              <Button label="stop" onClick={() => call('cancel')} />
-            </div>
-          )}
-          {scan && <Scan image={scan} busy />}
-          {edit ? (
-            <>
-              <div className="grid">
-                {['name', 'manufacturer', 'type', 'aliases', 'notes'].map((k) => (
-                  <Field
-                    key={k}
-                    label={k === 'type' ? 'typeName' : k}
-                    value={Array.isArray(m[k]) ? m[k].join(',') : m[k]}
-                    on={(v) => change({ [k]: Array.isArray(m[k]) ? v.split(',') : v })}
-                  />
-                ))}
-              </div>
-              {absent.length > 0 && <Button label="laterAll" onClick={defer} />}
-              <Field label="allUnknown" type="checkbox" value={all} on={H} />
-            </>
-          ) : (
-            <p>
-              {m.manufacturer} · {m.type} {m.notes.join(' ')}
-            </p>
-          )}
-          {Object.entries(groups).map(([k, fields]) => (
-            <section className="stack" key={k}>
-              <h2>{t(k)}</h2>
-              <div className="grid fields">
-                {fields.map((field) => (
-                  <FieldCard
-                    key={field}
-                    k={field}
-                    edit={edit}
-                    f={m.fields[field]}
-                    all={all}
-                    update={(d, bulk) => update(field, d, bulk)}
-                  />
-                ))}
-              </div>
-            </section>
-          ))}
-          <Rows
-            m={m}
-            edit={edit}
-            update={(rows) => {
-              locked.current.add('rows')
-              change({ rows })
-            }}
-          />
-          {edit && duplicate ? (
-            <div className="card stack">
-              <h3>{t('exists')}</h3>
-              {Object.keys(catalog).map((k) => (
-                <div key={k} className="spread">
-                  {t(k)}
-                  <span>
-                    {duplicate.fields[k].value ?? t(duplicate.fields[k].status)} →{' '}
-                    {m.fields[k].value ?? t(m.fields[k].status)}
-                  </span>
+      <div className={edit ? 'machineWorkspace' : 'stack'}>
+        {edit && (
+          <div className="machineThread stack">
+            <div className="threadLog" role="log" ref={log}>
+              <strong>Mexpol AI</strong>
+              <p>{t('editorWelcome')}</p>
+              {thread.map((item, i) => (
+                <div className={item.user ? 'editUser' : 'editReply'} key={i}>
+                  <p>{item.text}</p>
+                  {item.retry && i === thread.length - 1 && !agent && (
+                    <Button label="useEditorAI" onClick={() => permit(item.retry)} />
+                  )}
                 </div>
               ))}
-              {duplicate.sample && <p>{t('createReal')}</p>}
-              <Button label="merge" disabled={busy || duplicate.sample} onClick={() => save(true)} />
-              <Button
-                label="newVersion"
-                onClick={() => change({ name: m.name + ' · ' + (machines.length + 1) })}
-              />
+              {pending && <p>…</p>}
+              {undo?.after === m && (
+                <Button
+                  label="undo"
+                  disabled={busy || pending}
+                  onClick={() => {
+                    M(undo.before)
+                    locked.current = undo.locks
+                    remember()
+                    say(t('undo'))
+                  }}
+                />
+              )}
             </div>
-          ) : (
-            edit && (
-              <Button
-                label="save"
-                className="primary"
-                disabled={busy || !m.name.trim()}
-                onClick={() => save()}
+            {permission && (
+              <Consent
+                roles={['agent']}
+                close={() => permit()}
+                proceed={(ids) => {
+                  permit()
+                  enable(ids)
+                  if (typeof permission === 'string') send(permission, ids, true)
+                }}
               />
-            )
-          )}
-          {changes && (
-            <details>
-              <summary>{t('changes')}</summary>
-              {changes
-                .filter((x) => x.machine === m.id)
-                .map((v, i) => (
-                  <p key={i}>
-                    {new Date(v.at).toLocaleString()} · {t('admin')} · {t(v.field)} · {v.old?.value ?? '—'} →{' '}
-                    {v.next.value ?? t(v.next.status)}
-                  </p>
+            )}
+            {!m.sample && (
+              <div className="stack fileTray">
+                {Array.from(new Map([...linked, ...attached].map((x) => [x.id, x])).values()).map((f) => (
+                  <div className="row" key={f.id}>
+                    <Source source={{ id: f.id, file: f.name, page: 1 }} />
+                    {!f.count && <small className="warn">{t('noText')}</small>}
+                  </div>
                 ))}
-            </details>
+              </div>
+            )}
+            {edit && !busy && !m.sample && storage.loose.length > 0 && (
+              <details>
+                <summary>{t('recoverPDF')}</summary>
+                {storage.loose.map((f) => (
+                  <div key={f.hash} className="spread">
+                    <Button
+                      icon={FileText}
+                      onClick={async () => Peek(await call('previewLoose', { hash: f.hash }))}
+                    >
+                      {f.name} · {f.size} KB
+                    </Button>
+                    <Button
+                      label="attach"
+                      icon={Plus}
+                      onClick={() => choose([...files.filter((d) => d.hash !== f.hash), f])}
+                    />
+                  </div>
+                ))}
+              </details>
+            )}
+            {peek && (
+              <Modal close={() => Peek()}>
+                <img className="pdfPage" src={peek} alt="PDF" />
+              </Modal>
+            )}
+            {!m.sample && !busy && !pending && (
+              <>
+                {files.length > 0 && (
+                  <div className="stack fileTray">
+                    {files.map((f, i) => (
+                      <button key={i} onClick={() => D(files.filter((x) => x !== f))}>
+                        {f.name} ×
+                      </button>
+                    ))}
+                    {importActions}
+                  </div>
+                )}
+                <Drop accept=".pdf,.docx,.xlsx,.txt,.csv,.md,.png,.jpeg,.jpg,.webp" multiple on={choose} />
+              </>
+            )}
+            <div className="editComposer">
+              <textarea
+                rows={2}
+                placeholder={t('editorHint')}
+                value={message}
+                maxLength={4000}
+                onChange={(e) => type(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                    e.preventDefault()
+                    send(message.trim())
+                  }
+                }}
+              />
+              <div className="spread">
+                <Button
+                  label={agent ? 'localChat' : 'useEditorAI'}
+                  disabled={pending || busy}
+                  onClick={() => (agent ? enable() : permit(true))}
+                />
+                <Button
+                  className="primary"
+                  label="send"
+                  disabled={pending || busy || !message.trim()}
+                  onClick={() => send(message.trim())}
+                />
+              </div>
+            </div>
+            {!m.sample && <small>{t('attachHelp')}</small>}
+          </div>
+        )}
+        <aside className="stack machineSide" inert={pending || undefined}>
+          {edit && (
+            <div className="spread sideTop">
+              <strong>
+                {t('machine')} · {Object.values(m.fields).filter((f) => f.status === 'known').length}/
+                {Object.keys(catalog).length}
+              </strong>
+              {!duplicate && (
+                <Button
+                  label="save"
+                  className="primary"
+                  disabled={busy || !!files.length || !m.name.trim()}
+                  onClick={() => save()}
+                />
+              )}
+            </div>
           )}
-          {busy && <Cursor queue={queue} locked={locked} apply={apply} />}
-        </>
-      )}
+          {warn && <small className="warn">{t('importWarn')}</small>}
+          {missing && (
+            <Modal close={() => Missing(false)}>
+              <div className="stack">
+                <h2>{t('incomplete')}</h2>
+                <p>{t('missingHelp')}</p>
+                {warn && <small className="warn">{t('importWarn')}</small>}
+                <ul>
+                  {absent.map((k) => (
+                    <li key={k}>{t(k)}</li>
+                  ))}
+                  {!m.rows.length && <li>{t('rows')}</li>}
+                </ul>
+                {!m.sample && <Button label="addPDF" className="primary" icon={Plus} onClick={pick} />}
+                <Button label="reviewFields" onClick={() => Missing(false)} />
+                <Button label="laterAll" onClick={defer} />
+              </div>
+            </Modal>
+          )}
+          {allow && (
+            <Consent
+              roles={['extractor', 'vision', 'embeddings']}
+              close={() => C(false)}
+              local={() => start([], true)}
+              proceed={start}
+            />
+          )}
+          <>
+            {busy && (
+              <div className="spread note sticky">
+                <Type text={info} />
+                <Button label="stop" onClick={() => call('cancel')} />
+              </div>
+            )}
+            {scan && <Scan image={scan} busy />}
+            {edit ? (
+              <>
+                <div className="grid">
+                  {['name', 'manufacturer', 'type', 'aliases', 'notes'].map((k) => (
+                    <Field
+                      key={k}
+                      label={k === 'type' ? 'typeName' : k}
+                      value={Array.isArray(m[k]) ? m[k].join(',') : m[k]}
+                      on={(v) => change({ [k]: Array.isArray(m[k]) ? v.split(',') : v })}
+                    />
+                  ))}
+                </div>
+                {absent.length > 0 && <Button label="laterAll" onClick={defer} />}
+                <Field label="allUnknown" type="checkbox" value={all} on={H} />
+              </>
+            ) : (
+              <p>
+                {m.manufacturer} · {m.type} {m.notes.join(' ')}
+              </p>
+            )}
+            {Object.entries(groups).map(([k, fields]) => (
+              <section className="stack" key={k}>
+                <h2>{t(k)}</h2>
+                <div className="grid fields">
+                  {fields.map((field) => (
+                    <FieldCard
+                      key={field}
+                      k={field}
+                      edit={edit}
+                      f={m.fields[field]}
+                      all={all}
+                      update={(d, bulk) => update(field, d, bulk)}
+                    />
+                  ))}
+                </div>
+              </section>
+            ))}
+            <Rows
+              m={m}
+              edit={edit}
+              update={(rows) => {
+                locked.current.add('rows')
+                change({ rows })
+              }}
+            />
+            {edit && duplicate && (
+              <div className="card stack">
+                <h3>{t('exists')}</h3>
+                {Object.keys(catalog).map((k) => (
+                  <div key={k} className="spread">
+                    {t(k)}
+                    <span>
+                      {duplicate.fields[k].value ?? t(duplicate.fields[k].status)} →{' '}
+                      {m.fields[k].value ?? t(m.fields[k].status)}
+                    </span>
+                  </div>
+                ))}
+                {duplicate.sample && <p>{t('createReal')}</p>}
+                <Button
+                  label="merge"
+                  disabled={busy || !!files.length || duplicate.sample}
+                  onClick={() => save(true)}
+                />
+                <Button
+                  label="newVersion"
+                  onClick={() => change({ name: m.name + ' · ' + (machines.length + 1) })}
+                />
+              </div>
+            )}
+            {changes && (
+              <details>
+                <summary>{t('changes')}</summary>
+                {changes
+                  .filter((x) => x.machine === m.id)
+                  .map((v, i) => (
+                    <p key={i}>
+                      {new Date(v.at).toLocaleString()} · {t('admin')} · {t(v.field)} · {v.old?.value ?? '—'}{' '}
+                      → {v.next.value ?? t(v.next.status)}
+                    </p>
+                  ))}
+              </details>
+            )}
+            {busy && <Cursor queue={queue} locked={locked} apply={apply} />}
+          </>
+        </aside>
+      </div>
     </div>
   )
 }
 export function Machines({ admin = false }) {
   const {
-      state: { machines },
+      state: { machines, demos = [], drawings = [] },
       call,
       t,
       navigate,
     } = useApp(),
     [q, Q] = useState(''),
     [selected, S] = useState(),
+    [demo, view] = useState(),
+    [images, display] = useState(),
     [show, F] = useState(false)
+  const sets = demo ? drawings.filter((f) => f.builtin && f.tags.split(', ').includes(demo.name)) : []
+  function copyDemo() {
+    const m = blank(demo.name)
+    m.type = demo.family
+    m.notes = [t('catalogNote'), demo.url, ...demo.specs.map((f) => f.label + ' ' + f.value + ' ' + f.unit)]
+    for (const f of demo.specs)
+      if (f.key && typeof f.value === 'number')
+        Object.assign(m.fields[f.key], {
+          value: f.value,
+          status: 'known',
+          confidence: 0.7,
+          source: { file: 'Mexpol · ' + demo.name },
+        })
+    view()
+    S({ seed: m })
+  }
   return (
     <main className="stack">
       {selected ? (
-        <Editor initial={selected === true ? undefined : selected} readOnly={!admin} close={() => S()} />
+        <Editor
+          seed={selected.seed}
+          initial={selected === true || selected.seed ? undefined : selected}
+          readOnly={!admin}
+          close={() => S()}
+        />
       ) : (
         <>
           <div className="spread">
@@ -809,7 +958,7 @@ export function Machines({ admin = false }) {
             />
           </div>
           <input placeholder={t('search')} value={q} onChange={(e) => Q(e.target.value)} />
-          {!machines.length && <p>{t('empty')}</p>}
+
           <div className="grid">
             {machines
               .filter((x) =>
@@ -853,6 +1002,64 @@ export function Machines({ admin = false }) {
                 )
               })}
           </div>
+          <h2>
+            {t('demoCatalog')} · {demos.length}
+          </h2>
+          <small>{t('demoHint')}</small>
+          <div className="grid demoGrid">
+            {demos
+              .filter((x) =>
+                (x.name + x.family)
+                  .replace(/\W/g, '')
+                  .toLowerCase()
+                  .includes(q.replace(/\W/g, '').toLowerCase()),
+              )
+              .map((x) => (
+                <button key={x.name} onClick={() => view(x)}>
+                  <strong>{x.name}</strong>
+                  <small>{x.family}</small>
+                </button>
+              ))}
+          </div>
+          {demo && (
+            <Modal close={() => view()}>
+              <div className="stack demoDetails">
+                <h2>{demo.name}</h2>
+                <strong>{demo.family}</strong>
+                {demo.specs.map((f) => (
+                  <div key={f.attr} className="spread">
+                    <span>{f.label}</span>
+                    <b>
+                      {f.value} {f.unit}
+                    </b>
+                  </div>
+                ))}
+                {!demo.specs.length && <p>{t('noTable')}</p>}
+                <small>{demo.url}</small>
+                <small>{t('catalogNote')}</small>
+                {sets.length > 0 && (
+                  <>
+                    <h3>{t('drawings')}</h3>
+                    {sets.map((f) => (
+                      <Button
+                        key={f.id}
+                        onClick={() =>
+                          display(
+                            Array.from({ length: f.pages }, (_, i) => ({ ...f, page: i + 1, file: f.name })),
+                          )
+                        }
+                      >
+                        {f.title} · {f.pages}
+                      </Button>
+                    ))}
+                    <small>{t('variantHint')}</small>
+                  </>
+                )}
+                {admin && <Button className="primary" label="copyDemo" onClick={copyDemo} />}
+              </div>
+            </Modal>
+          )}
+          {images && <Viewer items={images} start={0} close={() => display()} />}
           {admin && (
             <>
               <Button label="import" onClick={() => F(true)} />

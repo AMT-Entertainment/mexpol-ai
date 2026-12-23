@@ -1,0 +1,931 @@
+[
+  {
+    "name": "OSA 100",
+    "family": "AFM DEFUM · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/afm-defum-produkte/afm-cnc-drehmaschine/cnc-drehmaschine-osa-100",
+    "values": {
+      "1": 250,
+      "2": 128,
+      "5": 45,
+      "6": "3.7 / 5.5 (S1/S6)",
+      "13": 4800,
+      "14": 5,
+      "17": 280,
+      "19": 180
+    }
+  },
+  {
+    "name": "VENUS 200",
+    "family": "AFM DEFUM · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/afm-defum-produkte/afm-cnc-drehmaschine",
+    "values": {
+      "15": 190,
+      "16": 400
+    }
+  },
+  {
+    "name": "VENUS 350",
+    "family": "AFM DEFUM · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/afm-defum-produkte/afm-cnc-drehmaschine",
+    "values": {
+      "15": 330,
+      "16": 520
+    }
+  },
+  {
+    "name": "TAE 35N Hanka",
+    "family": "AFM DEFUM · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/afm-defum-produkte/afm-cnc-drehmaschine",
+    "values": {
+      "15": 330,
+      "16": 490
+    }
+  },
+  {
+    "name": "TAE 45N",
+    "family": "AFM DEFUM · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/afm-defum-produkte/afm-cnc-drehmaschine",
+    "values": {
+      "15": 390,
+      "16": "500 / 1000"
+    }
+  },
+  {
+    "name": "TUG 56MN Maryna",
+    "family": "AFM DEFUM · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/afm-defum-produkte/afm-cnc-drehmaschine/cnc-drehmaschine-tug-56mn",
+    "values": {
+      "15": 560,
+      "16": "925 / 1425"
+    }
+  },
+  {
+    "name": "KND-HD",
+    "family": "AFM DEFUM · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/afm-defum-produkte/karusselldrehmaschinen",
+    "values": {
+      "15": 1500,
+      "16": 900
+    }
+  },
+  {
+    "name": "KND 140/160N",
+    "family": "AFM DEFUM · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/afm-defum-produkte/karusselldrehmaschinen",
+    "values": {
+      "15": 1600,
+      "16": 700
+    }
+  },
+  {
+    "name": "EV 35 Giewont",
+    "family": "AFM DEFUM · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/afm-defum-produkte/karusselldrehmaschinen",
+    "values": {
+      "15": 315,
+      "16": 490
+    }
+  },
+  {
+    "name": "R 280",
+    "family": "AFM DEFUM · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/afm-defum-produkte/cnc-vertikal-bearbeitungszentren",
+    "values": {
+      "17": 280,
+      "18": 280,
+      "19": 420
+    }
+  },
+  {
+    "name": "R 550",
+    "family": "AFM DEFUM · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/afm-defum-produkte/cnc-vertikal-bearbeitungszentren",
+    "values": {
+      "17": 550,
+      "18": 410,
+      "19": 510
+    }
+  },
+  {
+    "name": "R 1000",
+    "family": "AFM DEFUM · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/afm-defum-produkte/cnc-vertikal-bearbeitungszentren",
+    "values": {
+      "17": 1000,
+      "18": 510,
+      "19": 560
+    }
+  },
+  {
+    "name": "R 1600",
+    "family": "AFM DEFUM · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/afm-defum-produkte/cnc-vertikal-bearbeitungszentren",
+    "values": {
+      "17": 1600,
+      "18": 820,
+      "19": 900
+    }
+  },
+  {
+    "name": "FF Horizontal",
+    "family": "JAFO · FF",
+    "url": "https://sites.google.com/view/mexpol-info/fräsmaschinen",
+    "values": {}
+  },
+  {
+    "name": "FF Vertical",
+    "family": "JAFO · FF",
+    "url": "https://sites.google.com/view/mexpol-info/fräsmaschinen",
+    "values": {}
+  },
+  {
+    "name": "FF Universal",
+    "family": "JAFO · FF",
+    "url": "https://sites.google.com/view/mexpol-info/fräsmaschinen",
+    "values": {}
+  },
+  {
+    "name": "FWH32CNC",
+    "family": "JAFO · FF",
+    "url": "https://sites.google.com/view/mexpol-info/fräsmaschinen",
+    "values": {}
+  },
+  {
+    "name": "FWH-33CNC",
+    "family": "JAFO · FF",
+    "url": "https://sites.google.com/view/mexpol-info/fräsmaschinen",
+    "values": {}
+  },
+  {
+    "name": "AVIA Universal",
+    "family": "AVIA",
+    "url": "https://sites.google.com/view/mexpol-info/fräsmaschinen",
+    "values": {}
+  },
+  {
+    "name": "AVIA Heidenhain · Point-to-point",
+    "family": "AVIA",
+    "url": "https://sites.google.com/view/mexpol-info/fräsmaschinen",
+    "values": {}
+  },
+  {
+    "name": "AVIA Heidenhain CNC",
+    "family": "AVIA",
+    "url": "https://sites.google.com/view/mexpol-info/fräsmaschinen",
+    "values": {}
+  },
+  {
+    "name": "TUS 325",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/tus-325",
+    "values": {}
+  },
+  {
+    "name": "TUB 400",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/tub-400",
+    "values": {}
+  },
+  {
+    "name": "TUB 600",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/tub-600",
+    "values": {}
+  },
+  {
+    "name": "TUS 580",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL",
+    "values": {}
+  },
+  {
+    "name": "TUS 400",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/tus-400500",
+    "values": {
+      "0": 220,
+      "1": 440,
+      "2": 240,
+      "3": 400,
+      "5": 72,
+      "6": 11,
+      "14": 20,
+      "13": 2000,
+      "7": 120,
+      "8": 315,
+      "9": 130,
+      "10": 90,
+      "11": 230
+    }
+  },
+  {
+    "name": "TUS 500",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/tus-400500",
+    "values": {
+      "0": 250,
+      "1": 500,
+      "2": 300,
+      "3": 400,
+      "5": 72,
+      "6": 11,
+      "14": 20,
+      "13": 2000,
+      "7": 120,
+      "8": 315,
+      "9": 130,
+      "10": 90,
+      "11": 230
+    }
+  },
+  {
+    "name": "TUS 500T",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/tus-500t630730",
+    "values": {
+      "0": 250,
+      "1": 500,
+      "2": 300,
+      "3": 400,
+      "5": 103,
+      "6": 11,
+      "7": 120,
+      "8": 315,
+      "9": 130,
+      "10": 90,
+      "11": 230,
+      "12": "16–63 / 63–250 / 355–1400",
+      "13": 1400,
+      "14": 16
+    }
+  },
+  {
+    "name": "TUS 630",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/tus-500t630730",
+    "values": {
+      "0": 315,
+      "1": 630,
+      "2": 430,
+      "3": 400,
+      "5": 103,
+      "6": 11,
+      "7": 120,
+      "8": 315,
+      "9": 130,
+      "10": 90,
+      "11": 230,
+      "12": "16–63 / 63–250 / 315–1250",
+      "13": 1250,
+      "14": 16
+    }
+  },
+  {
+    "name": "TUS 730",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/tus-500t630730",
+    "values": {
+      "0": 365,
+      "1": 730,
+      "2": 500,
+      "3": 400,
+      "5": 103,
+      "6": 11,
+      "7": 120,
+      "8": 390,
+      "9": 130,
+      "10": 90,
+      "11": 230,
+      "12": "16–63 / 63–250 / 315–1250",
+      "13": 1250,
+      "14": 16
+    }
+  },
+  {
+    "name": "TUB 660",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung",
+    "values": {
+      "0": 330,
+      "1": 660,
+      "2": 420
+    }
+  },
+  {
+    "name": "TUB 760",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/tub-660760860",
+    "values": {}
+  },
+  {
+    "name": "TUB 860",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/tub-660760860",
+    "values": {}
+  },
+  {
+    "name": "TUS 800",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/tus-80010001250",
+    "values": {
+      "0": 400,
+      "1": 890,
+      "2": 490,
+      "3": 700,
+      "5": 155,
+      "6": 30,
+      "7": 160,
+      "8": 525,
+      "9": 270,
+      "10": 125,
+      "11": 260,
+      "12": "3.7–15.6 / 14.7–62 / 58–250 / 235–1000",
+      "13": 1000,
+      "14": 3.7
+    }
+  },
+  {
+    "name": "TUS 1000",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/tus-80010001250",
+    "values": {
+      "0": 500,
+      "1": 1090,
+      "2": 690,
+      "3": 700,
+      "5": 155,
+      "6": 30,
+      "7": 160,
+      "8": 525,
+      "9": 270,
+      "10": 125,
+      "11": 260,
+      "12": "3.7–15.6 / 14.7–62 / 58–250 / 235–1000",
+      "13": 1000,
+      "14": 3.7
+    }
+  },
+  {
+    "name": "TUS 1250",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/tus-80010001250",
+    "values": {
+      "0": 625,
+      "1": 1320,
+      "2": 940,
+      "3": 700,
+      "5": 155,
+      "6": 30,
+      "7": 160,
+      "8": 625,
+      "9": 270,
+      "10": 125,
+      "11": 260,
+      "12": "3.7–15.6 / 14.7–62 / 58–250 / 235–1000",
+      "13": 1000,
+      "14": 3.7
+    }
+  },
+  {
+    "name": "TUS 1410",
+    "family": "Mexpol · TUS / TUB",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/tus-1410",
+    "values": {
+      "0": 705,
+      "1": 1410,
+      "2": 1000,
+      "3": 800,
+      "5": 205,
+      "6": 45,
+      "14": 1.5,
+      "13": 500,
+      "7": 160,
+      "8": 730,
+      "9": 350,
+      "10": 200,
+      "11": 300,
+      "12": "1.5–8 / 5–31 / 20–125 / 80–500"
+    }
+  },
+  {
+    "name": "TUB 580C",
+    "family": "Mexpol · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/cnc-drehmaschinen/tub-580-c",
+    "values": {}
+  },
+  {
+    "name": "TUB 660C",
+    "family": "Mexpol · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/cnc-drehmaschinen/tub-660-760-860c",
+    "values": {}
+  },
+  {
+    "name": "TUB 760C",
+    "family": "Mexpol · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/cnc-drehmaschinen/tub-660-760-860c",
+    "values": {}
+  },
+  {
+    "name": "TUB 860C",
+    "family": "Mexpol · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/cnc-drehmaschinen/tub-660-760-860c",
+    "values": {}
+  },
+  {
+    "name": "TUS 800C",
+    "family": "Mexpol · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/cnc-drehmaschinen/tus-80010001250-c",
+    "values": {
+      "1": 890,
+      "2": 490,
+      "3": 700,
+      "5": 155,
+      "8": 525,
+      "10": 125,
+      "11": 250,
+      "12": "3.7–15.6 / 14.7–62 / 58–250 / 235–1000",
+      "13": 1000,
+      "14": 3.7
+    }
+  },
+  {
+    "name": "TUS 1000C",
+    "family": "Mexpol · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/cnc-drehmaschinen/tus-80010001250-c",
+    "values": {
+      "1": 1090,
+      "2": 690,
+      "3": 700,
+      "5": 155,
+      "8": 650,
+      "10": 125,
+      "11": 250,
+      "12": "3.7–15.6 / 14.7–62 / 58–250 / 235–1000",
+      "13": 1000,
+      "14": 3.7
+    }
+  },
+  {
+    "name": "TUS 1250C",
+    "family": "Mexpol · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/cnc-drehmaschinen/tus-80010001250-c",
+    "values": {
+      "1": 1320,
+      "2": 940,
+      "3": 700,
+      "5": 155,
+      "8": 650,
+      "10": 125,
+      "11": 250,
+      "12": "3.7–15.6 / 14.7–62 / 58–250 / 235–1000",
+      "13": 1000,
+      "14": 3.7
+    }
+  },
+  {
+    "name": "TUS 800MN",
+    "family": "Mexpol · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/cnc-drehmaschinen/tus-80010001250-mn",
+    "values": {
+      "1": 890,
+      "2": 490,
+      "3": 700,
+      "5": 155,
+      "8": 525,
+      "10": 125,
+      "11": 250,
+      "6": 30,
+      "12": "2–180 / 8–700",
+      "13": 700,
+      "14": 2
+    }
+  },
+  {
+    "name": "TUS 1000MN",
+    "family": "Mexpol · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/cnc-drehmaschinen/tus-80010001250-mn",
+    "values": {
+      "1": 1090,
+      "2": 690,
+      "3": 700,
+      "5": 155,
+      "8": 650,
+      "10": 125,
+      "11": 250,
+      "6": 30,
+      "12": "2–180 / 8–700",
+      "13": 700,
+      "14": 2
+    }
+  },
+  {
+    "name": "TUS 1250MN",
+    "family": "Mexpol · CNC",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/cnc-drehmaschinen/tus-80010001250-mn",
+    "values": {
+      "1": 1320,
+      "2": 940,
+      "3": 700,
+      "5": 155,
+      "8": 650,
+      "10": 125,
+      "11": 250,
+      "6": 30,
+      "12": "2–180 / 8–700",
+      "13": 700,
+      "14": 2
+    }
+  },
+  {
+    "name": "LS 600 M",
+    "family": "Mexpol · Servo",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/servokonventionelle/technische-daten",
+    "values": {
+      "0": 300,
+      "1": 600,
+      "2": 400,
+      "3": 400,
+      "5": 80,
+      "6": 11,
+      "13": 2000
+    }
+  },
+  {
+    "name": "TBA",
+    "family": "Mexpol · Legacy",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL",
+    "values": {}
+  },
+  {
+    "name": "CU 325",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/cu-325",
+    "values": {
+      "0": 165,
+      "1": 325,
+      "2": 190,
+      "3": 200,
+      "5": 32,
+      "6": 2.2,
+      "8": 150,
+      "9": 95,
+      "10": 40,
+      "11": 100,
+      "12": "85–2000 (42.5–2000)",
+      "13": 2000
+    }
+  },
+  {
+    "name": "C400 TM",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/c400-tm",
+    "values": {
+      "0": 200,
+      "1": 400,
+      "2": 235,
+      "3": 320,
+      "5": 52,
+      "6": 4,
+      "8": 235,
+      "9": 110,
+      "10": 50,
+      "11": 100,
+      "13": 2240,
+      "14": 50
+    }
+  },
+  {
+    "name": "CU 400",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/cu-400500",
+    "values": {}
+  },
+  {
+    "name": "CU 500",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/cu-400500",
+    "values": {}
+  },
+  {
+    "name": "CU 400M",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/cu-400m-500m-580m",
+    "values": {
+      "0": 220,
+      "1": 440,
+      "2": 240,
+      "3": 400,
+      "5": 72,
+      "6": "7.5 / 11",
+      "8": 315,
+      "9": 130,
+      "10": 90,
+      "11": 230,
+      "13": 2000,
+      "14": 20
+    }
+  },
+  {
+    "name": "CU 500M",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/cu-400m-500m-580m",
+    "values": {
+      "0": 250,
+      "1": 500,
+      "2": 300,
+      "3": 400,
+      "5": 72,
+      "6": "7.5 / 11",
+      "8": 315,
+      "9": 130,
+      "10": 90,
+      "11": 230,
+      "13": 2000,
+      "14": 20
+    }
+  },
+  {
+    "name": "CU 580M",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/cu-400m-500m-580m",
+    "values": {
+      "0": 290,
+      "1": 580,
+      "2": 380,
+      "3": 400,
+      "5": 72,
+      "6": "7.5 / 11",
+      "8": 315,
+      "9": 130,
+      "10": 90,
+      "11": 230,
+      "13": 2000,
+      "14": 20
+    }
+  },
+  {
+    "name": "C11 MC / C11 MT (?)",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/c11-mt",
+    "values": {
+      "0": 300,
+      "1": 600,
+      "2": 400,
+      "3": 400,
+      "5": 80,
+      "6": 7.5,
+      "8": 315,
+      "9": 130,
+      "10": 90,
+      "11": 230,
+      "13": 2000,
+      "14": 11.5
+    }
+  },
+  {
+    "name": "CU 500MT",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/cu500mt-cu630-cu730",
+    "values": {
+      "0": 250,
+      "1": 500,
+      "2": 300,
+      "3": 400,
+      "5": 103,
+      "6": 7.5,
+      "8": 315,
+      "9": 130,
+      "10": 90,
+      "11": 230
+    }
+  },
+  {
+    "name": "CU 630",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/cu500mt-cu630-cu730",
+    "values": {
+      "0": 315,
+      "1": 630,
+      "2": 430,
+      "3": 400,
+      "5": 103,
+      "6": 11,
+      "8": 390,
+      "9": 130,
+      "10": 90,
+      "11": 230
+    }
+  },
+  {
+    "name": "CU 730",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/cu500mt-cu630-cu730",
+    "values": {
+      "0": 365,
+      "1": 730,
+      "2": 500,
+      "3": 400,
+      "5": 103,
+      "6": 11,
+      "8": 390,
+      "9": 130,
+      "10": 90,
+      "11": 230
+    }
+  },
+  {
+    "name": "C10 T",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/c10-t-c10-tm",
+    "values": {
+      "0": 330,
+      "1": 660,
+      "2": 420,
+      "3": 560,
+      "5": 103,
+      "6": 11,
+      "14": 9,
+      "13": 1320
+    }
+  },
+  {
+    "name": "C10 TM",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/c10-t-c10-tm",
+    "values": {
+      "0": 380,
+      "1": 760,
+      "2": 520,
+      "3": 560,
+      "5": 132,
+      "6": 11,
+      "14": 7.5,
+      "13": 1015
+    }
+  },
+  {
+    "name": "C10 TH",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/c10-t-c10-tm",
+    "values": {
+      "0": 430,
+      "1": 860,
+      "2": 620,
+      "3": 560,
+      "5": 132,
+      "6": 11,
+      "14": 7.5,
+      "13": 1015
+    }
+  },
+  {
+    "name": "CU 800",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/cu-80010001250",
+    "values": {
+      "3": 700
+    }
+  },
+  {
+    "name": "CU 1000",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/cu-80010001250",
+    "values": {
+      "3": 700
+    }
+  },
+  {
+    "name": "CU 1250",
+    "family": "ZMM",
+    "url": "https://sites.google.com/view/mexpol-info/zmm-bulgaria-universal-drehmaschinen/cu-80010001250",
+    "values": {
+      "3": 700
+    }
+  },
+  {
+    "name": "TPK",
+    "family": "FUM Poreba · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "TRP",
+    "family": "FUM Poreba · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "TR",
+    "family": "FUM Poreba · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "TRC",
+    "family": "FUM Poreba · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "TRB",
+    "family": "FUM Poreba · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "TUR-560",
+    "family": "FAT Wroclaw · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "TUR-630",
+    "family": "FAT Wroclaw · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "FWR",
+    "family": "JAFO · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "FWH",
+    "family": "JAFO · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "FWF",
+    "family": "JAFO · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "TUM-35",
+    "family": "Famot · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "C-20",
+    "family": "AVIA · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "D-32",
+    "family": "AVIA · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "D-40",
+    "family": "AVIA · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "F-40P1",
+    "family": "AVIA · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "FN20",
+    "family": "INTOS · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "FNGJ20",
+    "family": "INTOS · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "FNGJ30",
+    "family": "INTOS · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "FNGJ32",
+    "family": "INTOS · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "FNGJ40",
+    "family": "INTOS · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  },
+  {
+    "name": "FNGJ50",
+    "family": "INTOS · Service",
+    "url": "https://sites.google.com/view/mexpol-info/ersatzteilverkauf",
+    "values": {}
+  }
+]

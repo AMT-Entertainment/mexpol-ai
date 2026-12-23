@@ -231,10 +231,15 @@ async function converse(s, d) {
     (d.parent && s.last?.id === d.parent ? [s.last] : [])
   const prev = turns.at(-1),
     expression = arithmetic(normalized)
-  if (!d.formula && !taskWords.test(n)) {
-    const spec = require('./catalog.cjs').lookup(q, s.p.lang, prev?.answer.catalog)
-    if (spec) {
+  if (!d.formula && !hasDrawing(n) && !taskWords.test(n)) {
+    const spec = require('./catalog.cjs').lookup(q, s.p.lang, prev?.answer.catalog, (model) => {
       s.emit({ type: 'plan', key: 'planLookup' })
+      const compact = (x) => norm(x).replaceAll(' ', '')
+      return s.db.machines.some(
+        (m) => !m.sample && [m.name, ...(m.aliases || [])].some((a) => compact(a) === compact(model)),
+      )
+    })
+    if (spec) {
       if (spec.missing) return reply(t.catalogMissing, { basis: 'none', plan: 'planLookup' })
       const text = [spec.model + ' · ' + spec.label, spec.display + ' ' + spec.unit].join(' · ').trim()
       return reply(text, {
@@ -263,6 +268,7 @@ async function converse(s, d) {
   const fallback = relative ? 'machine' : localIntent(n, normalized, !!previousTechnical)
   let route
   if (d.formula) route = { intent: 'formula' }
+  else if (hasDrawing(n)) route = { intent: 'drawing' }
   else if (expression) route = { intent: 'math', expression }
   else if (Object.keys(d.resolved || {}).length) route = { intent: 'machine' }
   else if (

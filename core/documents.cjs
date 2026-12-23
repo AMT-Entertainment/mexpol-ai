@@ -82,7 +82,7 @@ async function pdf(bytes, ocr, preview, limit = 1800) {
 }
 async function ingest(
   s,
-  { name, data, allowEmpty = false, scope = [], trust = 'unverified', lang = s.p.lang },
+  { name, data, allowEmpty = false, local = false, scope = [], trust = 'unverified', lang = s.p.lang },
   ocr,
 ) {
   const bytes = Buffer.from(data)
@@ -113,7 +113,7 @@ async function ingest(
     }
   }
   check(chunks.length || allowEmpty, 'format')
-  for (let j = 0; j < chunks.length; j += 16) {
+  for (let j = 0; !local && j < chunks.length; j += 16) {
     s.guard()
     s.emit({ type: 'index', name, current: j, total: chunks.length })
     const vectors = await embed(

@@ -262,14 +262,18 @@ export function Drawings() {
                     .filter(Boolean)
                     .join(' · ')}
                 </small>
-                <Button
-                  label="delete"
-                  icon={Trash}
-                  only
-                  onClick={() => {
-                    if (confirm(t('confirmDelete'))) call('deleteFile', { id: f.id })
-                  }}
-                />
+                {f.builtin ? (
+                  <small>{f.source}</small>
+                ) : (
+                  <Button
+                    label="delete"
+                    icon={Trash}
+                    only
+                    onClick={() => {
+                      if (confirm(t('confirmDelete'))) call('deleteFile', { id: f.id })
+                    }}
+                  />
+                )}
               </div>
             </div>
           )

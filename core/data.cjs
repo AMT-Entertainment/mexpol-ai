@@ -65,6 +65,7 @@ function state(s) {
   const { machines, materials, files, qa, sheets, reviews, coverage, changes } = s.db
   return {
     machines,
+    demos: require('./catalog.cjs').demos(s.p.lang),
     materials,
     ...(s.open
       ? {

@@ -1,3 +1,4 @@
+const { library, matching } = require('./library.cjs')
 const fs = require('node:fs'),
   crypto = require('node:crypto')
 const { check } = require('./store.cjs'),
@@ -25,6 +26,7 @@ function find(db, q, machine) {
   const chosen = matches
     .filter((x) => all || x.pos < Infinity || (!exactMatch && x.score))
     .sort((a, b) => a.pos - b.pos || b.score - a.score)
+  chosen.push(...matching(n, all).map((f) => ({ f })))
   const page = Number(q.match(/(?:page|seite|blatt|strona)\s*(\d+)/i)?.[1])
   return chosen.flatMap(({ f }) =>
     Array.from({ length: f.pages }, (_, i) => ({
@@ -40,14 +42,20 @@ function summary(s) {
   return s.db.files
     .filter(isDrawing)
     .map(({ id, name, title, pages, tags, scope }) => ({ id, name, title, pages, tags, scope }))
+    .concat(library.map(({ images, models, components, ...f }) => f))
 }
 async function render(s, { id, page = 1, large = false }) {
-  const f = s.db.files.find((f) => f.id === id && isDrawing(f))
+  const bundled = library.find((f) => f.id === id)
+  const f = bundled || s.db.files.find((f) => f.id === id && isDrawing(f))
   check(
-    f && /^[0-9a-f]{64}$/.test(f.hash) && Number.isInteger(page) && page >= 1 && page <= f.pages,
+    f && (bundled || /^[0-9a-f]{64}$/.test(f.hash)) && Number.isInteger(page) && page >= 1 && page <= f.pages,
     'notFound',
   )
-  const bytes = fs.readFileSync(s.file('files/' + f.hash))
+  const bytes = fs.readFileSync(
+    bundled
+      ? require('node:path').join(__dirname, 'plates', f.images[page - 1].id + '.jpg')
+      : s.file('files/' + f.hash),
+  )
   const width = large ? 3000 : 850
   if (f.mime === 'pdf') return pdf(bytes, null, page, width)
   const { loadImage, createCanvas } = require('@napi-rs/canvas')
