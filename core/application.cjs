@@ -1,7 +1,7 @@
 const {Store,check,defaults,write}=require('./store.cjs')
 const {Vault}=require('./vault.cjs')
 const providers=require('./providers.cjs'),{roles,list}=require('./models.cjs')
-const modules=[providers,require('./data.cjs'),require('./agent.cjs'),require('./voice.cjs'),require('./ratings.cjs')]
+const modules=[providers,require('./data.cjs'),require('./agent.cjs'),require('./voice.cjs'),require('./ratings.cjs'),require('./settings.cjs')]
 function profile(){return {...defaults,providers:[],roles:{},efforts:{},presets:[],local:false,restricted:false,retries:1}}
 class Application extends Store{
  init(){
@@ -23,6 +23,10 @@ class Application extends Store{
  if(['low','medium','high'].includes(d.effort))this.p.efforts[d.model]=d.effort}
  }
  settings(d){
+ const original=structuredClone(this.p)
+ try{this.applySettings(d)}catch(e){this.db.p=original;this.bind?.();this.save();throw e}
+ }
+ applySettings(d){
  const p=this.p
  for(const k of ['technical','restricted','local','leave'])if(typeof d[k]==='boolean')p[k]=d[k]
  if(d.local){for(const r of this.requests)r.abort();providers.assign(p)}

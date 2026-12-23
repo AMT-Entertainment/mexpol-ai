@@ -11,6 +11,15 @@ else app.whenReady().then(()=>{
  const win=new BrowserWindow({width:1230,height:890,minWidth:760,minHeight:660,backgroundColor:'#f6f8fc',autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'preload.cjs'),sandbox:true,contextIsolation:true,nodeIntegration:false}})
  const wc=win.webContents
  const store=new Store(app.getPath('userData'),e=>{if(!wc.isDestroyed())wc.send('progress',e)})
+ const {globalShortcut,Menu,shell}=require('electron')
+ Menu.setApplicationMenu(process.platform==='darwin'?Menu.buildFromTemplate([{role:'appMenu'},{role:'editMenu'}]):null)
+ store.bind=()=>{
+ globalShortcut.unregisterAll()
+ if(store.p.globalKey){
+ const key=store.p.shortcuts.tap
+ if(!key.includes('+')||!globalShortcut.register(key.replace('Mod','CommandOrControl'),()=>store.emit({type:'hotkey'})))throw Error('keyFailed')
+ }}
+ try{store.bind()}catch{store.p.globalKey=false}
  store.daily();setInterval(()=>store.daily(),3600000).unref()
  protocol.handle('mexpol',req=>{
  const {hostname,pathname}=new URL(req.url)
@@ -31,9 +40,10 @@ else app.whenReady().then(()=>{
  ipcMain.handle('command',async(e,op,d)=>{
  if(e.sender!==wc||e.senderFrame!==wc.mainFrame||e.senderFrame.url!==url)return {error:'invalid'}
  try{
+ if(op==='logs'){store.guard();require('fs').mkdirSync(store.file('logs'),{recursive:true});if(await shell.openPath(store.file('logs')))throw Error('invalid');return {}}
  if(op==='saveCode'){store.guard();const r=await dialog.showSaveDialog(win,{defaultPath:'Mexpol.txt'});if(r.filePath){store.guard();require('fs').writeFileSync(r.filePath,String(d.code),{mode:0o600})}return {}}
  return {value:await store.command(op,d)}
- }catch(err){return {error:/^[a-zA-Z]+$/.test(err.message)?err.message:'invalid'}}
+ }catch(err){require('./core/settings.cjs').log(store,'command-failed');return {error:/^[a-zA-Z]+$/.test(err.message)?err.message:'invalid'}}
  })
  win.loadURL(url)
  app.on('second-instance',()=>{win.restore();win.focus()})

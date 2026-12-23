@@ -48,6 +48,24 @@ export function Home(){
  if(e.type==='retry')S(t(e.reason)+' '+e.sec+' s')
  if(e.type==='fallbackModel')S(t('backupModel')+' · '+e.model)
  }),[p.lang])
+ useEffect(()=>{
+ function shortcut({detail:{action,up}}){
+ if(action==='tap'&&!busy){if(p.hold){up?mic.stop():mic.start()}else mic.toggle()}
+ if(action==='focus')document.querySelector('.entry textarea')?.focus()
+ if(action==='stop'){mic.stop();hush();if(busy)call('cancel')}
+ if(action==='repeat')repeat()
+ if(action==='mute'){hush();U(!mute)}
+ if(action==='technical'&&!p.restricted)call('homeModel',{technical:!p.technical})
+ if(action==='picker')document.querySelector('.toolbar .picker')?.click()
+ if(action==='newChat')document.querySelector('.bottom>button')?.click()
+ if(['fast','quality'].includes(action)&&!p.restricted){
+ const x=p.presets[action==='fast'?0:1];if(x){call('homeModel',x);C(x.model)}
+ }
+ }
+ const off=device.subscribe(e=>{if(e.type==='hotkey'&&!busy)mic.toggle()})
+ window.addEventListener('action',shortcut)
+ return ()=>{off();window.removeEventListener('action',shortcut)}
+ })
  async function send(text,option){
  if(!text.trim()||busy)return
  B(true);E([]);S('');F('understand');Q('')
