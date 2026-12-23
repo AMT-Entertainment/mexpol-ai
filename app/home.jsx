@@ -1,8 +1,9 @@
 import React,{useEffect,useState,useRef} from 'react'
+import {Chats} from './transfer'
 import {Rating} from './rating'
 import {Headline,Type} from './motion'
 import {createPortal} from 'react-dom'
-import {Volume2,VolumeX,MessageSquarePlus,Mic,Send,Square,Wrench,Factory,ChevronDown,ChevronRight,Check,Loader2,BookOpen,AudioLines} from 'lucide-react'
+import {History,Volume2,VolumeX,MessageSquarePlus,Mic,Send,Square,Wrench,Factory,ChevronDown,ChevronRight,Check,Loader2,BookOpen,AudioLines} from 'lucide-react'
 import {useApp,Button,Modal} from './ui'
 import {Picker,Field} from './providers'
 import {useMic,speak,hush} from './voice'
@@ -31,9 +32,13 @@ export function Answer({turn,send}){
  {p.technical&&a.metrics.map((v,i)=><small key={i}>{v.model} · {v.ms} ms · {v.tokens} tok</small>)}</details>
  <Rating turn={turn}/></article>
 }
-export function Home(){
+export function Home({historyOpen=false}){
  const {t,state:{p,machines,materials},call,setError}=useApp()
  const [machine,M]=useState(''),[choice,C]=useState(''),[q,Q]=useState(''),[turn,A]=useState(),[busy,B]=useState(false),[phase,F]=useState(''),[events,E]=useState([]),[status,S]=useState('')
+ const [drawer,D]=useState(historyOpen),[previous,L]=useState([])
+ const {navigate,state}=useApp()
+ function select(turns){if(turns){L(turns.slice(0,-1));A(turns.at(-1));D(false)}}
+ useEffect(()=>{if(p.startup==='lastChat'&&state.chats.length)call('readChat',{id:state.chats[0].id}).then(select)},[])
  const mic=useMic(text=>{if(p.reviewSpeech)Q(text);else send(text)})
  const [mute,U]=useState(false),[focus,H]=useState(false)
  const compact=!!turn||!!q||focus||busy
@@ -54,6 +59,7 @@ export function Home(){
  if(action==='focus')document.querySelector('.entry textarea')?.focus()
  if(action==='stop'){mic.stop();hush();if(busy)call('cancel')}
  if(action==='repeat')repeat()
+ if(action==='history')D(true)
  if(action==='mute'){hush();U(!mute)}
  if(action==='technical'&&!p.restricted)call('homeModel',{technical:!p.technical})
  if(action==='picker')document.querySelector('.toolbar .picker')?.click()
@@ -75,19 +81,21 @@ export function Home(){
  const kind=turn.answer.clarify
  resolved={...turn.resolved,[kind]:kind==='machine'?machines.find(v=>v.name===option)?.id:kind==='operation'?['drilling','milling','turning'].find(k=>t(k)===option):materials.find(v=>v.name===option)?.id}
  }
- const r=await call('ask',{question:text,model,machine,resolved})
- if(r){A(r);if(!mute&&p.speak)speak(r.answer.speak,p,t,r.answer.language);requestAnimationFrame(()=>document.querySelector('.answer')?.scrollIntoView({block:'nearest'}))}else Q(text)
+ const r=await call('ask',{question:text,model,machine:machine||turn?.answer.machine,chat:turn?.chat,resolved})
+ if(r){if(turn)L(v=>[...v,turn]);A(r);if(!mute&&p.speak)speak(r.answer.speak,p,t,r.answer.language);requestAnimationFrame(()=>document.querySelector('.answer')?.scrollIntoView({block:'nearest'}))}else Q(text)
  }finally{B(false)}
  }
  return <main className={'home center '+(compact?'compact ':'')+(mic.phase?'recording ':'')+(busy?'working ':'')+(mic.reading?'reading':'')}>
  {target&&createPortal(<div className="row toolbar"><div className="machine"><Factory/><select aria-label={t('machine')} value={machine} onChange={e=>M(e.target.value)}><option value="">{t('machine')} · {t('auto')}</option>{machines.map(x=><option key={x.id} value={x.id}>{x.name}{x.sample?' · DEMO':''}</option>)}</select></div>
  <Picker home value={model} on={(model,remember)=>{C(model);call('homeModel',{model,remember})}}/></div>,target)}
+ {drawer&&<Chats close={()=>{D(false);if(historyOpen)navigate('home')}} select={select}/>}
+ {previous.length>0&&<details className="earlier"><summary>{t('history')} · {previous.length}</summary>{previous.map(x=><Answer key={x.id} turn={x} send={send}/>)}</details>}
  <div className="assistant"><AudioLines/>{t('ai')}</div>
  {busy?<div className="stack work"><div className="row" role="status">{['understand','lookup',...events.some(e=>['calculate','compute_rpm'].includes(e.name))?['compute']:[],'write'].map((k,i,items)=><span key={k} className={'chip '+(k===phase?'shimmer':'')}>{i<items.indexOf(phase)?<Check/>:k===phase?<Loader2 className="spin"/>:null}{t(k)}</span>)} {status}</div><div className="line shimmer"/>{events.map((e,i)=><details key={i}><summary>{e.name} · {Object.values(e.args).join(' · ').slice(0,80)} {e.result?<Check/>:<Loader2 className="spin"/>}</summary><pre>{JSON.stringify(e,null,2)}</pre></details>)}<Button label="stop" icon={Square} onClick={()=>call('cancel')}/></div>:turn?<Answer key={turn.id} turn={turn} send={send}/>:<h1>{t('ask')}</h1>}
  <div className="center composer"><div className="live" aria-live="polite">{mic.phase?t(mic.phase)+' · '+t(mic.engine)+' '+mic.partial:mic.reading?t('speaking'):''}</div>
  <div className="halo"><button className={'primary orb '+(mic.phase||'')} style={{'--level':mic.level}} disabled={busy||mic.phase==='processing'} aria-label={t(mic.phase||'tap')} onPointerDown={e=>{if(p.hold){e.currentTarget.setPointerCapture(e.pointerId);mic.start()}}} onPointerUp={()=>{if(p.hold)mic.stop()}} onPointerCancel={mic.stop} onClick={e=>{if(!p.hold||!e.detail)mic.toggle()}}>{mic.phase?<Square size={64}/>:<Mic size={72}/>}</button></div>
  <form className="entry row" onSubmit={e=>{e.preventDefault();send(q)}}><Button only icon={mute?VolumeX:Volume2} label="mute" className="ghost mute" aria-pressed={mute} onClick={()=>{hush();U(!mute)}}/><textarea onFocus={()=>H(true)} onBlur={()=>H(false)} value={q} aria-label={t('type')} placeholder={t('type')} rows={1} onChange={e=>Q(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send(q)}}}/><button className="primary" aria-label={t('send')} disabled={!q.trim()||busy}><Send/></button></form>
- <div className="row bottom"><Effort model={model}/><Button only icon={MessageSquarePlus} label="newChat" onClick={()=>{A();Q('');C('');hush()}}/></div>
+ <div className="row bottom"><Effort model={model}/><Button only icon={MessageSquarePlus} label="newChat" onClick={()=>{A();L([]);Q('');C('');hush()}}/>{p.history&&<Button label="history" icon={History} only onClick={()=>D(true)}/>}</div>
  {!p.restricted&&p.presets.length>0&&<div className="row presets">{p.presets.filter(x=>list(p).some(m=>m.key===x.model)).map((x,i)=><button key={i} aria-pressed={x.model===model} onClick={()=>{C(x.model);call('homeModel',x)}}>{x.name}</button>)}</div>}</div>
  </main>
 }

@@ -3,7 +3,7 @@ const {_electron}=require('playwright-core'),fs=require('fs'),path=require('path
  const dir=process.env.MEXPOL_VOICE_TEST
  assert(dir&&fs.existsSync(path.join(dir,'fixture.wav')))
  const temp=fs.mkdtempSync(path.join(require('os').tmpdir(),'mex-mic-'))
- fs.cpSync(path.join(dir,'whisper'),path.join(temp,'whisper'),{recursive:true})
+ fs.cpSync(path.join(dir,'whisper'),path.join(temp,'storage','whisper'),{recursive:true})
  const app=await _electron.launch({args:['.','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-file-for-fake-audio-capture='+path.join(dir,'fixture.wav')+'%noloop'],env:{...process.env,MEXPOL_TEST:temp}})
  try{
  const w=await app.firstWindow()

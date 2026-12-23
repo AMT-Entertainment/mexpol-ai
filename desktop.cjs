@@ -10,7 +10,9 @@ if(!app.requestSingleInstanceLock())app.quit()
 else app.whenReady().then(()=>{
  const win=new BrowserWindow({width:1230,height:890,minWidth:760,minHeight:660,backgroundColor:'#f6f8fc',autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'preload.cjs'),sandbox:true,contextIsolation:true,nodeIntegration:false}})
  const wc=win.webContents
- const store=new Store(app.getPath('userData'),e=>{if(!wc.isDestroyed())wc.send('progress',e)})
+ const loc=require('./core/paths.cjs').location(app.getPath('userData'),process.env.PORTABLE_EXECUTABLE_DIR||path.dirname(app.getPath('exe')))
+ const store=new Store(loc.dir,e=>{if(!wc.isDestroyed())wc.send('progress',e)})
+ require('./desktop-transfer.cjs')(store,win,loc)
  const {globalShortcut,Menu,shell}=require('electron')
  Menu.setApplicationMenu(process.platform==='darwin'?Menu.buildFromTemplate([{role:'appMenu'},{role:'editMenu'}]):null)
  store.bind=()=>{

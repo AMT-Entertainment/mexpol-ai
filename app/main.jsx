@@ -35,7 +35,7 @@ function Shell(){
  },[state,page])
  return <><header><Brand/><div id="centerbar"/><div className="row"><Button label={state.open?'lock':'unlock'} only icon={state.open?LockOpen:Lock} onClick={()=>state.open?call('lock'):navigate('settings')}/><Button label="menu" icon={Menu} onClick={()=>M(!menu)}/></div></header>
  {menu&&<Modal close={()=>M(false)}><div className="stack">{['home','machines','knowledge','settings'].map(x=><Button key={x} label={x} onClick={()=>{M(false);navigate(x)}}/>)}</div></Modal>}
- <ErrorBox/>{page==='settings'?<Settings/>:page==='home'?<Home/>:<main><Button label="home" onClick={()=>navigate('home')}/><h1>{t(page)}</h1>{page==='settings'&&<><Providers/><Roles/><VoiceSettings/></>}</main>}</>
+ <ErrorBox/>{page==='settings'?<Settings/>:page==='history'?<Home key="history" historyOpen/>:page==='home'?<Home key="home"/>:<main><Button label="home" onClick={()=>navigate('home')}/><h1>{t(page)}</h1>{page==='settings'&&<><Providers/><Roles/><VoiceSettings/></>}</main>}</>
 }
 function App(){
  const [state,S]=useState(null),[error,setError]=useState(''),[page,G]=useState('home'),[pending,D]=useState('')
@@ -43,7 +43,7 @@ function App(){
  async function call(op,data){setError('');const r=await device.call(op,data);await refresh();if(r.error){setError(r.error);return false}return r.value??true}
  useEffect(()=>{refresh();let last=0;function touch(){if(Date.now()-last>5000){device.call('activity');last=Date.now()}}
  window.addEventListener('keydown',touch);window.addEventListener('pointerdown',touch)
- device.subscribe(e=>{if(e.type==='lock')refresh()})},[])
+ device.subscribe(e=>{if(e.type==='lock')refresh();if(e.type==='error')setError(e.key)})},[])
  useEffect(()=>{if(state?.open){const id=setInterval(refresh,2000);return ()=>clearInterval(id)}},[state?.open])
  if(!state)return null
  const {p,step,open}=state,t=(...a)=>translate(p.lang,...a)

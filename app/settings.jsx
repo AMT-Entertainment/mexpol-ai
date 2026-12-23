@@ -2,6 +2,7 @@ import React,{useEffect,useState} from 'react'
 import {RotateCcw,Keyboard,ChevronRight,Trash,Plus,Lock,Settings2,Database,AudioLines,Boxes,Server,CircleHelp,Shield,FolderSync,Check} from 'lucide-react'
 import {useApp,Languages,Button,Pin,Modal} from './ui'
 import {Providers,Roles,Picker,Field} from './providers'
+import {Profiles,FolderSettings,Wipe} from './transfer'
 import {VoiceSettings} from './voice'
 import {Effort} from './home'
 import {shortcuts,combo,assign,preferences,numeric,options} from '../core/shortcuts.cjs'
@@ -79,10 +80,11 @@ export function Settings(){
  {current==='general'&&<><Languages/><Look/><details><summary>{t('update')}</summary>{t('updateHelp')} · {version}</details></>}
  {current==='providers'&&<Providers/>}
  {current==='models'&&<><Roles/><Effort model={p.roles.agent} admin/><Presets/></>}
+  {current==='profiles'&&<Profiles/>}
  {current==='voice'&&<VoiceSettings/>}
  {current==='shortcuts'&&<Keys/>}
- {current==='data'&&<><Button label="change" icon={Lock} onClick={()=>P(true)}/><small>{t('pinLimit')}</small><Materials/><Button label="knowledge" onClick={()=>navigate('knowledge')}/></>}
- {current==='privacy'&&<><div className="note">{t('localHelp')}</div><Button label="clearHistory" onClick={()=>{if(confirm(t('confirmDelete')))call('clearHistory')}}/></>}
+ {current==='data'&&<><Button label="change" icon={Lock} onClick={()=>P(true)}/><small>{t('pinLimit')}</small><Materials/><FolderSettings/><Button label="knowledge" onClick={()=>navigate('knowledge')}/></>}
+ {current==='privacy'&&<><Wipe/><div className="note">{t('localHelp')}</div><Button label="clearHistory" onClick={()=>{if(confirm(t('confirmDelete')))call('clearHistory')}}/></>}
  {current==='about'&&<><strong>Mexpol AI {version} · {platform}</strong><p>{t('notice')}</p><Button label="diagnostics" onClick={async()=>{await navigator.clipboard.writeText(JSON.stringify(await call('checkDevice')));S(true)}}/><Button label="logs" onClick={()=>call('logs')}/><Diagnostics/></>}
  {current!=='general'&&groups[current]?.map(k=><Setting k={k} key={k}/>)}
  {groups[current]&&<Button label="resetSection" icon={RotateCcw} onClick={()=>{if(confirm(t('resetSection')+'?'))set(Object.fromEntries(groups[current].map(k=>[k,preferences[k]])))}}/>}
