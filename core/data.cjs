@@ -65,6 +65,7 @@ function state(s) {
   const { machines, materials, files, qa, sheets, reviews, coverage, changes } = s.db
   return {
     machines,
+    hiddenMachines: s.db.hiddenMachines || [],
     demos: require('./catalog.cjs').demos(s.p.lang),
     materials,
     ...(s.open
@@ -84,6 +85,14 @@ function state(s) {
   }
 }
 const handlers = {
+  visibility(s, { id, visible }) {
+    check(require('./machineFile.cjs').find(s, id) && typeof visible === 'boolean')
+    const hidden = new Set(s.db.hiddenMachines || [])
+    if (visible) hidden.delete(id)
+    else hidden.add(id)
+    s.db.hiddenMachines = [...hidden]
+    s.save()
+  },
   sample(s) {
     const data = seed()
     check(!s.db.machines.some((m) => ['tba', 'tub'].includes(m.id)), 'exists')

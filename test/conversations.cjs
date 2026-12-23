@@ -73,6 +73,12 @@ async function fixture(name, text) {
     })
     await w.reload()
     await w.locator('.orb').waitFor()
+    const picker = w.locator('header .machine select')
+    assert.equal(await picker.locator('optgroup option').count(), 87)
+    await picker.selectOption('demo:TUS 325')
+    await ask('What is its maximum spindle speed?')
+    assert.match(await w.locator('.answer').last().innerText(), /2200/)
+    await picker.selectOption('')
     await shot('dark')
     await ask('test')
     await ask('TBA rpm 12 mm drill stainless steel')
@@ -117,6 +123,13 @@ async function fixture(name, text) {
     await w.locator('.columns').waitFor()
     await shot('settings')
     await click('Manage machines')
+    const card = w.locator('.demoItem').filter({ hasText: 'TUS 325' })
+    await card.getByRole('switch').click()
+    await w.waitForFunction(async () =>
+      (await device.call('state')).value.hiddenMachines.includes('demo:TUS 325'),
+    )
+    await card.getByRole('switch').click()
+    await w.waitForFunction(async () => !(await device.call('state')).value.hiddenMachines.length)
     await w.locator('.demoGrid button').filter({ hasText: 'TUS 325' }).click()
     await modal.getByText('Headstock', { exact: false }).first().click()
     await modal.locator('img').waitFor()
@@ -177,6 +190,23 @@ async function fixture(name, text) {
     assert.match(await last.innerText(), /30 minutes/)
     await ask('AX rpm drilling stainless steel 10 mm')
     assert.match(await last.innerText(), /700 rpm/)
+    const file = path.join(dir, 'AX.mexpolmachine')
+    await app.evaluate(({ dialog }, p) => {
+      dialog.showSaveDialog = async () => ({ canceled: false, filePath: p })
+      dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [p] })
+    }, file)
+    await click('Menu')
+    await click('Manage machines', modal)
+    await click(
+      'Export machine',
+      w.locator('.card').filter({ has: w.getByRole('heading', { name: 'AX', exact: true }) }),
+    )
+    await w.getByText('Saved · AX', { exact: true }).waitFor()
+    assert(fs.existsSync(file))
+    await click('Import machine')
+    await w.getByRole('heading', { name: 'AX (2)', exact: true }).waitFor()
+    const imported = (await w.evaluate(() => device.call('state'))).value
+    assert.equal(imported.files.filter((f) => f.scope.includes(imported.machines.at(-1).id)).length, 2)
     assert.equal(errors.length, 0)
     console.log(
       'Chat, calculation, PDF drawings, keyboard/lightbox, multi-PDF import, protected edits, saved search and RPM passed',

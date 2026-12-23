@@ -244,19 +244,47 @@ async function converse(s, d) {
     (d.parent && s.last?.id === d.parent ? [s.last] : [])
   const prev = turns.at(-1),
     expression = arithmetic(normalized)
+  const demo = d.machine?.startsWith('demo:')
+    ? require('./catalog.cjs')
+        .demos(s.p.lang)
+        .find((x) => x.id === d.machine)
+    : null
+  const scoped = demo && !/\b(?:tus|tub|cu) *\d/.test(n) ? demo.name + ' ' + q : q
   const chain = require('./chain.cjs')
   if (selected && !d.formula && !d.photo && !taskWords.test(n) && !hasDrawing(n) && chain.requested(n))
-    return chain.run(s, d, key, t, base)
+    return chain.run(s, demo ? { ...d, question: scoped, machine: '' } : d, key, t, base)
   const browse = web.explicit(n)
   const script = /^javascript\s*:/i.test(q)
   if (!browse && !script && !d.formula && !hasDrawing(n) && !taskWords.test(n)) {
-    const spec = require('./catalog.cjs').lookup(q, s.p.lang, prev?.answer.catalog, (model) => {
-      s.emit({ type: 'plan', key: 'planLookup' })
-      const compact = (x) => norm(x).replaceAll(' ', '')
-      return s.db.machines.some(
-        (m) => !m.sample && [m.name, ...(m.aliases || [])].some((a) => compact(a) === compact(model)),
-      )
-    })
+    const spec = require('./catalog.cjs').lookup(
+      q,
+      s.p.lang,
+      demo ? { model: demo.name } : d.machine ? undefined : prev?.answer.catalog,
+      (model) => {
+        if (demo) return false
+        s.emit({ type: 'plan', key: 'planLookup' })
+        const compact = (x) => norm(x).replaceAll(' ', '')
+        return s.db.machines.some(
+          (m) => !m.sample && [m.name, ...(m.aliases || [])].some((a) => compact(a) === compact(model)),
+        )
+      },
+    )
+    if (
+      demo &&
+      !spec &&
+      /\b(specs|specifications|overview|which machine|dane|daten|tell me about it)\b/.test(n)
+    ) {
+      const text = [
+        demo.name,
+        demo.family,
+        ...demo.specs.slice(0, 5).map((f) => f.label + ' ' + f.value + ' ' + f.unit),
+      ].join(' · ')
+      return reply(text, {
+        basis: 'knowledge_file',
+        answer_short: t.catalogNote,
+        sources: [{ file: demo.name, url: demo.url }],
+      })
+    }
     if (spec) {
       if (spec.missing) return reply(t.catalogMissing, { basis: 'none', plan: 'planLookup' })
       const text = [spec.model + ' · ' + spec.label, spec.display + ' ' + spec.unit].join(' · ').trim()
@@ -339,7 +367,8 @@ async function converse(s, d) {
     base.plan = key
   }
   const fmt = (v) => v.toLocaleString(s.p.lang, { maximumFractionDigits: 8, useGrouping: false })
-  if (route.intent === 'chain') return chain.run(s, d, key, t, base)
+  if (route.intent === 'chain')
+    return chain.run(s, demo ? { ...d, question: scoped, machine: '' } : d, key, t, base)
   if (route.intent === 'web') {
     const query = q.trim()
     if (
@@ -458,9 +487,10 @@ async function converse(s, d) {
     announce('planDrawing')
     const ctx = understand(s.db, q, d.machine)
     const id = ctx.machines.length === 1 ? ctx.machines[0] : ''
-    const a = await drawings.present(s, q, id, t, selected ? key : null)
-    return { ...base, ...a, metrics: [...base.metrics, ...a.metrics] }
+    const a = await drawings.present(s, scoped, id, t, selected ? key : null)
+    return { ...base, ...a, machine: demo?.id || a.machine, metrics: [...base.metrics, ...a.metrics] }
   }
+  if (demo) return reply(demo.name + ' · ' + t.catalogMissing, { basis: 'none' })
   const plan = feed
     ? 'feedPlan'
     : /\b(rpm|drehzahl\w*|obrot\w*|bohr\w*|drill\w*|wier\w*)\b/.test(n) &&

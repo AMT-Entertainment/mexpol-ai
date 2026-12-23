@@ -182,6 +182,7 @@ function demos(lang) {
   return data.map(({ name, family, url, values }) => {
     const index = models.indexOf(name)
     return {
+      id: 'demo:' + name,
       name,
       family,
       url,

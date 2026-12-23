@@ -564,5 +564,9 @@
   "webPrivate": "Użyj krótkiego zapytania bez haseł, numerów seryjnych lub danych osobowych.",
   "webNote": "Źródła publiczne. Potwierdź dane maszyny w instrukcji.",
   "webEmpty": "Nie udało się potwierdzić źródła. Spróbuj dokładniejszego pytania.",
-  "openWeb": "Otworzyć link w przeglądarce?"
+  "openWeb": "Otworzyć link w przeglądarce?",
+  "inPicker": "Pokaż na liście",
+  "importMachine": "Importuj maszynę",
+  "exportMachine": "Eksportuj maszynę",
+  "machineFormat": "Plik .mexpolmachine zawiera maszynę i załączniki. Importuj tylko zaufane pliki."
 }

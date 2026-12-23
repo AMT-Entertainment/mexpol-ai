@@ -52,6 +52,12 @@ function snapshot(s, d) {
       data.sheets = Object.fromEntries(Object.entries(source.sheets).filter(([k]) => k === id))
       data.files = source.files.filter((f) => f.scope.includes(id)).map((f) => ({ ...f, scope: [id] }))
       for (const k of ['qa', 'changes', 'regressions']) data[k] = source[k].filter((q) => q.machine === id)
+      if (d.machineFile) {
+        data.machineFormat = 1
+        data.materials = source.materials.filter((x) =>
+          data.machines[0].rows.some((r) => r.material === x.id),
+        )
+      }
       data.coverage = []
       data.reviews = []
     }

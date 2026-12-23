@@ -564,5 +564,9 @@
   "webPrivate": "Kurze öffentliche Suche ohne Zugangsdaten, Seriennummern oder persönliche Daten verwenden.",
   "webNote": "Öffentliche Webquellen. Maschinendaten im Handbuch prüfen.",
   "webEmpty": "Keine Webquelle bestätigt. Bitte genauer fragen.",
-  "openWeb": "Link im Browser öffnen?"
+  "openWeb": "Link im Browser öffnen?",
+  "inPicker": "In Liste anzeigen",
+  "importMachine": "Maschine importieren",
+  "exportMachine": "Maschine exportieren",
+  "machineFormat": "Eine .mexpolmachine-Datei enthält die Maschine und verknüpfte Dateien. Nur vertrauenswürdige Dateien importieren."
 }

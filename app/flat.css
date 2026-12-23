@@ -800,3 +800,62 @@ dialog:has(.viewer) > .exit {
     min-height: 490px;
   }
 }
+header .machine select {
+  width: clamp(155px, 19vw, 252px);
+  text-overflow: ellipsis;
+}
+.demoItem {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--panel);
+  overflow: hidden;
+}
+.demoItem > button {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+}
+.demoItem > button:hover {
+  background: var(--soft);
+}
+.visibility {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 4px 12px;
+}
+.visibility label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.visibility input[role='switch'] {
+  appearance: none;
+  min-height: 22px;
+  width: 39px;
+  height: 22px;
+  border-radius: 20px;
+  padding: 2px;
+  background: var(--muted);
+  cursor: pointer;
+  border: none;
+}
+.visibility input[role='switch']:checked {
+  background: var(--accent);
+}
+.visibility input[role='switch']::after {
+  content: '';
+  display: block;
+  background: var(--panel);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+}
+.visibility input[role='switch']:checked::after {
+  transform: translateX(17px);
+}
+.visibility button {
+  padding: 9px;
+  border: none;
+}

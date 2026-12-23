@@ -564,5 +564,9 @@
   "webPrivate": "Use a short public search without credentials, serial numbers or personal details.",
   "webNote": "Public web sources. Check equipment details against the machine manual.",
   "webEmpty": "I couldn’t verify a web source for this. Try a more specific query.",
-  "openWeb": "Open this link in your browser?"
+  "openWeb": "Open this link in your browser?",
+  "inPicker": "Show in dropdown",
+  "importMachine": "Import machine",
+  "exportMachine": "Export machine",
+  "machineFormat": "A .mexpolmachine file includes this machine and linked files. Import only trusted files."
 }

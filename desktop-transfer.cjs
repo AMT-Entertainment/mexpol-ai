@@ -15,6 +15,29 @@ module.exports = function attach(s, win, loc) {
   setInterval(schedule, 3600000).unref()
   if (s.db.step === 13) schedule()
   Object.assign(s.handlers, {
+    async exportMachine(s, { id }) {
+      const format = require('./core/machineFile.cjs')
+      const m = format.find(s, id)
+      check(m, 'notFound')
+      const r = await dialog.showSaveDialog(win, {
+        defaultPath: m.name.replace(/[^a-z0-9._ -]/gi, '_') + '.mexpolmachine',
+        filters: [{ name: 'Mexpol Machine', extensions: ['mexpolmachine'] }],
+      })
+      if (r.canceled) return 'cancelled'
+      s.guard()
+      fs.writeFileSync(r.filePath, format.encode(s, id), { mode: 0o600 })
+      return 'saved'
+    },
+    async importMachine(s) {
+      const r = await dialog.showOpenDialog(win, {
+        properties: ['openFile'],
+        filters: [{ name: 'Mexpol Machine', extensions: ['mexpolmachine'] }],
+      })
+      if (r.canceled) return 'cancelled'
+      s.guard()
+      check(fs.statSync(r.filePaths[0]).size <= 310e6, 'tooLarge')
+      return require('./core/machineFile.cjs').decode(s, fs.readFileSync(r.filePaths[0]))
+    },
     async export(s, d) {
       const ext = ['json', 'md'].includes(d.format) ? d.format : 'mexpol'
       const r = await dialog.showSaveDialog(win, {

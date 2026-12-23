@@ -284,7 +284,7 @@ export function Answer({ turn, send, active = true, onFormula, animate = false }
 export function Home({ historyOpen = false }) {
   const {
     t,
-    state: { p, machines, materials },
+    state: { p, machines, materials, demos = [], hiddenMachines = [] },
     call,
     setError,
     navigate,
@@ -435,7 +435,7 @@ export function Home({ historyOpen = false }) {
         question: text,
         model,
         formula,
-        machine: machine || turn?.answer.machine,
+        machine: machine || (turn?.answer.machine?.startsWith('demo:') ? '' : turn?.answer.machine),
         chat: turn?.chat,
         parent: turn?.id,
         photo:
@@ -522,12 +522,24 @@ export function Home({ historyOpen = false }) {
                 <option value="">
                   {t('machine')} · {t('machineAuto')}
                 </option>
-                {machines.map((x) => (
-                  <option key={x.id} value={x.id}>
-                    {x.name}
-                    {x.sample ? ' · DEMO' : ''}
-                  </option>
-                ))}
+                {machines
+                  .filter((x) => !hiddenMachines.includes(x.id))
+                  .map((x) => (
+                    <option key={x.id} value={x.id}>
+                      {x.name}
+                      {x.sample ? ' · DEMO' : ''}
+                    </option>
+                  ))}
+                <optgroup label={t('demoCatalog')}>
+                  {demos
+                    .filter((x) => !hiddenMachines.includes(x.id))
+                    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
+                    .map((x) => (
+                      <option key={x.id} value={x.id}>
+                        {x.name} · {x.family}
+                      </option>
+                    ))}
+                </optgroup>
               </select>
             </div>
             <Picker

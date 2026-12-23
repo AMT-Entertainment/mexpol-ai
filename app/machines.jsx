@@ -911,7 +911,7 @@ export function Editor({ initial, seed, close, readOnly = false, after, review }
 }
 export function Machines({ admin = false }) {
   const {
-      state: { machines, demos = [], drawings = [] },
+      state: { machines, demos = [], drawings = [], hiddenMachines = [] },
       call,
       t,
       navigate,
@@ -921,6 +921,28 @@ export function Machines({ admin = false }) {
     [demo, view] = useState(),
     [images, display] = useState(),
     [show, F] = useState(false)
+  const [notice, notify] = useState('')
+  const controls = (x) => (
+    <div className="row visibility">
+      <label>
+        <input
+          type="checkbox"
+          role="switch"
+          checked={!hiddenMachines.includes(x.id)}
+          onChange={(e) => call('visibility', { id: x.id, visible: e.target.checked })}
+        />
+        {t('inPicker')}
+      </label>
+      <Button
+        label="exportMachine"
+        icon={Download}
+        only
+        onClick={async () => {
+          if ((await call('exportMachine', { id: x.id })) === 'saved') notify(t('saved') + ' · ' + x.name)
+        }}
+      />
+    </div>
+  )
   const sets = demo ? drawings.filter((f) => f.builtin && f.tags.split(', ').includes(demo.name)) : []
   function copyDemo() {
     const m = blank(demo.name)
@@ -957,6 +979,23 @@ export function Machines({ admin = false }) {
               onClick={() => (admin ? S(true) : navigate('manageMachines'))}
             />
           </div>
+          {admin && (
+            <div className="row">
+              <Button
+                label="importMachine"
+                icon={FileText}
+                onClick={async () => {
+                  const name = await call('importMachine')
+                  if (name && name !== 'cancelled') {
+                    Q('')
+                    notify(t('machineSaved') + ' · ' + name)
+                  }
+                }}
+              />
+              <small>{t('machineFormat')}</small>
+            </div>
+          )}
+          {notice && <div role="status">{notice}</div>}
           <input placeholder={t('search')} value={q} onChange={(e) => Q(e.target.value)} />
 
           <div className="grid">
@@ -978,16 +1017,11 @@ export function Machines({ admin = false }) {
                         {count}%
                       </span>
                     </button>
+                    {admin && controls(x)}
                     {x.sample && <small>{t('sample')}</small>}
                     {admin && (
                       <div className="row">
                         <Button label="edit" icon={Edit3} onClick={() => S(x)} />
-                        <Button
-                          only
-                          label="export"
-                          icon={Download}
-                          onClick={() => call('export', { single: x.id, machines: true, sources: true })}
-                        />
                         <Button
                           label="delete"
                           only
@@ -1015,10 +1049,13 @@ export function Machines({ admin = false }) {
                   .includes(q.replace(/\W/g, '').toLowerCase()),
               )
               .map((x) => (
-                <button key={x.name} onClick={() => view(x)}>
-                  <strong>{x.name}</strong>
-                  <small>{x.family}</small>
-                </button>
+                <div key={x.id} className="demoItem">
+                  <button onClick={() => view(x)}>
+                    <strong>{x.name}</strong>
+                    <small>{x.family}</small>
+                  </button>
+                  {admin && controls(x)}
+                </div>
               ))}
           </div>
           {demo && (
