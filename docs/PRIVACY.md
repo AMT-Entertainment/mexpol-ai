@@ -1,0 +1,5 @@
+# Device data map
+
+Settings, roles, shortcuts, machine fields, materials, curated answers, corrections, local index, chat transcripts and backups belong in the application's private data directory. Source files including PDFs and knowledge images stay in its attachment store. Device PIN and recovery verifiers are salted hashes. Provider credentials belong in the OS vault or a separately encrypted file. No usage telemetry, employee identifiers, cloud sync or crash uploader. Microphone samples and chat photos should live in memory only. History is shared by users of this OS account. Use separate OS accounts where privacy requires it.
+
+Configured model requests can disclose the question, selected recent context, relevant data, document excerpts or images to the selected host. Optional remote speech recognition discloses audio including bystanders. Choose a trusted on-premises host and local-only mode for confidential data. Check provider retention, processing agreements and transfer safeguards with your data protection officer, especially outside the EU. Protect exports and external backups independently.
