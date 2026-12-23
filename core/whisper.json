@@ -1,0 +1,35 @@
+{
+  "revision": "5332fcc35e32a33b86612b9a57a89be7906102b1",
+  "files": [
+    {
+      "name": "config.json",
+      "size": 2248
+    },
+    {
+      "name": "generation_config.json",
+      "size": 3716
+    },
+    {
+      "name": "onnx/decoder_model_merged_quantized.onnx",
+      "size": 30727765,
+      "sha": "6c0c125986b007d2e3734bec84c18bda0152071b90b87fadac6d7764499927a0"
+    },
+    {
+      "name": "onnx/encoder_model_quantized.onnx",
+      "size": 10124910,
+      "sha": "fd9d995b9dcb0520f0dbf6cf68651af639fc385f594d9d876e69ca2802dc438e"
+    },
+    {
+      "name": "preprocessor_config.json",
+      "size": 339
+    },
+    {
+      "name": "tokenizer.json",
+      "size": 2480466
+    },
+    {
+      "name": "tokenizer_config.json",
+      "size": 282683
+    }
+  ]
+}

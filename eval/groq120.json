@@ -1,13 +1,14 @@
 {
   "model": "openai/gpt-oss-120b",
   "cases": 109,
-  "liveTurns": 3,
-  "pass": 105,
-  "passRate": 0.963302752293578,
-  "toolAccuracy": 0.963302752293578,
+  "critic": true,
+  "liveTurns": 39,
+  "pass": 108,
+  "passRate": 0.9908256880733946,
+  "toolAccuracy": 1,
   "hallucinations": 0,
-  "averageMs": 59,
-  "averageTokens": 72,
-  "retrievalCases": 26,
+  "averageMs": 170,
+  "averageTokens": 177,
+  "retrievalCases": 27,
   "recallAt5": 1
 }

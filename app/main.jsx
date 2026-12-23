@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client'
 import {Menu,Lock,LockOpen,ShieldCheck,Mic} from 'lucide-react'
 import "@fontsource-variable/inter"
 import './style.css'
+import {VoiceSettings} from './voice'
 import {Home} from './home'
 import {Providers,Roles,Traffic,Picker,Field} from './providers'
 import {Context,useApp,translate,Brand,Button,Modal,ErrorBox,Pin,Wizard} from './ui'
@@ -16,7 +17,7 @@ function Shell(){
  const [menu,M]=useState(false)
  return <><header><Brand/><div className="row"><Button label={state.open?'lock':'unlock'} only icon={state.open?LockOpen:Lock} onClick={()=>state.open?call('lock'):navigate('settings')}/><Button label="menu" icon={Menu} onClick={()=>M(!menu)}/></div></header>
  {menu&&<Modal close={()=>M(false)}><div className="stack">{['home','machines','knowledge','settings'].map(x=><Button key={x} label={x} onClick={()=>{M(false);navigate(x)}}/>)}</div></Modal>}
- <ErrorBox/>{page==='home'?<Home/>:<main><Button label="home" onClick={()=>navigate('home')}/><h1>{t(page)}</h1>{page==='settings'&&<><Providers/><Roles/></>}</main>}</>
+ <ErrorBox/>{page==='home'?<Home/>:<main><Button label="home" onClick={()=>navigate('home')}/><h1>{t(page)}</h1>{page==='settings'&&<><Providers/><Roles/><VoiceSettings/></>}</main>}</>
 }
 function App(){
  const [state,S]=useState(null),[error,setError]=useState(''),[page,G]=useState('home'),[pending,D]=useState('')

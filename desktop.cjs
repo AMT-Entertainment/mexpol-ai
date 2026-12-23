@@ -2,7 +2,9 @@ const {app,BrowserWindow,ipcMain,session,dialog}=require('electron')
 const path=require('node:path'), {pathToFileURL}=require('node:url')
 const {Application:Store}=require('./core/application.cjs')
 if(!app.isPackaged&&process.env.MEXPOL_TEST)app.setPath('userData',process.env.MEXPOL_TEST)
-const url=pathToFileURL(path.join(__dirname,'index.html')).href
+const {protocol,net}=require('electron')
+protocol.registerSchemesAsPrivileged([{scheme:'mexpol',privileges:{standard:true,secure:true,supportFetchAPI:true,corsEnabled:true,stream:true}}])
+const url='mexpol://app/index.html'
 app.commandLine.appendSwitch('disable-background-networking')
 if(!app.requestSingleInstanceLock())app.quit()
 else app.whenReady().then(()=>{
@@ -10,6 +12,19 @@ else app.whenReady().then(()=>{
  const wc=win.webContents
  const store=new Store(app.getPath('userData'),e=>{if(!wc.isDestroyed())wc.send('progress',e)})
  store.daily();setInterval(()=>store.daily(),3600000).unref()
+ protocol.handle('mexpol',req=>{
+ const {hostname,pathname}=new URL(req.url)
+ if(hostname!=='app')return new Response(null,{status:403})
+ if(pathname==='/index.html'||/^\/bundle\/[a-zA-Z0-9._-]+$/.test(pathname)){
+ const asset=path.join(__dirname,pathname.slice(1))
+ if(pathname.endsWith('.mjs'))return new Response(require('fs').readFileSync(asset),{headers:{'content-type':'text/javascript'}})
+ if(pathname.endsWith('.wasm'))return new Response(require('fs').readFileSync(asset),{headers:{'content-type':'application/wasm'}})
+ return net.fetch(pathToFileURL(asset).href)
+ }
+ const file=require('./core/whisper.json').files.find(f=>pathname==='/models/whisper/'+f.name)
+ if(file&&require('fs').existsSync(store.file('whisper/'+file.name)))return net.fetch(pathToFileURL(store.file('whisper/'+file.name)).href)
+ return new Response(null,{status:404})
+ })
  wc.setWindowOpenHandler(()=>({action:'deny'}));wc.on('will-navigate',e=>e.preventDefault())
  session.defaultSession.setPermissionRequestHandler((web,p,cb)=>cb(web===wc&&web.getURL()===url&&['media','clipboard-sanitized-write'].includes(p)))
  session.defaultSession.webRequest.onBeforeRequest({urls:['http://*/*','https://*/*','ws://*/*','wss://*/*']},(_,cb)=>cb({cancel:true}))

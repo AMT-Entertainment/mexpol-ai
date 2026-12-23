@@ -116,7 +116,9 @@ async function answer(s,d){
  }
  const query=words(q).filter(w=>!m||![norm(m.name),norm(m.id)].includes(w)).join(' ')||q
  const matches=rank(sheets.split('\n').filter(Boolean).map(text=>({text})),query)
- const hits=(await tool('search_knowledge',{query,...m?{machine:id}:{}})).filter(h=>safeEvidence(h.text))
+ const retrieved=await tool('search_knowledge',{query,...m?{machine:id}:{}})
+ const hits=retrieved.filter(h=>safeEvidence(h.text))
+ if(retrieved.length&&!hits.length)return missing()
  const direct=matches.filter(x=>safeEvidence(x.text))[0]
  const docs=direct?[{file:t.sheet,text:direct.text},...hits]:hits
  if(docs.length){
@@ -150,6 +152,8 @@ async function answer(s,d){
  if(obj.name==='ask_user')return m?missing():clarify('machine',db.machines.map(x=>x.name))
  if(['compute_rpm','lookup_cutting_data','calculate'].includes(obj.name))return missing()
  if(obj.name==='get_machine_field'&&m){
+ const labels=['en','de','pl'].map(l=>locale(l)[a.field]).filter(Boolean)
+ if(!labels.some(label=>words(label).some(word=>word.length>=4&&words(q).includes(word)))&&!/horizontal|vertical|lateral|hub|achse|axis|oś/i.test(q))return missing()
  last=await tool(obj.name,{...a,machine:id})
  if(last.status!=='known')return missing(a.field,last.status)
  return numeric({...last,confidence:0},a.field)}

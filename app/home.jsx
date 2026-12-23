@@ -2,6 +2,7 @@ import React,{useEffect,useState,useRef} from 'react'
 import {Mic,Send,Square,Wrench,Factory,ChevronDown,ChevronRight,Check,Loader2,BookOpen,AudioLines} from 'lucide-react'
 import {useApp,Button,Modal} from './ui'
 import {Picker,Field} from './providers'
+import {useMic,speak,hush} from './voice'
 import {list} from '../core/models.cjs'
 export function Effort({model,admin=false}){
  const {t,state:{p},call}=useApp()
@@ -30,6 +31,9 @@ export function Answer({turn,send}){
 export function Home(){
  const {t,state:{p,machines,materials},call,setError}=useApp()
  const [machine,M]=useState(''),[choice,C]=useState(''),[q,Q]=useState(''),[turn,A]=useState(),[busy,B]=useState(false),[phase,F]=useState(''),[events,E]=useState([]),[status,S]=useState('')
+ const mic=useMic(text=>{if(p.reviewSpeech)Q(text);else send(text)})
+ const [mute,U]=useState(false)
+ const repeat=()=>{if(turn&&!speak(turn.answer.speak,p,t,turn.answer.language))setError('noVoices')}
  const model=p.restricted?p.roles.agent:choice||p.roles.agent
  useEffect(()=>device.subscribe(e=>{
  if(e.type==='phase')F(e.name)
@@ -48,7 +52,7 @@ export function Home(){
  resolved={...turn.resolved,[kind]:kind==='machine'?machines.find(v=>v.name===option)?.id:kind==='operation'?['drilling','milling','turning'].find(k=>t(k)===option):materials.find(v=>v.name===option)?.id}
  }
  const r=await call('ask',{question:text,model,machine,resolved})
- if(r){A(r);requestAnimationFrame(()=>document.querySelector('.answer')?.scrollIntoView({block:'nearest'}))}else Q(text)
+ if(r){A(r);if(!mute&&p.speak)speak(r.answer.speak,p,t,r.answer.language);requestAnimationFrame(()=>document.querySelector('.answer')?.scrollIntoView({block:'nearest'}))}else Q(text)
  }finally{B(false)}
  }
  return <main className="home center">
@@ -56,8 +60,9 @@ export function Home(){
  <Picker home value={model} on={(model,remember)=>{C(model);call('homeModel',{model,remember})}}/></div>
  <div className="assistant"><AudioLines/>{t('ai')}</div>
  {busy?<div className="stack"><div className="row" role="status"><Loader2 className="spin"/>{t(phase)} {status}</div>{events.map((e,i)=><span className="chip" key={i}>{e.name}{e.result?<Check/>:<Loader2 className="spin"/>}</span>)}<Button label="stop" icon={Square} onClick={()=>call('cancel')}/></div>:turn?<Answer key={turn.id} turn={turn} send={send}/>:<h1>{t('ask')}</h1>}
- <div className="center composer"><button className="primary orb" disabled aria-label={t('ask')}><Mic size={72}/></button>
+ <div className="center composer"><div aria-live="polite">{mic.phase?t(mic.phase)+' · '+t(mic.engine)+' '+mic.partial:mic.reading?t('speaking'):''}</div>
+ <button className={'primary orb '+(mic.phase||'')} style={{'--level':mic.level}} disabled={busy||mic.phase==='processing'} aria-label={t(mic.phase||'tap')} onPointerDown={e=>{if(p.hold){e.currentTarget.setPointerCapture(e.pointerId);mic.start()}}} onPointerUp={()=>{if(p.hold)mic.stop()}} onPointerCancel={mic.stop} onClick={e=>{if(!p.hold||!e.detail)mic.toggle()}}>{mic.phase?<Square size={64}/>:<Mic size={72}/>}</button>
  <form className="entry row" onSubmit={e=>{e.preventDefault();send(q)}}><textarea value={q} aria-label={t('type')} placeholder={t('type')} rows={1} onChange={e=>Q(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send(q)}}}/><button className="primary" aria-label={t('send')} disabled={!q.trim()||busy}><Send/></button></form>
- <Effort model={model}/></div>
+ <Effort model={model}/><div className="row"><Button label="mute" aria-pressed={mute} onClick={()=>{hush();U(!mute)}}/>{turn&&<Button label="repeat" onClick={repeat}/>}</div></div>
  </main>
 }
