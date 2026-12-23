@@ -42,14 +42,15 @@ case "$1" in
  download)
  id=$(gh release view -R "$repo" --json tagName --jq .tagName)
  [[ "$id" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "No completed release yet."
- dest="$PWD/Installers/$id"
+ dest="$PWD/Installers/$id/Release"
  if [[ ! -d "$dest" ]]; then
-   mkdir -p Installers
+   mkdir -p "$PWD/Installers/$id"
    temp=$(mktemp -d "$PWD/Installers/.download.XXXXXX")
    gh release download "$id" -R "$repo" -D "$temp"
    (cd "$temp" && shasum -a 256 -c SHA256SUMS.txt >/dev/null)
    mv "$temp" "$dest"
  fi
+ (cd "$dest" && shasum -a 256 -c SHA256SUMS.txt >/dev/null)
  open "$dest"
  echo "Opened the latest release in Finder."
  ;;
