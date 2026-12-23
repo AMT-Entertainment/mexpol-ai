@@ -22,7 +22,7 @@ function ProviderForm({initial,close}){
  if(r&&!test)close()
  B(false)}
  return <div className="stack card"><Field label="preset" value={p.preset} options={Object.keys(presets).map(id=>({id,name:id==='custom'?t(id):id}))} on={preset=>update({preset,url:presets[preset],name:preset==='custom'?'':preset,hosting:localPresets.includes(preset)?'local':'other'})}/>
- <div className="grid">{field('name')}{field('hosting',null,['local','eu','other'])}</div>{field('url')}
+ {p.preset==='Groq'&&<small>{t('groqHelp')}</small>}<div className="grid">{field('name')}{field('hosting',null,['local','eu','other'])}</div>{field('url')}
  <div className="row">{field('key',show?'text':'password')}<Button icon={Eye} only label="reveal" onClick={()=>V(!show)}/></div>
  {localPresets.includes(p.preset)&&<small>{t('optional')}</small>}
  <details><summary>{t('advanced')}</summary>{field('headers',show?'text':'password')}{field('timeout','number')}<Field label="mapping" value={p.effortField} on={v=>update({effortField:v})}/></details>

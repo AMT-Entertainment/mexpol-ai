@@ -21,9 +21,9 @@ export function FolderSettings(){
  <Button label="backup" onClick={()=>call('backup')}/>
  {backups.map(id=><Button label="restore" key={id} onClick={()=>{if(confirm(t('restore')+'?'))call('restore',{id})}}>{new Date(+id.split('-')[0]).toLocaleString(p.lang)}</Button>)}</details></div>
 }
-export function Transfer({afterImport}){
+export function Transfer({afterImport,startImport}){
  const {state,t,call}=useApp()
- const [mode,M]=useState('export'),[preview,V]=useState(),[summary,S]=useState(),[status,R]=useState('')
+ const [mode,M]=useState(startImport?'import':'export'),[preview,V]=useState(),[summary,S]=useState(),[status,R]=useState('')
  const [opt,O]=useState({settings:true,providers:true,machines:true,presets:true,sources:true,chats:false,includeKeys:false,format:'mexpol',action:'both',selected:[],actions:{}})
  const update=d=>{O({...opt,...d});S();R('')}
  const field=(k,type='checkbox',options)=><Field key={k} label={k==='format'?'fileType':k==='action'?'conflicts':k} type={type} value={opt[k]} options={options} on={v=>update({[k]:v})}/>

@@ -18,7 +18,7 @@ async function pdf(bytes,ocr,preview){
  const canvas=require('@napi-rs/canvas')
  for(const k of ['DOMMatrix','ImageData','Path2D'])globalThis[k]??=canvas[k]
  const pdfjs=await import('pdfjs-dist/legacy/build/pdf.mjs')
- const doc=await pdfjs.getDocument({data:new Uint8Array(bytes),isEvalSupported:false,useSystemFonts:true,verbosity:0}).promise
+ const task=pdfjs.getDocument({data:new Uint8Array(bytes),isEvalSupported:false,useSystemFonts:true,verbosity:0});const doc=await task.promise
  const pages=[]
  try{for(let i=preview||1;i<=(preview||doc.numPages);i++){
  const page=await doc.getPage(i)
@@ -32,7 +32,7 @@ async function pdf(bytes,ocr,preview){
  check(ocr,'needVision');text=await ocr(data,i)
  }
  pages.push(text);page.cleanup()
- }}finally{await doc.destroy()}
+ }}finally{await task.destroy()}
  return pages
 }
 async function ingest(s,{name,data,scope=[],trust='unverified',lang=s.p.lang},ocr){

@@ -435,5 +435,14 @@
   "width": "Width",
   "height": "Height",
   "left": "Left",
-  "top": "Top"
+  "top": "Top",
+  "moreHelp": "Add another provider or continue with the ones below.",
+  "effortHelp": "Choose the balance between speed and detail. Technical mode shows the tools and calculations.",
+  "lookHelp": "Choose a comfortable theme, text size and motion level.",
+  "finishHelp": "Review your choices. The optional check requests microphone access and contacts enabled providers.",
+  "deferDocs": "Add documents later",
+  "groqHelp": "Use a Groq API key. GPT-OSS runs on Groq servers. No local GPT download is needed.",
+  "pinInfo": "First enter a PIN, then select the second box to confirm.",
+  "testingHelp": "Choose a service and save it before continuing.",
+  "setupImport": "Already have a profile? Import it here"
 }

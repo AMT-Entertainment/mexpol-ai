@@ -435,5 +435,14 @@
   "width": "Szerokość",
   "height": "Wysokość",
   "left": "Od lewej",
-  "top": "Od góry"
+  "top": "Od góry",
+  "moreHelp": "Dodaj kolejnego dostawcę lub kontynuuj z poniższymi.",
+  "effortHelp": "Wybierz tempo i szczegółowość. Tryb techniczny pokazuje narzędzia i obliczenia.",
+  "lookHelp": "Dostosuj motyw, rozmiar tekstu i animacje.",
+  "finishHelp": "Sprawdź wybory. Opcjonalny test wymaga mikrofonu i łączy się z aktywnymi dostawcami.",
+  "deferDocs": "Dodaj dokumenty później",
+  "groqHelp": "Użyj klucza API Groq. GPT-OSS działa na serwerach Groq. Lokalny model GPT nie jest wymagany.",
+  "pinInfo": "Wpisz PIN, potem wybierz drugie pole, aby potwierdzić.",
+  "testingHelp": "Wybierz usługę i zapisz przed przejściem dalej.",
+  "setupImport": "Masz już profil? Importuj tutaj"
 }

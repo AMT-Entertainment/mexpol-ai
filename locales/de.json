@@ -435,5 +435,14 @@
   "width": "Breite",
   "height": "Höhe",
   "left": "Links",
-  "top": "Oben"
+  "top": "Oben",
+  "moreHelp": "Weiteren Anbieter hinzufügen oder mit den folgenden fortfahren.",
+  "effortHelp": "Tempo und Detailgrad wählen. Technischer Modus zeigt Werkzeuge und Berechnungen.",
+  "lookHelp": "Design, Textgröße und Bewegung anpassen.",
+  "finishHelp": "Auswahl prüfen. Optionaler Test benötigt Mikrofon und kontaktiert aktive Anbieter.",
+  "deferDocs": "Dokumente später hinzufügen",
+  "groqHelp": "Groq-API-Schlüssel verwenden. GPT-OSS läuft bei Groq, kein lokaler GPT-Download nötig.",
+  "pinInfo": "Zuerst PIN eingeben, dann zum Bestätigen zweites Feld auswählen.",
+  "testingHelp": "Dienst auswählen und vor dem Fortfahren speichern.",
+  "setupImport": "Schon ein Profil? Hier importieren"
 }

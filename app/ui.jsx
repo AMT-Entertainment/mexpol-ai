@@ -3,7 +3,9 @@ import {Check,ChevronLeft,ArrowRight,Delete,LockKeyhole,ShieldCheck,Globe2,Print
 import {Providers,Roles} from './providers'
 import {Effort} from './home'
 import {VoiceSettings} from './voice'
-import {Keys} from './settings'
+import {Editor} from './machines'
+import {list,roles} from '../core/models.cjs'
+import {Keys,Diagnostics,Look,Presets} from './settings'
 import {Transfer,FolderSettings} from './transfer'
 import dict from '../bundle/i18n.json'
 import {IntlMessageFormat} from 'intl-messageformat'
@@ -35,7 +37,7 @@ export function Pin({mode='unlock',done,close}){
  if(code)return <div className="center recovery"><Intro icon={ShieldCheck} title="recovery" help="once"/><code>{code}</code><div className="row"><Button label="save" icon={Download} onClick={()=>call('saveCode',{code})}/><Button label="print" icon={Printer} onClick={()=>window.print()}/></div><label><input type="checkbox" checked={ok} onChange={e=>O(e.target.checked)}/>{t('savedCode')}</label><Button className="primary" label="next" disabled={!ok||busy} onClick={send}/></div>
  return <form className="center pin" onSubmit={send}><Intro title={kind==='recover'?'forgot':kind} help="pinHelp"/>
  {['change','recover'].includes(kind)&&<input type="password" placeholder={t(kind==='recover'?'code':'current')} value={current} onChange={e=>C(e.target.value)}/>}
- <input ref={input} autoFocus type="password" placeholder={t('pin')} aria-label={t('pin')} value={pin} onFocus={()=>F(0)} onChange={e=>P(e.target.value)}/>
+ {creating&&<small>{t('pinInfo')}</small>}<input ref={input} autoFocus type="password" placeholder={t('pin')} aria-label={t('pin')} value={pin} onFocus={()=>F(0)} onChange={e=>P(e.target.value)}/>
  {creating&&<><input ref={second} type="password" placeholder={t('again')} aria-label={t('again')} value={again} onFocus={()=>F(1)} onChange={e=>A(e.target.value)}/>{/^(1234(56(78)?)?|4321|(.)(?:\4){3,})$/.test(pin)&&<strong>{t('weak')}</strong>}</>}
  <div className="keys">{[1,2,3,4,5,6,7,8,9,'clear',0,'erase'].map(k=><button type="button" key={k} aria-label={typeof k==='string'?t(k):String(k)} onClick={()=>{(active?A:P)(v=>k==='clear'?'':k==='erase'?v.slice(0,-1):v+k);(active?second:input).current?.focus()}}>{k==='erase'?<Delete/>:k==='clear'?'C':k}</button>)}</div>
  <div className="row">{close&&<Button label="cancel" onClick={close}/>}<button disabled={busy||wait>0||!pin} className="primary">{wait>0?wait+' s':t(creating?'next':'unlock')}</button></div>
@@ -43,14 +45,28 @@ export function Pin({mode='unlock',done,close}){
  {kind==='recover'&&<details><summary>{t('reset')}</summary><input value={phrase} onChange={e=>H(e.target.value)}/><Button label="erase" onClick={async()=>{if(await call('reset',{phrase})!==false)location.reload()}}/></details>}
  </form>
 }
+function SetupKnowledge({go}){
+ const {t,call,state}=useApp(),[editing,E]=useState(false)
+ const sample=state.machines.some(m=>m.sample)
+ return editing?<Editor close={()=>E(false)}/>:<div className="stack"><Intro title="knowledge" help="knowledgeHelp"/>
+ <Button label="addMachine" onClick={()=>E(true)}/><Button label="useSample" aria-pressed={sample} disabled={sample} onClick={()=>call('sample')}/><small>{t('sample')}</small><Button label="deferDocs" onClick={()=>go(11)}/></div>
+}
+function Summary(){
+ const {t,state:{p,machines,whisper}}=useApp()
+ return <div className="stack"><Intro title="finish" icon={ShieldCheck} help="finishHelp"/>
+ <div className="card stack">
+ {[[t('langLabel'),t(p.lang)],[t('providers'),p.providers.map(x=>x.name).join(' · ')],...roles.map(k=>[t(k),list(p).find(x=>x.key===p.roles[k])?.id||t('none')]),[t('technical'),p.technical?'✓':t('off')],[t('voice'),t(p.engine)+' · '+(whisper?t('ready'):t('needDownload'))],[t('machines'),machines.map(x=>x.name).join(', ')||t('none')],[t('look'),[t(p.theme),p.size+'%',t(p.motion)].join(' · ')],[t('profile'),p.name]].map(([k,v])=><div key={k} className="spread"><strong>{k}</strong><span>{v}</span></div>)}
+ <Diagnostics/></div></div>
+}
 export function Wizard(){
  const {state,t,setup,call,refresh}=useApp(),{step,p}=state
  const go=step=>step<=2?setup({step}):call('step',{step})
+ useEffect(()=>{window.scrollTo(0,0)},[step])
  const pin=step===2&&!state.confirmed
  return <><header><Brand/><div className="progress"><div><strong>{t('setup')}</strong><span>{t('step',{n:step+1})}</span></div><div className="track">{Array.from({length:13},(_,i)=><i key={i} className={i<=step?'filled':''}/>)}</div></div></header>
  <main className="wizard"><section className={'stage s'+step} key={step}>
- {step===2&&!pin?<Intro icon={ShieldCheck} title="savedCode" help="pinHelp"/>:step===0?<><Intro icon={Globe2} title="lang" help="langHelp"/><Languages/><small className="hint"><SlidersHorizontal size={17}/>{t('laterLang')}</small></>:step===1?<><Intro icon={MessageSquare} title="welcome" help="literacy"/><div className="choices">{['simple','technical'].map((l,i)=><button key={l} aria-pressed={p.technical===!!i} onClick={()=>setup({technical:!!i})}><strong>{t(l)}</strong><small>{t(i?'expanded':'summary')}</small></button>)}</div></>:step===3||step===4?<><Intro title={step===3?'addProvider':'providers'} help="providerHelp"/><Providers/></>:step===5?<><Intro title="models" help="modelHelp"/><Roles/></>:step===6?<><Intro title="effort"/><Effort admin model={p.roles.agent}/><Button label="useSample" onClick={()=>call('sample')}/></>:step===7?<><Intro title="voice" help="voiceHelp"/><VoiceSettings/></>:step===8?<><Intro title="shortcuts"/><Keys/></>:step===9?<><Intro title="transfer"/><div className="card stack"><FolderSettings/><Transfer afterImport={()=>go(12)}/></div></>:pin?<Pin mode={state.pin?'change':'create'} done={()=>go(3)}/>:<Intro icon={ShieldCheck} title="finish"/>}
+ {step===2&&!pin?<Intro icon={ShieldCheck} title="savedCode" help="pinHelp"/>:step===0?<><Intro icon={Globe2} title="lang" help="langHelp"/><Languages/><small className="hint"><SlidersHorizontal size={17}/>{t('laterLang')}</small></>:step===1?<><Intro icon={MessageSquare} title="welcome" help="literacy"/><div className="choices">{['simple','technical'].map((l,i)=><button key={l} aria-pressed={p.technical===!!i} onClick={()=>setup({technical:!!i})}><strong>{t(l)}</strong><small>{t(i?'expanded':'summary')}</small></button>)}</div></>:step===3||step===4?<><Intro title={step===3?'addProvider':'providers'} help={step===3?'testingHelp':'moreHelp'}/><Providers/>{step===3&&<details className="setupImport"><summary>{t('setupImport')}</summary><Transfer startImport afterImport={()=>go(12)}/></details>}</>:step===5?<><Intro title="models" help="modelHelp"/><Roles/><Presets/></>:step===6?<><Intro title="effort" help="effortHelp"/><div className="card stack"><Effort admin model={p.roles.agent}/><p>{t('technical')} · {t(p.technical?'expanded':'summary')}</p></div></>:step===7?<><Intro title="voice" help="voiceHelp"/><VoiceSettings/></>:step===8?<><Intro title="shortcuts"/><Keys/></>:step===9?<><Intro title="transfer"/><div className="card stack"><FolderSettings/><Transfer afterImport={()=>go(12)}/></div></>:step===10?<SetupKnowledge go={go}/>:step===11?<><Intro title="look" help="lookHelp"/><Look/></>:pin?<Pin mode={state.pin?'change':'create'} done={()=>go(3)}/>:<Summary/>}
  <ErrorBox/>
- {pin&&!state.pin&&<Button label="back" className="ghost" icon={ArrowLeft} onClick={()=>go(1)}/>}{!pin&&<nav className="row">{step>0&&<Button icon={ArrowLeft} className="ghost" label="back" onClick={()=>go(step-1)}/>}<button className="primary" onClick={()=>go(step>=9?13:step+1)}>{t(step>=9?'start':'next')}<ArrowRight/></button></nav>}
+ {pin&&!state.pin&&<Button label="back" className="ghost" icon={ArrowLeft} onClick={()=>go(1)}/>}{!pin&&<nav className="row">{step>0&&<Button icon={ArrowLeft} className="ghost" label="back" onClick={()=>go(step-1)}/>}<button className="primary" onClick={()=>go(step+1)}>{t(step===12?'start':'next')}<ArrowRight/></button></nav>}
  </section></main></>
 }
