@@ -1,0 +1,76 @@
+const test = require('node:test'),
+  assert = require('node:assert/strict')
+const { converse } = require('../core/conversation.cjs')
+const { sources, safeLink } = require('../core/web.cjs')
+function fixture() {
+  return {
+    p: {
+      lang: 'en',
+      roles: { agent: 'dev:openai/gpt-oss-120b' },
+      providers: [
+        {
+          id: 'dev',
+          enabled: true,
+          preset: 'Groq',
+          url: 'https://api.groq.com/openai/v1',
+          consent: true,
+          timeout: 10,
+          models: [{ id: 'openai/gpt-oss-120b' }],
+        },
+      ],
+    },
+    emit() {},
+    requests: new Set(),
+    get db() {
+      throw Error('unexpected database read')
+    },
+  }
+}
+test('search uses Groq browser tool and only cites provider results', async (t) => {
+  const s = fixture()
+  const question = 'Search the internet for Mexpol TUS 325'
+  const m = {
+    content: 'See the catalog【2†L1】',
+    executed_tools: [
+      { index: 1, type: 'browser_search', search_results: { results: [{ url: 'https://other.example/' }] } },
+      {
+        index: 2,
+        type: 'browser.open',
+        search_results: { results: [{ url: 'https://mexpol.de/' }, { url: 'file:///tmp/no' }] },
+      },
+    ],
+  }
+  assert.equal(sources(m).length, 1)
+  assert.equal(safeLink('javascript:alert(1)'), undefined)
+  t.mock.method(global, 'fetch', async (url, { body }) => {
+    const b = JSON.parse(body)
+    assert.equal(b.messages[1].content, question)
+    assert.deepEqual(b.tools, [{ type: 'browser_search' }])
+    assert.equal(b.response_format, undefined)
+    return Response.json({ choices: [{ message: m }] })
+  })
+  const a = await converse(s, { question })
+  assert.equal(a.basis, 'web')
+  assert.equal(a.sources[0].url, 'https://mexpol.de/')
+  assert.equal(a.headline, 'See the catalog')
+  assert.equal(a.trace[0].name, 'web_search')
+})
+test('privacy controls and sensitive search guards block requests', async (t) => {
+  const f = t.mock.method(global, 'fetch', async () => {
+    throw Error('unexpected')
+  })
+  const s = fixture(),
+    question = 'Search the web for Mexpol'
+  s.p.local = true
+  assert.match((await converse(s, { question })).headline, /off/)
+  s.p.local = false
+  s.p.webSearch = false
+  assert.match((await converse(s, { question })).headline, /off/)
+  s.p.webSearch = true
+  assert.match((await converse(s, { question: question + ' serial number 123' })).headline, /public/)
+  assert.equal(f.mock.callCount(), 0)
+})
+test('JavaScript runs without any machine access', async () => {
+  const a = await converse(fixture(), { question: 'javascript: return 6 * 7' })
+  assert.equal(a.headline, '42')
+})

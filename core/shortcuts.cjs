@@ -37,6 +37,7 @@ const preferences = {
   restricted: false,
   leave: true,
   local: false,
+  webSearch: true,
   technical: false,
 }
 const numeric = { size: [90, 160], minutes: [1, 120], retries: [0, 4], days: [1, 3650] }

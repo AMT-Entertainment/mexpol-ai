@@ -31,8 +31,7 @@ case "$1" in
  fi
  git push --quiet origin main
  if [[ "$1" == build ]]; then
-   gh workflow run desktop.yml -R "$repo" --ref main
-   echo "Build requested for $(git rev-parse --short HEAD)."
+   bash launcher/release.sh
  else
    echo "Synced $(git rev-parse --short HEAD) with GitHub."
  fi
@@ -41,17 +40,18 @@ case "$1" in
  gh run list -R "$repo" -w desktop.yml -L 1 --json number,status,conclusion,url --jq '.[] | "Build #\(.number) · \(if .conclusion == "" then .status else .conclusion end)\n\(.url)"'
  ;;
  download)
- id=$(gh run list -R "$repo" -w desktop.yml -L 1 --status success --json databaseId --jq '.[0].databaseId // empty')
- [[ "$id" =~ ^[0-9]+$ ]] || fail "No completed build yet."
+ id=$(gh release view -R "$repo" --json tagName --jq .tagName)
+ [[ "$id" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "No completed release yet."
  dest="$PWD/Installers/$id"
  if [[ ! -d "$dest" ]]; then
    mkdir -p Installers
    temp=$(mktemp -d "$PWD/Installers/.download.XXXXXX")
-   gh run download "$id" -R "$repo" -D "$temp"
+   gh release download "$id" -R "$repo" -D "$temp"
+   (cd "$temp" && shasum -a 256 -c SHA256SUMS.txt >/dev/null)
    mv "$temp" "$dest"
  fi
  open "$dest"
- echo "Opened the latest successful build in Finder."
+ echo "Opened the latest release in Finder."
  ;;
  *) fail "Unknown command." ;;
 esac

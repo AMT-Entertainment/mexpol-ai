@@ -30,16 +30,17 @@ struct Panel: View {
                 if busy { ProgressView().controlSize(.small) }
             }
             Divider()
-            Text("Sync saves and pushes your project changes. Build also starts installers for macOS, Windows and Linux.").foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
+            Text("Sync pushes your changes. Build creates the Mac installer here. GitHub builds Windows and Linux and publishes all three together.").foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
             HStack {
                 Button("Sync with GitHub"){ check("sync") }
                 Button("Build all platforms"){ check("build") }.buttonStyle(.borderedProminent)
             }.controlSize(.large).disabled(busy)
             Divider()
             HStack {
+                Link("Releases",destination:URL(string:repo+"/releases")!)
                 Link(latest,destination:URL(string:repo+"/actions/workflows/desktop.yml")!)
                 Spacer()
-                Button("Download latest successful build"){run("download")}.disabled(busy)
+                Button("Download latest release"){run("download")}.disabled(busy)
             }
             ScrollView {
                 Text(report).textSelection(.enabled).font(.callout).frame(maxWidth:.infinity,alignment:.leading)
@@ -60,7 +61,7 @@ struct Panel: View {
     func check(_ action:String) {pending=action;run("preview")}
     func run(_ action:String,quiet:Bool=false) {
         busy=true
-        if !quiet {report = action=="download" ? "Downloading installers…" : "Working…"}
+        if !quiet {report = action=="download" ? "Downloading installers…" : action=="build" ? "Building macOS on this Mac and uploading to GitHub…" : "Working…"}
         let script=Bundle.main.bundleURL.deletingLastPathComponent().appendingPathComponent("launcher/control.sh")
         DispatchQueue.global().async {
             let proc=Process(),pipe=Pipe()

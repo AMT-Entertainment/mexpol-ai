@@ -97,6 +97,12 @@ else
       if (e.sender !== wc || e.senderFrame !== wc.mainFrame || e.senderFrame.url !== url)
         return { error: 'invalid' }
       try {
+        if (op === 'openWeb') {
+          const link = require('./core/web.cjs').safeLink(d.url)
+          if (!link || store.p.local || store.p.webSearch === false) return { error: 'webDisabled' }
+          await shell.openExternal(link)
+          return {}
+        }
         if (op === 'logs') {
           store.guard()
           require('fs').mkdirSync(store.file('logs'), { recursive: true })

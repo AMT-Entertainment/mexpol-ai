@@ -554,5 +554,15 @@
   "demoHint": "Browse published models and series. Service entries refer to parts support only. To edit a copy, open Manage machines.",
   "copyDemo": "Create editable copy",
   "noTable": "Listing only. Add a manual to an editable copy for confirmed specifications.",
-  "variantHint": "ZMM parts reference. Check the exact variant and serial number."
+  "variantHint": "ZMM parts reference. Check the exact variant and serial number.",
+  "webSearch": "Allow web research with Groq GPT-OSS",
+  "webHelp": "Web research sends the current question to Groq and can generate external searches. Local-only mode disables it.",
+  "planWeb": "I’ll check public web sources.",
+  "planCode": "I’ll run that in the JavaScript sandbox.",
+  "webDisabled": "Web research is off. Check Privacy and local-only mode.",
+  "webModel": "Select Groq GPT-OSS 120B or 20B to search the web.",
+  "webPrivate": "Use a short public search without credentials, serial numbers or personal details.",
+  "webNote": "Public web sources. Check equipment details against the machine manual.",
+  "webEmpty": "I couldn’t verify a web source for this. Try a more specific query.",
+  "openWeb": "Open this link in your browser?"
 }

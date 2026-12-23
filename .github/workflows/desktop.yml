@@ -1,18 +1,25 @@
 name: Build Mexpol AI
-run-name: Desktop installers · ${{ github.run_number }}
+run-name: Desktop installers · v${{ inputs.version }}
 on:
   workflow_dispatch:
+    inputs:
+      version: {description: 'Builder version', required: true, type: string}
+      sha: {description: 'Source revision', required: true, type: string}
+      dmg_sha: {description: 'Local DMG SHA-256', required: true, type: string}
 permissions:
   contents: read
+env:
+  VERSION: ${{ inputs.version }}
+  REVISION: ${{ inputs.sha }}
+  DMG_SHA: ${{ inputs.dmg_sha }}
 jobs:
   package:
+    if: github.ref == 'refs/heads/main' && inputs.sha == github.sha
     name: ${{ matrix.label }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {os: macos-26-intel, label: macOS-Apple-Silicon, target: '--mac dmg --arm64'}
-          - {os: macos-26-intel, label: macOS-Intel, target: '--mac dmg --x64'}
           - {os: windows-latest, label: Windows-x64, target: '--win nsis --x64'}
           - {os: ubuntu-24.04, label: Linux-x64, target: '--linux AppImage deb --x64'}
     runs-on: ${{ matrix.os }}
@@ -26,33 +33,43 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - run: node -e "const fs=require('fs'),p=require('./package.json'); p.version=process.env.VERSION; if(!/^\d+\.\d+\.\d+$/.test(p.version)) process.exit(1); fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
       - run: npm run build
-      - name: Install locked Apple Silicon libraries on Intel
-        if: matrix.label == 'macOS-Apple-Silicon'
-        run: |
-          mkdir -p "$RUNNER_TEMP/arm"
-          cp package*.json "$RUNNER_TEMP/arm/"
-          npm ci --prefix "$RUNNER_TEMP/arm" --omit=dev --cpu=arm64 --ignore-scripts --no-audit --no-fund
-          cp -R "$RUNNER_TEMP/arm/node_modules/@napi-rs/"*-darwin-arm64 node_modules/@napi-rs/
-      - name: Set build version
-        run: node -e "const fs=require('fs'),p=require('./package.json'); p.version=p.version.split('.').slice(0,2).join('.')+'.'+process.env.GITHUB_RUN_NUMBER; fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
       - name: Create installer
         run: npx --no-install electron-builder ${{ matrix.target }} --publish never
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-      - name: Verify native Apple Silicon modules
-        if: matrix.label == 'macOS-Apple-Silicon'
-        run: |
-          for dep in canvas keyring; do
-            find dist -path "*$dep-darwin-arm64/*.node" -exec file {} \; | grep arm64
-          done
       - uses: actions/upload-artifact@v6
         with:
-          name: Mexpol-AI-${{ matrix.label }}-${{ github.run_number }}
+          name: Mexpol-AI-${{ matrix.label }}
           path: |
             dist/*.exe
-            dist/*.dmg
             dist/*.AppImage
             dist/*.deb
           if-no-files-found: error
           compression-level: 0
+  publish:
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          merge-multiple: true
+      - name: Check draft, verify installers and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          draft=$(gh release view "$tag" --json isDraft,targetCommitish)
+          jq -e --arg sha "$REVISION" '.isDraft and .targetCommitish == $sha' <<< "$draft"
+          gh release download "$tag" --pattern '*.dmg'
+          for ext in dmg exe AppImage deb; do
+            files=( *."$ext" )
+            [[ ${#files[@]} == 1 && -s "${files[0]}" && "${files[0]}" == *"$VERSION"* ]]
+          done
+          [[ "$(sha256sum *.dmg | cut -d' ' -f1)" == "$DMG_SHA" ]]
+          sha256sum *.dmg *.exe *.deb *.AppImage > SHA256SUMS.txt
+          gh release upload "$tag" *.exe *.AppImage *.deb SHA256SUMS.txt --clobber
+          gh release edit "$tag" --draft=false --latest

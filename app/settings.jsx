@@ -99,7 +99,7 @@ const groups = {
   general: ['theme', 'size', 'motion', 'startup'],
   models: ['technical', 'retries'],
   data: ['minutes', 'leave', 'restricted', 'units'],
-  privacy: ['local', 'history', 'days', 'coverage', 'feedback', 'debug'],
+  privacy: ['local', 'webSearch', 'history', 'days', 'coverage', 'feedback', 'debug'],
 }
 export function Look() {
   return (
@@ -389,7 +389,9 @@ export function Settings() {
             {current === 'privacy' && (
               <>
                 <Wipe />
-                <div className="note">{t('localHelp')}</div>
+                <div className="note">
+                  {t('localHelp')} {t('webHelp')}
+                </div>
                 <Button
                   label="clearHistory"
                   onClick={() => {

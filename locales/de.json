@@ -554,5 +554,15 @@
   "demoHint": "Modelle und Baureihen. Service steht für Ersatzteilversorgung. Kopien unter Maschinen verwalten bearbeiten.",
   "copyDemo": "Bearbeitbare Kopie erstellen",
   "noTable": "Nur Katalogeintrag. Handbuch zur Kopie hinzufügen, um Daten zu bestätigen.",
-  "variantHint": "ZMM-Ersatzteilkatalog. Variante und Seriennummer prüfen."
+  "variantHint": "ZMM-Ersatzteilkatalog. Variante und Seriennummer prüfen.",
+  "webSearch": "Websuche mit Groq GPT-OSS erlauben",
+  "webHelp": "Bei der Websuche erhält Groq die aktuelle Frage und kann externe Suchanfragen stellen. Im lokalen Modus ist sie deaktiviert.",
+  "planWeb": "Ich prüfe öffentliche Webquellen.",
+  "planCode": "Ich berechne das in der JavaScript-Sandbox.",
+  "webDisabled": "Websuche ist aus. Datenschutz und lokalen Modus prüfen.",
+  "webModel": "Für Websuche Groq GPT-OSS 120B oder 20B auswählen.",
+  "webPrivate": "Kurze öffentliche Suche ohne Zugangsdaten, Seriennummern oder persönliche Daten verwenden.",
+  "webNote": "Öffentliche Webquellen. Maschinendaten im Handbuch prüfen.",
+  "webEmpty": "Keine Webquelle bestätigt. Bitte genauer fragen.",
+  "openWeb": "Link im Browser öffnen?"
 }

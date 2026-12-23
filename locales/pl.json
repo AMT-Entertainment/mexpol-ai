@@ -554,5 +554,15 @@
   "demoHint": "Modele i serie. Service oznacza wyłącznie wsparcie części zamiennych. Kopie można edytować w zarządzaniu maszynami.",
   "copyDemo": "Utwórz kopię do edycji",
   "noTable": "Tylko wpis katalogowy. Dodaj instrukcję do kopii, aby potwierdzić dane.",
-  "variantHint": "Katalog części ZMM. Sprawdź wariant i numer seryjny."
+  "variantHint": "Katalog części ZMM. Sprawdź wariant i numer seryjny.",
+  "webSearch": "Zezwól na wyszukiwanie przez Groq GPT-OSS",
+  "webHelp": "Groq otrzymuje bieżące pytanie i może wyszukiwać w internecie. Tryb lokalny wyłącza tę funkcję.",
+  "planWeb": "Sprawdzę źródła internetowe.",
+  "planCode": "Obliczę to w izolowanym środowisku JavaScript.",
+  "webDisabled": "Wyszukiwanie jest wyłączone. Sprawdź prywatność i tryb lokalny.",
+  "webModel": "Wybierz Groq GPT-OSS 120B lub 20B do wyszukiwania.",
+  "webPrivate": "Użyj krótkiego zapytania bez haseł, numerów seryjnych lub danych osobowych.",
+  "webNote": "Źródła publiczne. Potwierdź dane maszyny w instrukcji.",
+  "webEmpty": "Nie udało się potwierdzić źródła. Spróbuj dokładniejszego pytania.",
+  "openWeb": "Otworzyć link w przeglądarce?"
 }

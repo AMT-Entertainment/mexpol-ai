@@ -1,3 +1,4 @@
+const web = require('./web.cjs')
 const { check } = require('./store.cjs')
 const { llm, parse, prompt } = require('./llm.cjs')
 const { norm } = require('./search.cjs')
@@ -172,7 +173,9 @@ async function classify(s, key, q, history, normalized, photo) {
   )
   const route = parse(r.message.content)
   check(
-    [...(photo ? ['photo'] : []), 'chat', 'machine', 'drawing', 'math', 'formula'].includes(route?.intent),
+    [...(photo ? ['photo'] : []), 'chat', 'machine', 'drawing', 'math', 'formula', 'web', 'code'].includes(
+      route?.intent,
+    ),
     'unsupported',
   )
   const n = norm(q)
@@ -231,7 +234,9 @@ async function converse(s, d) {
     (d.parent && s.last?.id === d.parent ? [s.last] : [])
   const prev = turns.at(-1),
     expression = arithmetic(normalized)
-  if (!d.formula && !hasDrawing(n) && !taskWords.test(n)) {
+  const browse = web.explicit(n)
+  const script = /^javascript\s*:/i.test(q)
+  if (!browse && !script && !d.formula && !hasDrawing(n) && !taskWords.test(n)) {
     const spec = require('./catalog.cjs').lookup(q, s.p.lang, prev?.answer.catalog, (model) => {
       s.emit({ type: 'plan', key: 'planLookup' })
       const compact = (x) => norm(x).replaceAll(' ', '')
@@ -258,7 +263,7 @@ async function converse(s, d) {
     (x) =>
       x.answer.machine &&
       x.answer.plan !== 'planFormula' &&
-      !['chat', 'formulas', 'drawings'].includes(x.answer.basis),
+      !['chat', 'formulas', 'drawings', 'web'].includes(x.answer.basis),
   )
   const relative =
     previousTechnical &&
@@ -268,6 +273,8 @@ async function converse(s, d) {
   const fallback = relative ? 'machine' : localIntent(n, normalized, !!previousTechnical)
   let route
   if (d.formula) route = { intent: 'formula' }
+  else if (script) route = { intent: 'code', code: q.slice(q.indexOf(':') + 1) }
+  else if (browse) route = { intent: 'web' }
   else if (hasDrawing(n)) route = { intent: 'drawing' }
   else if (expression) route = { intent: 'math', expression }
   else if (Object.keys(d.resolved || {}).length) route = { intent: 'machine' }
@@ -311,6 +318,47 @@ async function converse(s, d) {
     base.plan = key
   }
   const fmt = (v) => v.toLocaleString(s.p.lang, { maximumFractionDigits: 8, useGrouping: false })
+  if (route.intent === 'web') {
+    const query = q.trim()
+    if (
+      s.p.local ||
+      s.p.webSearch === false ||
+      /\b(without (the )?(?:web|internet|search)|do not search|don t search|ohne internet|bez internetu)\b/.test(
+        n,
+      )
+    )
+      return reply(t.webDisabled)
+    announce('planWeb')
+    s.emit({ type: 'tool_start', name: 'web_search', args: { query } })
+    try {
+      const result = await web.searchWeb(s, key, query)
+      return reply(result.text, {
+        basis: 'web',
+        answer_short: t.webNote,
+        sources: result.links,
+        metrics: [...base.metrics, result.metrics],
+        trace: [{ name: 'web_search', args: { query }, result: result.links }],
+      })
+    } catch (e) {
+      if (s.controller?.signal.aborted || e.message === 'cancelled') throw e
+      return reply(t[e.message] || t.webEmpty, {
+        basis: 'none',
+        trace: [{ name: 'web_search', args: {}, result: { error: e.message } }],
+      })
+    } finally {
+      s.emit({ type: 'tool_end', name: 'web_search', result: { complete: true } })
+    }
+  }
+  if (route.intent === 'code') {
+    check(typeof route.code === 'string' && route.code.length <= 3000, 'sandbox')
+    announce('planCode')
+    const args = { language: 'javascript', code: route.code }
+    const result = await execute({}, 'run_code', args)
+    return reply(result.output || t.sandbox, {
+      basis: 'tool_result',
+      trace: [{ name: 'run_code', args, result }],
+    })
+  }
   if (route.intent === 'math') {
     announce('planFormula')
     const args = { expression: route.expression }

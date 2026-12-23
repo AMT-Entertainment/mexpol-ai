@@ -165,7 +165,7 @@ export function Answer({ turn, send, active = true, onFormula, animate = false }
           ? t('calculated')
           : t(a.details[0]?.limits ? 'rpmResult' : 'lookupResult', { machine: name })
         : '')
-  const sources = [...new Map((a.sources || []).map((x) => [[x.file, x.page].join(), x])).values()]
+  const sources = [...new Map((a.sources || []).map((x) => [x.url || [x.file, x.page].join(), x])).values()]
   const short =
     numeric && name && a.answer_short?.startsWith(name)
       ? a.answer_short.slice(name.length).replace(/^ · /, '')
@@ -213,12 +213,26 @@ export function Answer({ turn, send, active = true, onFormula, animate = false }
           )}
           {sources.length > 0 && (
             <div className="row sources">
-              {sources.map((v, i) => (
-                <span className="chip" key={i}>
-                  <BookOpen size={15} /> {v.file === 'manual' ? t('manual') : v.file}{' '}
-                  {v.page && t('page') + ' ' + v.page} {v.trust && t(v.trust)} {v.date}
-                </span>
-              ))}
+              {sources.map((v, i) =>
+                v.url ? (
+                  <button
+                    className="chip"
+                    key={v.url}
+                    title={[v.title, v.url].join(' · ')}
+                    onClick={() => {
+                      if (confirm(t('openWeb') + '\n' + v.url)) device.call('openWeb', { url: v.url })
+                    }}
+                  >
+                    <BookOpen size={15} />
+                    {i + 1} · {v.file}
+                  </button>
+                ) : (
+                  <span className="chip" key={i}>
+                    <BookOpen size={15} /> {v.file === 'manual' ? t('manual') : v.file}{' '}
+                    {v.page && t('page') + ' ' + v.page} {v.trust && t(v.trust)} {v.date}
+                  </span>
+                ),
+              )}
             </div>
           )}
           {(a.trace.length > 0 || a.details?.length > 0 || (p.technical && a.metrics?.length > 0)) && (
