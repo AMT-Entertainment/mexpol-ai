@@ -21,7 +21,7 @@ async function llm(s,role,messages,{key,tools,schema,stream=true,allowed,max=700
  const body={model:m.id,messages,stream,max_tokens:max,...effort(p,m,s.p.efforts[m.key])}
  if(m.tools&&tools)body.tools=tools
  else if(m.json)body.response_format=schema?{type:'json_schema',json_schema:{name:'extraction',strict:true,schema}}:{type:'json_object'}
- const count=tokens(JSON.stringify([messages,body.tools,body.response_format])).length
+ const count=tokens(JSON.stringify([messages,body.tools,body.response_format],(k,v)=>k==='image_url'?'image':v)).length
  check(count<=Math.min(m.context||5000,5000),'contextFull')
  for(let n=0;n<=s.p.retries;n++){
  const start=Date.now()

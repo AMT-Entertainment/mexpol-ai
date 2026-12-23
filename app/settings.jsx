@@ -83,7 +83,7 @@ export function Settings(){
   {current==='profiles'&&<Profiles/>}
  {current==='voice'&&<VoiceSettings/>}
  {current==='shortcuts'&&<Keys/>}
- {current==='data'&&<><Button label="change" icon={Lock} onClick={()=>P(true)}/><small>{t('pinLimit')}</small><Materials/><FolderSettings/><Button label="knowledge" onClick={()=>navigate('knowledge')}/></>}
+ {current==='data'&&<><Button label="change" icon={Lock} onClick={()=>P(true)}/><small>{t('pinLimit')}</small><Materials/><Button label="machines" onClick={()=>navigate('manageMachines')}/><FolderSettings/><Button label="knowledge" onClick={()=>navigate('knowledge')}/></>}
  {current==='privacy'&&<><Wipe/><div className="note">{t('localHelp')}</div><Button label="clearHistory" onClick={()=>{if(confirm(t('confirmDelete')))call('clearHistory')}}/></>}
  {current==='about'&&<><strong>Mexpol AI {version} · {platform}</strong><p>{t('notice')}</p><Button label="diagnostics" onClick={async()=>{await navigator.clipboard.writeText(JSON.stringify(await call('checkDevice')));S(true)}}/><Button label="logs" onClick={()=>call('logs')}/><Diagnostics/></>}
  {current!=='general'&&groups[current]?.map(k=><Setting k={k} key={k}/>)}
