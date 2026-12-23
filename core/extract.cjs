@@ -205,7 +205,7 @@ async function ocr(s, image, page, allowed) {
       s,
       'vision',
       [
-        { role: 'system', content: prompt('vision.system') },
+        { role: 'system', content: prompt('ocr') },
         {
           role: 'user',
           content: [

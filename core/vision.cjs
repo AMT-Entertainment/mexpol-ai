@@ -33,6 +33,8 @@ async function inspect(s, d) {
   check(Array.isArray(d.allowed) && typeof d.question === 'string' && d.question.length <= 3000)
   s.controller?.abort()
   s.controller = new AbortController()
+  const t = require('../locales/' + s.p.lang + '.json')
+  const question = d.question.trim() || t.describePhoto
   const result = await llm(
     s,
     'vision',
@@ -41,21 +43,20 @@ async function inspect(s, d) {
       {
         role: 'user',
         content: [
-          { type: 'text', text: JSON.stringify({ language: s.p.lang, question: d.question }) },
           { type: 'image_url', image_url: { url: d.image } },
+          { type: 'text', text: question + '\nAnswer language: ' + s.p.lang },
         ],
       },
     ],
     { key, stream: false, allowed: d.allowed, max: 1700 },
   )
   const output = validate(parse(result.message.content))
-  const t = require('../locales/' + s.p.lang + '.json')
-  const question = d.question.trim() || t.photo
+  check(output.text.trim(), 'format')
   const answer = {
     language: s.p.lang,
-    headline: t.photoText,
-    answer_short: output.text || t.noGuess,
-    speak: t.unverified + '. ' + (output.text || t.noGuess),
+    headline: output.text,
+    answer_short: '',
+    speak: t.photoCheck + '. ' + (output.text || t.noGuess),
     details: output.findings.map((f) => ({ text: f.label })),
     warnings: [],
     confidence: 'low',

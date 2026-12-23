@@ -7,8 +7,8 @@ import { Type } from './motion'
 import { list } from '../core/models.cjs'
 export function Scan({ image, findings = [], busy = false }) {
   const { t } = useApp()
-  function jump() {
-    document.querySelector('.answer')?.scrollIntoView({ block: 'nearest' })
+  function jump(e) {
+    e.currentTarget.closest('.center')?.nextElementSibling?.querySelector('.answer')?.scrollIntoView({ block: 'nearest' })
   }
   return (
     <div className="center">
@@ -247,7 +247,7 @@ export function Photo({ model, question, close, complete, chat }) {
               <Button label="blur" onClick={() => region(true)} />
               <Button label="undo" icon={Undo2} onClick={() => I(images.slice(0, -1))} />
             </div>
-            <Field label="question" value={q} on={Q} />
+            <Field label="question" placeholder={t('describePhoto')} value={q} on={Q} />
             {available ? (
               <>
                 <strong>

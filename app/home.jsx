@@ -184,7 +184,7 @@ export function Answer({ turn, send, active = true, onFormula, animate = false }
             </div>
           ))}
           {a.confidence === 'low' && !a.options && a.basis !== 'none' && (
-            <div className="warn">{t('unverified')}</div>
+            <div className="warn">{t(a.basis === 'photo' ? 'photoCheck' : 'unverified')}</div>
           )}
           {a.parts && a.drawings ? (
             <InlineDrawings answer={a} />
@@ -522,6 +522,7 @@ export function Home({ historyOpen = false }) {
           complete={(r) => {
             I(r)
             append(r.turn)
+            if (voiceRef.current) speak(r.turn.answer.speak, p, t, r.turn.answer.language)
             Q('')
             Y(false)
           }}

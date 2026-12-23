@@ -422,7 +422,7 @@
   "value": "Wartość",
   "updated": "Dane zaktualizowane",
   "questionAgain": "Użyj tych danych",
-  "photoText": "Tekst ze zdjęcia",
+  "photoText": "Analiza obrazu",
   "camera": "Aparat",
   "capture": "Zrób zdjęcie",
   "cameraError": "Zezwól na aparat w ustawieniach lub wybierz plik.",
@@ -534,5 +534,7 @@
   "missingMachineData": "Brakuje mi potwierdzonej wartości dla {machine}. Możesz ją dodać albo udostępnić instrukcję?",
   "feedFormulaNote": "Obliczenie używa granicy obrotów. Sprawdź dozwolony posuw osobno.",
   "howChat": "Mexpol rozróżnia rozmowę, obliczenia, rysunki i dane maszyn. AI może się mylić. Sprawdź instrukcję oraz źródła i kroki, aby zobaczyć wartości, wzory i limity. Maszyny przykładowe są fikcyjne.",
-  "identityReply": "Jestem Mexpol AI, asystentem w oprogramowaniu Mexpol AI firmy Mexpol. Odpowiadam na pytania o maszyny Mexpol."
+  "identityReply": "Jestem Mexpol AI, asystentem w oprogramowaniu Mexpol AI firmy Mexpol. Odpowiadam na pytania o maszyny Mexpol.",
+  "describePhoto": "Co widzisz na tym zdjęciu?",
+  "photoCheck": "Analiza obrazu przez AI · Sprawdź szczegóły na zdjęciu"
 }

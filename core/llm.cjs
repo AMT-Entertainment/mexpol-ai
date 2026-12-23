@@ -42,6 +42,7 @@ async function llm(
     if (failure) s.emit({ type: 'fallbackModel', model: m.id })
     const p = s.p.providers.find((x) => x.id === m.pid)
     const body = { model: m.id, messages, stream, max_tokens: max, ...effort(p, m, s.p.efforts[m.key]) }
+    if (role === 'vision' && p.preset === 'Groq' && /qwen/i.test(m.id)) body.temperature = 0.1
     if (m.tools && tools) body.tools = tools
     else if (m.json)
       body.response_format = schema

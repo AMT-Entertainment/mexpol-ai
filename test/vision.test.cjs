@@ -14,3 +14,9 @@ test('OCR never invents or clamps invalid regions', () => {
   assert(!r.findings[0].box && !r.findings[1].box)
   assert.equal(r.findings[2].box.length, 4)
 })
+test('scene descriptions are separate from transcription of manual pages', () => {
+  const { prompt } = require('../core/llm.cjs')
+  assert.match(prompt('ocr'), /Transcribe visible text only/)
+  assert.doesNotMatch(prompt('vision.system'), /Transcribe visible text only/)
+  assert.equal(validate({text:'A windmill stands above the tracks.',findings:[]}).text,'A windmill stands above the tracks.')
+})
