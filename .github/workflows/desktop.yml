@@ -1,0 +1,45 @@
+name: Build Mexpol AI
+run-name: Desktop installers · ${{ github.run_number }}
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    name: ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-latest, label: macOS-Apple-Silicon, target: '--mac dmg --arm64'}
+          - {os: macos-latest, label: macOS-Intel, target: '--mac dmg --x64'}
+          - {os: windows-latest, label: Windows-x64, target: '--win nsis --x64'}
+          - {os: ubuntu-24.04, label: Linux-x64, target: '--linux AppImage deb --x64'}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Set build version
+        run: node -e "const fs=require('fs'),p=require('./package.json'); p.version=p.version.split('.').slice(0,2).join('.')+'.'+process.env.GITHUB_RUN_NUMBER; fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
+      - name: Create installer
+        run: npx --no-install electron-builder ${{ matrix.target }} --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mexpol-AI-${{ matrix.label }}-${{ github.run_number }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.AppImage
+            dist/*.deb
+          if-no-files-found: error
+          compression-level: 0

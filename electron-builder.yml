@@ -32,6 +32,7 @@ nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
 linux:
+  maintainer: Mexpol AI <AMT-Entertainment@users.noreply.github.com>
   icon: packaging/icon.png
   category: Utility
   target:
