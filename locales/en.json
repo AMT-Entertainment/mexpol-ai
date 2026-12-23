@@ -450,7 +450,7 @@
   "welcomeChat": "How can I help?",
   "voiceChat": "Talk to me or type a message.",
   "thankReply": "You’re welcome. Anything else?",
-  "helpReply": "I can check a machine specification, explain a formula or show a drawing. You can also just chat with me.",
+  "helpReply": "I’m Mexpol AI. I run inside the Mexpol AI software by Mexpol, and I’m here to answer questions about Mexpol machines. I can check a machine specification, explain a formula or show a drawing. You can also just chat with me.",
   "chat": "Conversation",
   "planLookup": "I’ll check the machine records and manuals.",
   "planRPM": "I’ll look up the cutting speed and spindle limits, then calculate the RPM.",
@@ -533,5 +533,6 @@
   "noRecord": "I couldn’t find reliable information on that. Can you give me a machine name or add a source?",
   "missingMachineData": "I’m missing a verified value for {machine}. Could you add it or share the manual?",
   "feedFormulaNote": "This calculation uses a spindle limit. Verify the allowed feed separately.",
-  "howChat": "Mexpol chooses between conversation, math, drawings and machine records. Your model may make mistakes. Check the original manual and open sources and steps to see the inputs, formulas and limits. Sample machines are fictional."
+  "howChat": "Mexpol chooses between conversation, math, drawings and machine records. Your model may make mistakes. Check the original manual and open sources and steps to see the inputs, formulas and limits. Sample machines are fictional.",
+  "identityReply": "I’m Mexpol AI. I run inside the Mexpol AI software by Mexpol, and I’m here to answer questions about Mexpol machines."
 }

@@ -7,6 +7,8 @@ const { formulas } = require('./formulas.cjs')
 const drawings = require('./drawings.cjs')
 
 function social(n) {
+  if (/^(who are you|what s your name|what is your name|who made you|what is mexpol ai|what software are you running in|introduce yourself|wer bist du|wie heisst du|wer hat dich entwickelt|was ist mexpol ai|stell dich vor|kim jestes|jak sie nazywasz|kto cie stworzyl|czym jest mexpol ai|przedstaw sie)$/.test(n))
+    return 'identityReply'
   if (
     /^(?:(?:hi|hello|hallo|hey|ok|okay|ein|einmal|just|nur|a|das ist ein|this is a|to jest|mikrofon|mic|microphone|voice|audio|sound|kurzer) )*(?:test(?:ing|en|owy|uje)?|probe|check|can you hear me|horst du mich|kannst du mich horen|slyszysz mnie|czy mnie slyszysz)(?: (?:\d+|one|two|three|eins|zwei|drei|raz|dwa|trzy|test|ok|mikrofon))*$/.test(
       n,
@@ -22,7 +24,7 @@ function social(n) {
   if (/^(thanks|thank you|danke|vielen dank|dzieki|dziekuje)( very much| sehr| schon| bardzo)?$/.test(n))
     return 'thankReply'
   if (
-    /^(help|hilfe|pomoc|what can you do|was kannst du|co potrafisz|who are you|wer bist du|kim jestes)$/.test(
+    /^(help|hilfe|pomoc|what can you do|was kannst du|co potrafisz)$/.test(
       n,
     )
   )

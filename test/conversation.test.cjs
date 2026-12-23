@@ -221,3 +221,13 @@ test('multilingual document search requires a verbatim quote and supported numbe
   responses.push(route, { index: 0, quote, answer: 'Warte 75 Minuten.' })
   assert(!(await ask()).answer.headline.includes('75'))
 })
+test('Mexpol identity is available without retrieval and in the agent prompts', async () => {
+  for (const [lang, question] of [['en','Who are you?'],['de','Wer bist du?'],['pl','Kim jesteś?']]) {
+    const a=await converse({p:{...profile(),lang},emit(){}},{question,machine:'tba'})
+    assert.equal(a.basis,'chat')
+    assert.match(a.headline,/Mexpol AI/)
+    assert.equal(a.trace.length,0)
+  }
+  for(const name of ['intent','agent.system','document.answer','drawings'])
+    assert.match(require('../core/llm.cjs').prompt(name),/Mexpol AI software by Mexpol/)
+})

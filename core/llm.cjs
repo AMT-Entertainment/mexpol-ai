@@ -4,7 +4,10 @@ const { check } = require('./store.cjs'),
   { request } = require('./providers.cjs'),
   { list } = require('./models.cjs'),
   { tokens } = require('./documents.cjs')
-const prompt = (name) => fs.readFileSync(path.join(__dirname, '..', 'prompts', name + '.md'), 'utf8').trim()
+const readPrompt = (name) => fs.readFileSync(path.join(__dirname, '..', 'prompts', name + '.md'), 'utf8').trim()
+const prompt = (name) => ['intent', 'agent.system', 'document.answer', 'drawings'].includes(name)
+  ? readPrompt('identity') + '\n' + readPrompt(name)
+  : readPrompt(name)
 function parse(text) {
   const raw = String(text)
     .replace(/^\s*```(?:json)?/, '')

@@ -450,7 +450,7 @@
   "welcomeChat": "Jak mogę pomóc?",
   "voiceChat": "Powiedz coś lub wpisz wiadomość.",
   "thankReply": "Proszę bardzo. Czy mogę jeszcze w czymś pomóc?",
-  "helpReply": "Mogę sprawdzić dane maszyny, wyjaśnić wzór lub pokazać rysunek. Możemy też po prostu porozmawiać.",
+  "helpReply": "Jestem Mexpol AI, asystentem w oprogramowaniu Mexpol AI firmy Mexpol. Odpowiadam na pytania o maszyny Mexpol. Mogę sprawdzić dane maszyny, wyjaśnić wzór lub pokazać rysunek. Możemy też po prostu porozmawiać.",
   "chat": "Rozmowa",
   "planLookup": "Sprawdzę dane maszyn i instrukcje.",
   "planRPM": "Sprawdzę prędkość skrawania i limity wrzeciona, a następnie obliczę obroty.",
@@ -533,5 +533,6 @@
   "noRecord": "Nie udało mi się znaleźć wiarygodnych danych. Podasz nazwę maszyny lub dodasz źródło?",
   "missingMachineData": "Brakuje mi potwierdzonej wartości dla {machine}. Możesz ją dodać albo udostępnić instrukcję?",
   "feedFormulaNote": "Obliczenie używa granicy obrotów. Sprawdź dozwolony posuw osobno.",
-  "howChat": "Mexpol rozróżnia rozmowę, obliczenia, rysunki i dane maszyn. AI może się mylić. Sprawdź instrukcję oraz źródła i kroki, aby zobaczyć wartości, wzory i limity. Maszyny przykładowe są fikcyjne."
+  "howChat": "Mexpol rozróżnia rozmowę, obliczenia, rysunki i dane maszyn. AI może się mylić. Sprawdź instrukcję oraz źródła i kroki, aby zobaczyć wartości, wzory i limity. Maszyny przykładowe są fikcyjne.",
+  "identityReply": "Jestem Mexpol AI, asystentem w oprogramowaniu Mexpol AI firmy Mexpol. Odpowiadam na pytania o maszyny Mexpol."
 }

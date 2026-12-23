@@ -450,7 +450,7 @@
   "welcomeChat": "Wie kann ich helfen?",
   "voiceChat": "Sprich mit mir oder schreib eine Nachricht.",
   "thankReply": "Gern. Kann ich noch etwas für dich tun?",
-  "helpReply": "Ich kann Maschinenwerte prüfen, eine Formel erklären oder eine Zeichnung zeigen. Wir können uns auch einfach unterhalten.",
+  "helpReply": "Ich bin Mexpol AI, der Assistent in der Software Mexpol AI von Mexpol. Ich beantworte Fragen zu Maschinen von Mexpol. Ich kann Maschinenwerte prüfen, eine Formel erklären oder eine Zeichnung zeigen. Wir können uns auch einfach unterhalten.",
   "chat": "Gespräch",
   "planLookup": "Ich schaue in den Maschinendaten und Handbüchern nach.",
   "planRPM": "Ich prüfe Schnittgeschwindigkeit und Spindelgrenzen und berechne dann die Drehzahl.",
@@ -533,5 +533,6 @@
   "noRecord": "Dazu habe ich keine verlässlichen Angaben gefunden. Kannst du mir den Maschinennamen nennen oder eine Quelle ergänzen?",
   "missingMachineData": "Für {machine} fehlt mir noch eine bestätigte Angabe. Kannst du sie ergänzen oder das Handbuch hinzufügen?",
   "feedFormulaNote": "Diese Rechnung nutzt eine Drehzahlgrenze. Prüfe den zulässigen Vorschub separat.",
-  "howChat": "Mexpol unterscheidet Gespräche, Rechnungen, Zeichnungen und Maschinendaten. Die KI kann Fehler machen. Prüfe das Originalhandbuch. Unter Quellen und Rechenweg findest du Eingaben, Formeln und Grenzen. Die Beispielmaschinen sind fiktiv."
+  "howChat": "Mexpol unterscheidet Gespräche, Rechnungen, Zeichnungen und Maschinendaten. Die KI kann Fehler machen. Prüfe das Originalhandbuch. Unter Quellen und Rechenweg findest du Eingaben, Formeln und Grenzen. Die Beispielmaschinen sind fiktiv.",
+  "identityReply": "Ich bin Mexpol AI, der Assistent in der Software Mexpol AI von Mexpol. Ich beantworte Fragen zu Maschinen von Mexpol."
 }
