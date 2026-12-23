@@ -9,3 +9,9 @@
 
 ## Progress events
 The event union is documented in core/events.d.ts. Phases indicate work performed, never internal chain-of-thought.
+
+## Conversation routing in 0.2
+
+The public ask command calls core/conversation.cjs. It handles simple acknowledgements and literal arithmetic locally. For ordinary language the configured agent chooses conversation, arithmetic, formula, drawing or machine lookup before retrieval. It receives recent conversation context without a machine record dump. A plan event precedes the selected tool. The renderer speaks that short announcement and queues the answer behind it. The model never supplies a computed result directly.
+
+The machine path delegates to core/agent.cjs. A document answer requires an exact supporting passage and checks numbers against it. Extra indexed text remains available when the structured form could not establish a field. core/manuals.cjs checks label, value and unit evidence and manages draft recovery. core/drawings.cjs validates inline image references and renders stored originals on demand.

@@ -1,0 +1,39 @@
+appId: ai.mexpol.desktop
+productName: Mexpol AI
+asar: true
+asarUnpack:
+  - "**/*.node"
+files:
+  - "bundle/**"
+  - "core/**"
+  - "prompts/**"
+  - "locales/**"
+  - "docs/**"
+  - "index.html"
+  - "desktop*.cjs"
+  - "preload.cjs"
+  - "THIRD_PARTY_LICENSES"
+  - "SECURITY.md"
+  - "SBOM.cdx.json"
+  - "package.json"
+mac:
+  icon: packaging/icon.icns
+  target: dmg
+  category: public.app-category.productivity
+  extendInfo:
+    NSMicrophoneUsageDescription: Mexpol AI uses your microphone for spoken questions.
+    NSCameraUsageDescription: Mexpol AI can analyze photos that you choose to capture.
+win:
+  icon: packaging/icon.ico
+  target:
+    - nsis
+    - portable
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+linux:
+  icon: packaging/icon.png
+  category: Utility
+  target:
+    - deb
+    - AppImage

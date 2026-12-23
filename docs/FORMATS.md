@@ -1,0 +1,8 @@
+# Local formats
+
+* The active data directory is displayed under Settings → Data and machines. The default macOS location is ~/Library/Application Support/Mexpol AI/storage. A location pointer or portable marker can override it.
+* state.json contains device settings, named profiles, machine records, materials, answer sheets, verified questions, file metadata and chunks, history, reviews and regression cases. A numerical field has a unit, status, value, optional confidence, source and conflicts. The editor resolves unknown values to known, deferred or ignored before saving.
+* auth.json contains salted PIN and recovery verifiers and lockout state. vault.json contains sealed provider credentials. Neither belongs in a support ticket.
+* files stores originals by SHA-256. A file record associates the identifier with its display name, scope and chunks. Drawings also carry a title, aliases, format and page count. PDF page numbers start at one. machine-drafts.json stores uncommitted imports separately. Saving a machine publishes its linked documents for chat. A discarded draft may leave an unlinked original for recovery.
+* A .mexpol transfer is a ZIP containing manifest.json with version 2 and optional sources named by digest. Plain JSON manifests are accepted. Use the source option to carry drawing originals and PDF previews. Choose machines and chats explicitly. Providers lose consent on import. Secrets are optional and passphrase protected. PINs, external backup locations and pending PDF drafts should be managed separately.
+* eval/cases.jsonl contains a question, language, tool, expected properties and group per line. Approved corrections create device-specific regression rows under the data directory. Keep those rows private.
