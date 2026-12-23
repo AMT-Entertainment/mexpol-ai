@@ -4,10 +4,12 @@ const { check } = require('./store.cjs'),
   { request } = require('./providers.cjs'),
   { list } = require('./models.cjs'),
   { tokens } = require('./documents.cjs')
-const readPrompt = (name) => fs.readFileSync(path.join(__dirname, '..', 'prompts', name + '.md'), 'utf8').trim()
-const prompt = (name) => ['intent', 'agent.system', 'document.answer', 'drawings'].includes(name)
-  ? readPrompt('identity') + '\n' + readPrompt(name)
-  : readPrompt(name)
+const readPrompt = (name) =>
+  fs.readFileSync(path.join(__dirname, '..', 'prompts', name + '.md'), 'utf8').trim()
+const prompt = (name) =>
+  ['intent', 'agent.system', 'document.answer', 'drawings'].includes(name)
+    ? readPrompt('identity') + '\n' + readPrompt(name)
+    : readPrompt(name)
 function parse(text) {
   const raw = String(text)
     .replace(/^\s*```(?:json)?/, '')
@@ -33,7 +35,16 @@ async function llm(
   s,
   role,
   messages,
-  { key, tools, schema, stream = true, allowed, max = 700, signal = s.controller?.signal } = {},
+  {
+    key,
+    tools,
+    schema,
+    routing = false,
+    stream = true,
+    allowed,
+    max = 700,
+    signal = s.controller?.signal,
+  } = {},
 ) {
   let failure
   for (const choice of new Set([key || s.p.roles[role], s.p.roles[role + 'Fallback']])) {
@@ -41,7 +52,13 @@ async function llm(
     if (!m || (allowed && !allowed.includes(m.pid))) continue
     if (failure) s.emit({ type: 'fallbackModel', model: m.id })
     const p = s.p.providers.find((x) => x.id === m.pid)
-    const body = { model: m.id, messages, stream, max_tokens: max, ...effort(p, m, s.p.efforts[m.key]) }
+    const body = {
+      model: m.id,
+      messages,
+      stream,
+      max_tokens: max,
+      ...effort(p, m, routing && p.preset === 'Groq' && /gpt-oss/.test(m.id) ? 'low' : s.p.efforts[m.key]),
+    }
     if (role === 'vision' && p.preset === 'Groq' && /qwen/i.test(m.id)) body.temperature = 0.1
     if (m.tools && tools) body.tools = tools
     else if (m.json)

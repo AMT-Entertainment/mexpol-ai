@@ -74,3 +74,17 @@ test('JavaScript runs without any machine access', async () => {
   const a = await converse(fixture(), { question: 'javascript: return 6 * 7' })
   assert.equal(a.headline, '42')
 })
+test('model can provide a standalone anonymous function for the code tool', async (t) => {
+  const s = fixture()
+  s.p.efforts = {}
+  s.p.retries = 0
+  t.mock.method(global, 'fetch', async () =>
+    Response.json({
+      choices: [
+        { message: { content: JSON.stringify({ intent: 'code', code: 'function(){return 40+2;}' }) } },
+      ],
+    }),
+  )
+  const answer = await converse(s, { question: 'Use code to solve this example' })
+  assert.equal(answer.headline, '42')
+})

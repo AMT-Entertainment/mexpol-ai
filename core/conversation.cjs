@@ -169,9 +169,11 @@ async function classify(s, key, q, history, normalized, photo) {
       },
       { role: 'user', content: JSON.stringify({ language: s.p.lang, history, question: q }) },
     ],
-    { key, max: 1050 },
+    { key, max: 2400, routing: true, stream: false },
   )
   const route = parse(r.message.content)
+  if (['browser_search', 'web_search', 'search_web'].includes(route?.intent)) route.intent = 'web'
+  if (route?.intent === 'run_code') route.intent = 'code'
   check(
     [...(photo ? ['photo'] : []), 'chat', 'machine', 'drawing', 'math', 'formula', 'web', 'code'].includes(
       route?.intent,
@@ -304,7 +306,15 @@ async function converse(s, d) {
       route = await classify(s, key, q, history, normalized, !!d.photo)
     } catch (e) {
       if (s.controller?.signal.aborted) throw e
-      if (fallback === 'chat')
+      if (
+        fallback === 'chat' &&
+        !d.photo &&
+        !taskWords.test(n) &&
+        /\b(latest|current|today|aktuell\w*|najnowsz\w*)\b/.test(n) &&
+        /\b(news|blog|headlines|weather|article|announcements|nachrichten|wetter|wiadomosci|pogoda)\b/.test(n)
+      )
+        route = { intent: 'web' }
+      else if (fallback === 'chat')
         return reply(t.unavailableChat, { warnings: [t[e.message] ? e.message : 'offline'] })
     }
   }
@@ -350,14 +360,42 @@ async function converse(s, d) {
     }
   }
   if (route.intent === 'code') {
-    check(typeof route.code === 'string' && route.code.length <= 3000, 'sandbox')
     announce('planCode')
-    const args = { language: 'javascript', code: route.code }
-    const result = await execute({}, 'run_code', args)
-    return reply(result.output || t.sandbox, {
-      basis: 'tool_result',
-      trace: [{ name: 'run_code', args, result }],
-    })
+    const trace = []
+    for (let attempt = 0; attempt < (script ? 1 : 2); attempt++) {
+      try {
+        const args = { language: 'javascript', code: route.code }
+        check(typeof args.code === 'string' && args.code.length <= 3000, 'sandbox')
+        // Accept an anonymous function as well as a function body from the router.
+        if (!script && /^(?:function\s*\(\s*\)|\(\s*\)\s*=>)\s*\{[\s\S]*\};?$/.test(args.code.trim())) {
+          args.code = 'return (' + args.code.trim().replace(/;$/, '') + ')()'
+        }
+        const result = await execute({}, 'run_code', args)
+        check(result.output && !['undefined', 'NaN', '[object Object]'].includes(result.output), 'sandbox')
+        trace.push({ name: 'run_code', args, result })
+        return reply(result.output, { basis: 'tool_result', trace })
+      } catch (e) {
+        if (s.controller?.signal.aborted) throw e
+        trace.push({ name: 'run_code', args: { language: 'javascript' }, result: { error: 'sandbox' } })
+        if (script || attempt) break
+        const fixed = await llm(
+          s,
+          'agent',
+          [
+            {
+              role: 'system',
+              content:
+                'Return JSON {"code":"..."} with a standalone QuickJS function body solving this computation. Use JavaScript loops and a final return statement. No imports, tools, network, console or Markdown.',
+            },
+            { role: 'user', content: q },
+          ],
+          { key, routing: true, stream: false, max: 2400 },
+        )
+        base.metrics.push(fixed.metrics)
+        route.code = parse(fixed.message.content)?.code
+      }
+    }
+    return reply(t.sandbox, { basis: 'none', trace })
   }
   if (route.intent === 'math') {
     announce('planFormula')
