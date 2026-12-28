@@ -150,3 +150,27 @@ test('missing local data uses public evidence and deterministic calculator', asy
     ['search_knowledge', 'web_search', 'calculate'],
   )
 })
+test('agent uses cited web values in the isolated statistics worker', async (t) => {
+  const s = chainFixture()
+  t.mock.method(global, 'fetch', async (url, { body }) => {
+    const b = JSON.parse(body)
+    const message = b.tools
+      ? {
+          content: 'Bore measurements 80 mm and 84 mm',
+          executed_tools: [
+            { type: 'browser.open', search_results: { results: [{ url: 'https://measurements.example/' }] } },
+          ],
+        }
+      : { content: JSON.stringify({ action: 'statistics', operation: 'mean', refs: ['v1', 'v2'] }) }
+    return Response.json({ choices: [{ message }] })
+  })
+  const a = await converse(s, {
+    question: 'Check database for bore measurements then search online if missing and calculate the mean',
+  })
+  assert.equal(a.headline, '82 mm')
+  assert.equal(a.sources[0].url, 'https://measurements.example/')
+  assert.deepEqual(
+    a.trace.map((x) => x.name),
+    ['search_knowledge', 'web_search', 'run_code', 'calculate'],
+  )
+})

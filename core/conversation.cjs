@@ -250,6 +250,14 @@ async function converse(s, d) {
         .find((x) => x.id === d.machine)
     : null
   const scoped = demo && !/\b(?:tus|tub|cu) *\d/.test(n) ? demo.name + ' ' + q : q
+  if (
+    !d.formula && !d.photo && !hasDrawing(n) && !web.explicit(n) &&
+    !taskWords.test(n.replace(/wiersz [a-z] kolumn|wiersz i kolumn/g, '')) &&
+    !/^(?:javascript|python)\s*:/i.test(q)
+  ) {
+    const expert = require('./expert.cjs').run(s, d, base, prev, demo)
+    if (expert) return expert
+  }
   const chain = require('./chain.cjs')
   if (selected && !d.formula && !d.photo && !taskWords.test(n) && !hasDrawing(n) && chain.requested(n))
     return chain.run(s, demo ? { ...d, question: scoped, machine: '' } : d, key, t, base)
