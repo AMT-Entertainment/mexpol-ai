@@ -124,7 +124,6 @@
   "medium": "Balanced",
   "high": "Thorough",
   "sample": "Fictional samples · Do not use for machining",
-  "useSample": "Load sample data (TBA / TUB)",
   "unit": "Check units and machine limits.",
   "mathError": "Check the expression and divisor.",
   "diameter": "Enter a positive diameter with its unit.",
@@ -568,5 +567,8 @@
   "inPicker": "Show in dropdown",
   "importMachine": "Import machine",
   "exportMachine": "Export machine",
-  "machineFormat": "A .mexpolmachine file includes this machine and linked files. Import only trusted files."
+  "machineFormat": "Both formats contain one or more machines and linked files. Import only trusted files.",
+  "exportMany": "Export machines",
+  "selectMachines": "Select all",
+  "clearSelection": "Clear selection"
 }

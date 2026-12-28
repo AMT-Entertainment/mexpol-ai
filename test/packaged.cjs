@@ -40,14 +40,13 @@ const { _electron } = require('playwright-core'),
     await click('Save')
     await w.getByText('http://localhost:11434/v1', { exact: false }).first().waitFor()
     for (const n of [3, 4, 5, 6, 7, 8, 9]) await next(n)
-    await click('Load sample data (TBA / TUB)')
-    await w.waitForFunction(async () => (await device.call('state')).value.machines.length === 2)
+    await w.waitForFunction(async () => (await device.call('state')).value.machines.length === 0)
     await next(10)
     await next(11)
     await next(12)
-    await w.locator('.entry textarea').fill('TBA rpm 12 mm drill stainless steel')
+    await w.locator('.entry textarea').fill('TUS 325 maximum rpm')
     await w.locator('.entry textarea').press('Enter')
-    await w.getByText('531 rpm', { exact: true }).first().waitFor()
+    await w.getByText(/2200 rpm/).first().waitFor()
     console.log('13-step wizard and RPM passed')
     const localPdf = await app.evaluate(async ({ app }, data) => {
       const root = app.getAppPath(),

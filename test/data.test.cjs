@@ -1,7 +1,7 @@
 const test = require('node:test'),
   assert = require('node:assert/strict')
 const { rpm, convert, calculate } = require('../core/math.cjs'),
-  { seed } = require('../core/seed.cjs'),
+  { seed } = require('../test/legacy.cjs'),
   { validate } = require('../core/data.cjs'),
   { search, resolve, verified, rank } = require('../core/search.cjs'),
   { pdf, office } = require('../core/documents.cjs')

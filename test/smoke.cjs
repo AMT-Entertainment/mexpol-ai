@@ -26,7 +26,7 @@ const { _electron } = require('playwright-core'),
     await w.getByText('Weiter').click()
     await w.waitForFunction(async () => (await device.call('state')).value.step === 3)
     assert.equal((await w.evaluate(() => device.call('state'))).value.step, 3)
-    const result = await w.evaluate(async () => {
+    const result = await w.evaluate(async (fixture) => {
       const call = async (op, data) => {
         const r = await device.call(op, data)
         if (r.error) throw Error(r.error)
@@ -41,18 +41,18 @@ const { _electron } = require('playwright-core'),
         consent: true,
         models: [{ id: 'gpt-oss-20b' }],
       })
-      await call('sample')
+      await call('saveMachine',{machine:fixture})
       await call('step', { step: 13 })
       return (await call('ask', { question: 'Wie viele U/min für Edelstahl, 12 mm Bohrer, TBA?' })).answer
         .headline
-    })
+    },require('./legacy.cjs').seed().machines[0])
     assert.equal(result, '531 rpm')
     await w.reload()
     await w.locator('.entry textarea').waitFor()
     if (process.env.SHOT) await w.screenshot({ path: '/tmp/mexidle.png', scale: 'css' })
-    await w.locator('.entry textarea').fill('TUB max rpm')
+    await w.locator('.entry textarea').fill('TUB 400 max rpm')
     await w.locator('.entry textarea').press('Enter')
-    await w.getByText('4500 rpm', { exact: true }).waitFor()
+    await w.getByText(/2120 rpm/).waitFor()
     if (process.env.SHOT) await w.screenshot({ path: '/tmp/mexhome.png', scale: 'css' })
     assert.equal(await w.locator('.slider').count(), 1)
     await w.locator('header>.row>button').first().click()
@@ -76,7 +76,6 @@ const { _electron } = require('playwright-core'),
       async () => (await device.call('state')).value.sheets?.global?.text === 'Codewort: MEXTEST',
     )
     await w.getByRole('button', { name: 'Geprüfte Fragen' }).click()
-    await w.getByText('TBA-D', { exact: true }).waitFor()
     await w.getByRole('button', { name: 'Fragen', exact: true }).click()
     await w.locator('.entry textarea').fill('TBA Z travel')
     await w.locator('.entry textarea').press('Enter')

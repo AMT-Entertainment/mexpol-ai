@@ -922,6 +922,8 @@ export function Machines({ admin = false }) {
     [images, display] = useState(),
     [show, F] = useState(false)
   const [notice, notify] = useState('')
+  const [ext, setExt] = useState('mexpolmachine'),
+    [batch, setBatch] = useState(null)
   const controls = (x) => (
     <div className="row visibility">
       <label>
@@ -938,7 +940,8 @@ export function Machines({ admin = false }) {
         icon={Download}
         only
         onClick={async () => {
-          if ((await call('exportMachine', { id: x.id })) === 'saved') notify(t('saved') + ' · ' + x.name)
+          if ((await call('exportMachine', { id: x.id, ext })) === 'saved')
+            notify(t('saved') + ' · ' + x.name)
         }}
       />
     </div>
@@ -992,7 +995,59 @@ export function Machines({ admin = false }) {
                   }
                 }}
               />
+              <Button label="exportMany" icon={Download} onClick={() => setBatch(demos.map((x) => x.id))} />
+              <select aria-label={t('fileType')} value={ext} onChange={(e) => setExt(e.target.value)}>
+                <option value="mexpolmachine">.mexpolmachine</option>
+                <option value="mm">.mm</option>
+              </select>
               <small>{t('machineFormat')}</small>
+              {batch && (
+                <Modal close={() => setBatch(null)}>
+                  <div className="stack">
+                    <h2>
+                      {t('exportMany')} · {batch.length}
+                    </h2>
+                    <div className="row">
+                      <Button label="demoCatalog" onClick={() => setBatch(demos.map((x) => x.id))} />
+                      <Button
+                        label="selectMachines"
+                        onClick={() => setBatch([...machines, ...demos].map((x) => x.id))}
+                      />
+                      <Button label="clearSelection" onClick={() => setBatch([])} />
+                    </div>
+                    <div style={{ maxHeight: '45vh', overflowY: 'auto' }}>
+                      {[...machines, ...demos].map((x) => (
+                        <label key={x.id} className="row">
+                          <input
+                            type="checkbox"
+                            checked={batch.includes(x.id)}
+                            onChange={(e) =>
+                              setBatch(
+                                e.target.checked ? [...batch, x.id] : batch.filter((id) => id !== x.id),
+                              )
+                            }
+                          />
+                          {x.name} <small>{x.family || x.type}</small>
+                        </label>
+                      ))}
+                    </div>
+                    <Button
+                      className="primary"
+                      label="export"
+                      disabled={!batch.length}
+                      onClick={async () => {
+                        if ((await call('exportMachine', { ids: batch, ext })) === 'saved') {
+                          notify(t('saved') + ' · ' + batch.length)
+                          setBatch(null)
+                        }
+                      }}
+                    >
+                      {' '}
+                      .{ext}
+                    </Button>
+                  </div>
+                </Modal>
+              )}
             </div>
           )}
           {notice && <div role="status">{notice}</div>}

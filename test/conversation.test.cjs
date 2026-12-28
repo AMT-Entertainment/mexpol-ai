@@ -7,7 +7,7 @@ const http = require('node:http'),
 const { converse, explicitInputs } = require('../core/conversation.cjs')
 const { solve, formulas } = require('../core/formulas.cjs')
 const { Application, profile } = require('../core/application.cjs')
-const { seed, materials } = require('../core/seed.cjs')
+const { seed, materials } = require('../test/legacy.cjs')
 const { find, layout } = require('../core/drawings.cjs')
 const { confidenceLimit, observations } = require('../core/manuals.cjs')
 function app(t) {
@@ -87,7 +87,7 @@ test('model can answer ordinary requests mentioning machines with no database ac
 })
 test('technical followups keep context across a thank you and recalculate with the new diameter', async (t) => {
   const { s } = app(t)
-  await s.command('sample')
+  require('../test/legacy.cjs').load(s)
   const ask = (question, chat) => s.command('ask', { question, chat })
   const { chat, answer } = await ask('TBA stainless steel drill 12 mm rpm')
   assert.equal(answer.value, 531)
@@ -109,7 +109,7 @@ test('all eight formulas are independently checked and reject invalid inputs', (
 })
 test('drawings support scoped aliases, page filtering, validated inline placement, and removal', async (t) => {
   const { s } = app(t)
-  await s.command('sample')
+  require('../test/legacy.cjs').load(s)
   const id = await s.command('addDrawing', {
     data: fs.readFileSync('samples/DEMO-AX.pdf'),
     name: 'drawing.pdf',
@@ -166,7 +166,7 @@ test('placeholders, range endpoints and unrelated pressure cannot fill machine f
 })
 test('a request with a machine speed limit and feed per revolution looks it up before calculating', async (t) => {
   const { s, events } = app(t)
-  await s.command('sample')
+  require('../test/legacy.cjs').load(s)
   const { answer } = await s.command('ask', { question: 'TBA feed at max rpm with 0.1 mm/rev' })
   assert.equal(answer.value, 300)
   assert.equal(answer.unit, 'mm/min')
@@ -202,7 +202,7 @@ test('multilingual document search requires a verbatim quote and supported numbe
   ]
   s.p.roles.agent = 'dev:one'
   s.p.lang = 'de'
-  await s.command('sample')
+  require('../test/legacy.cjs').load(s)
   const quote = 'Wait 30 minutes between two coats of primer.'
   await s.command('ingest', {
     name: 'manual.txt',
@@ -237,7 +237,7 @@ test('Mexpol identity is available without retrieval and in the agent prompts', 
 })
 test('catalog models do not borrow fictional TUB values or silently select a motor option', async (t) => {
   const { s } = app(t)
-  await s.command('sample')
+  require('../test/legacy.cjs').load(s)
   const first = await s.command('ask', { question: 'TUB 600 motor power' })
   assert.equal(first.answer.catalog.display, '11 / 15')
   const follow = await s.command('ask', { question: 'And the spindle bore?', chat: first.chat })

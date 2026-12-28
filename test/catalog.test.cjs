@@ -5,7 +5,7 @@ const { find, handlers } = require('../core/drawings.cjs')
 const { local } = require('../core/editor.cjs')
 test('catalog has distinct source-backed demos and separates CNC variants', () => {
   const all = demos('en')
-  assert.equal(new Set(all.map((x) => x.name)).size, 87)
+  assert.equal(new Set(all.map((x) => x.name)).size, 86)
   assert.ok(all.every((x) => x.url.startsWith('https://sites.google.com/view/mexpol-info/')))
   assert.equal(lookup('TUS 800 MN max rpm', 'en').value, 700)
   assert.equal(lookup('TUS 800 max rpm', 'en').value, 1000)

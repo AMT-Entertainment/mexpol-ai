@@ -2,7 +2,7 @@ const test = require('node:test'),
   assert = require('node:assert/strict')
 const { violations, conflicts, answer } = require('../core/agent.cjs'),
   { execute, validate } = require('../core/tools.cjs'),
-  db = require('../core/seed.cjs').seed()
+  db = require('../test/legacy.cjs').seed()
 const { profile } = require('../core/application.cjs'),
   { effort } = require('../core/llm.cjs')
 test('validation, grounding, effort and conflict', () => {
@@ -155,7 +155,7 @@ test('anonymous feedback only queues a review', async (t) => {
   t.after(() => fs.rmSync(dir, { recursive: true }))
   const s = new Application(dir)
   s.touch()
-  await s.command('sample')
+  require('../test/legacy.cjs').load(s)
   s.lock()
   const turn = await s.command('ask', { question: 'TBA max rpm' })
   await s.command('rate', { id: turn.id, reason: 'wrongValue', correction: 'check' })

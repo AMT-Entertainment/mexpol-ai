@@ -53,7 +53,6 @@ const { _electron } = require('playwright-core'),
         consent: true,
         models: [{ id: 'gpt-oss-20b' }],
       })
-      await cmd('sample')
       await cmd('step', { step: 13 })
     })
     await w.reload()

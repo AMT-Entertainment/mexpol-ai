@@ -40,7 +40,7 @@ async function run() {
   try {
     const s = new Application(dir)
     s.touch()
-    await s.command('sample')
+    require('../test/legacy.cjs').load(s)
     const rows = []
     for (const [i, [question, expected]] of cases.entries()) {
       s.p.lang = { e: 'en', d: 'de', p: 'pl' }[languages[i]]

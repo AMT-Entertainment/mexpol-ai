@@ -1,5 +1,5 @@
 const { check } = require('./store.cjs'),
-  { seed, materials, catalog } = require('./seed.cjs')
+  { materials, catalog } = require('./seed.cjs')
 const { search, embed } = require('./search.cjs')
 const { ingest } = require('./documents.cjs')
 function init(s) {
@@ -91,13 +91,6 @@ const handlers = {
     if (visible) hidden.delete(id)
     else hidden.add(id)
     s.db.hiddenMachines = [...hidden]
-    s.save()
-  },
-  sample(s) {
-    const data = seed()
-    check(!s.db.machines.some((m) => ['tba', 'tub'].includes(m.id)), 'exists')
-    for (const k of ['machines', 'files', 'qa']) s.db[k].push(...data[k])
-    Object.assign(s.db.sheets, data.sheets)
     s.save()
   },
   saveMachine(s, d) {

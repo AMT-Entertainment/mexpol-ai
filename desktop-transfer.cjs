@@ -5,6 +5,7 @@ const { archive, snapshot } = require('./core/transfer.cjs'),
 const fs = require('node:fs')
 module.exports = function attach(s, win, loc) {
   s.location = loc
+  if (require('./core/retired.cjs').remove(s.db)) s.save()
   const schedule = () => {
     try {
       s.scheduled()
@@ -15,23 +16,24 @@ module.exports = function attach(s, win, loc) {
   setInterval(schedule, 3600000).unref()
   if (s.db.step === 13) schedule()
   Object.assign(s.handlers, {
-    async exportMachine(s, { id }) {
+    async exportMachine(s, { id, ids, ext }) {
       const format = require('./core/machineFile.cjs')
-      const m = format.find(s, id)
+      const m = ids?.length ? { name: 'Mexpol Catalogue' } : format.find(s, id)
+      const extension = ext === 'mm' ? 'mm' : 'mexpolmachine'
       check(m, 'notFound')
       const r = await dialog.showSaveDialog(win, {
-        defaultPath: m.name.replace(/[^a-z0-9._ -]/gi, '_') + '.mexpolmachine',
-        filters: [{ name: 'Mexpol Machine', extensions: ['mexpolmachine'] }],
+        defaultPath: m.name.replace(/[^a-z0-9._ -]/gi, '_') + '.' + extension,
+        filters: [{ name: 'Mexpol Machine', extensions: ['mexpolmachine', 'mm'] }],
       })
       if (r.canceled) return 'cancelled'
       s.guard()
-      fs.writeFileSync(r.filePath, format.encode(s, id), { mode: 0o600 })
+      fs.writeFileSync(r.filePath, format.encode(s, ids || id), { mode: 0o600 })
       return 'saved'
     },
     async importMachine(s) {
       const r = await dialog.showOpenDialog(win, {
         properties: ['openFile'],
-        filters: [{ name: 'Mexpol Machine', extensions: ['mexpolmachine'] }],
+        filters: [{ name: 'Mexpol Machine', extensions: ['mexpolmachine', 'mm'] }],
       })
       if (r.canceled) return 'cancelled'
       s.guard()

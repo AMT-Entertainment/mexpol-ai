@@ -23,22 +23,22 @@ const definitions = {
   get_machine_field: [
     'Read a recorded value and status.',
     { machine, field },
-    { machine: 'tba', field: 'travel_x' },
+    { machine: 'machine-id', field: 'travel_x' },
   ],
   search_machine: [
     'Find machine fields, rows and notes.',
     { machine, query },
-    { machine: 'tba', query: 'spindle' },
+    { machine: 'machine-id', query: 'spindle' },
   ],
   lookup_cutting_data: [
     'Get a material and operation row.',
     { machine, material, operation },
-    { machine: 'tba', material: 'inox', operation: 'drilling' },
+    { machine: 'machine-id', material: 'inox', operation: 'drilling' },
   ],
   compute_rpm: [
     'Compute and check rpm using saved limits.',
     { machine, material, operation, diameter_mm: { type: 'number', exclusiveMinimum: 0 } },
-    { machine: 'tba', material: 'inox', operation: 'drilling', diameter_mm: 12 },
+    { machine: 'machine-id', material: 'inox', operation: 'drilling', diameter_mm: 12 },
   ],
   calculate: [
     'Arithmetic or unit conversion.',
@@ -54,12 +54,12 @@ const definitions = {
   request_data_addition: [
     'Ask for missing machine data.',
     { machine, field, reason },
-    { machine: 'tba', field: 'travel_z', reason: 'missing' },
+    { machine: 'machine-id', field: 'travel_z', reason: 'missing' },
   ],
   ask_user: [
     'Clarify a missing parameter.',
     { question, options: { type: 'array', items: str, maxItems: 12 } },
-    { question: 'Machine?', options: ['TBA', 'TUB'] },
+    { question: 'Machine?', options: ['Machine A', 'Machine B'] },
     ['options'],
   ],
   find_verified_answer: [
@@ -68,7 +68,7 @@ const definitions = {
     { question: 'Which fixture?' },
     ['machine'],
   ],
-  get_answer_sheet: ['Read curated machine guidance.', { machine }, { machine: 'tba' }],
+  get_answer_sheet: ['Read curated machine guidance.', { machine }, { machine: 'machine-id' }],
   search_knowledge: [
     'Search scoped documents.',
     { query, machine, material, top_k: { type: 'integer', minimum: 1, maximum: 5 } },
@@ -79,7 +79,7 @@ const definitions = {
   request_document: [
     'Request supporting evidence.',
     { machine, topic: str, reason },
-    { machine: 'tba', topic: 'coolant', reason: 'missing' },
+    { machine: 'machine-id', topic: 'coolant', reason: 'missing' },
   ],
 }
 const schemas = Object.entries(definitions).map(

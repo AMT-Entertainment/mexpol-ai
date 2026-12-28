@@ -1,4 +1,4 @@
-const { seed } = require('../core/seed.cjs')
+const { seed } = require('../test/legacy.cjs')
 function fixture() {
   const db = seed()
   for (const [name, text, trust, until] of [

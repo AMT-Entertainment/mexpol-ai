@@ -264,15 +264,16 @@ export function Pin({ mode = 'unlock', done, close }) {
 function SetupKnowledge({ go }) {
   const { t, call, state } = useApp(),
     [editing, E] = useState(false)
-  const sample = state.machines.some((m) => m.sample)
+
   return editing ? (
     <Editor close={() => E(false)} />
   ) : (
     <div className="stack">
       <Intro title="knowledge" help="knowledgeHelp" />
       <Button label="addMachine" onClick={() => E(true)} />
-      <Button label="useSample" aria-pressed={sample} disabled={sample} onClick={() => call('sample')} />
-      <small>{t('sample')}</small>
+      <small>
+        {t('demoCatalog')} · {state.demos.length}
+      </small>
       <Button label="deferDocs" onClick={() => go(11)} />
     </div>
   )

@@ -13,7 +13,7 @@ function setup(t) {
 }
 test('correction approval creates permanent regression and guards deletion', async (t) => {
   const s = setup(t)
-  await s.command('sample')
+  require('../test/legacy.cjs').load(s)
   const turn = await s.command('ask', { question: 'TBA service contact name?' })
   await s.command('rate', { id: turn.id, reason: 'otherReason', correction: 'DEMO service' })
   const q = {

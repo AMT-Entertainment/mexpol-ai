@@ -124,7 +124,6 @@
   "medium": "Ausgewogen",
   "high": "Gründlich",
   "sample": "Fiktive Beispiele · Nicht für die Bearbeitung verwenden",
-  "useSample": "Beispieldaten laden (TBA / TUB)",
   "unit": "Einheiten und Maschinengrenzen prüfen.",
   "mathError": "Ausdruck und Divisor prüfen.",
   "diameter": "Positiven Durchmesser mit Einheit eingeben.",
@@ -568,5 +567,8 @@
   "inPicker": "In Liste anzeigen",
   "importMachine": "Maschine importieren",
   "exportMachine": "Maschine exportieren",
-  "machineFormat": "Eine .mexpolmachine-Datei enthält die Maschine und verknüpfte Dateien. Nur vertrauenswürdige Dateien importieren."
+  "machineFormat": "Beide Formate enthalten eine oder mehrere Maschinen und verknüpfte Dateien. Nur vertrauenswürdige Dateien importieren.",
+  "exportMany": "Maschinen exportieren",
+  "selectMachines": "Alle auswählen",
+  "clearSelection": "Auswahl löschen"
 }

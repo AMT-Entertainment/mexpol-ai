@@ -46,18 +46,13 @@ function snapshot(s, d) {
   if (!d.presets) delete profile.presets
   if (d.machines) {
     for (const k of keys) data[k] = source[k]
+    if (d.machineFile) data.machineFormat = 2
     if (d.single) {
       const id = d.single
       data.machines = source.machines.filter((m) => m.id === id)
       data.sheets = Object.fromEntries(Object.entries(source.sheets).filter(([k]) => k === id))
       data.files = source.files.filter((f) => f.scope.includes(id)).map((f) => ({ ...f, scope: [id] }))
       for (const k of ['qa', 'changes', 'regressions']) data[k] = source[k].filter((q) => q.machine === id)
-      if (d.machineFile) {
-        data.machineFormat = 1
-        data.materials = source.materials.filter((x) =>
-          data.machines[0].rows.some((r) => r.material === x.id),
-        )
-      }
       data.coverage = []
       data.reviews = []
     }
@@ -282,6 +277,7 @@ function merge(s, packet, d) {
         fs.mkdirSync(s.file('files'), { recursive: true })
         fs.writeFileSync(s.file('files/' + name.slice(8)), bytes, { mode: 0o600 })
       }
+  if (s.location) require('./retired.cjs').remove(next)
   write(s.file('state.json'), next)
   s.db = next
   s.bind?.()
@@ -407,6 +403,7 @@ const handlers = {
     check(saved?.p)
     backup(s)
     saved.step = s.db.step
+    if (s.location) require('./retired.cjs').remove(saved)
     s.db = saved
     s.save()
     s.bind?.()

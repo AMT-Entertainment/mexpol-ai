@@ -28,7 +28,7 @@ test('versioned profiles, scope, keys and chat round trip on clean device', asyn
     consent: true,
     skip: true,
   })
-  await s.command('sample')
+  require('../test/legacy.cjs').load(s)
   await s.command('settings', { lang: 'pl', theme: 'dark' })
   await s.command('ask', { question: 'TBA max rpm' })
   const d = {
@@ -67,7 +67,7 @@ test('folder migration and wipe leave unrelated files alone', async (t) => {
   const s = setup(t),
     other = setup(t)
   const loc = location(s.dir, other.dir)
-  await s.command('sample')
+  require('../test/legacy.cjs').load(s)
   move(s, loc, other.dir, true)
   assert.equal(new Application(loc.dir).db.machines.length, 2)
   fs.writeFileSync(s.file('unrelated'), 'ok')
