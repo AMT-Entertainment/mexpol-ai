@@ -96,7 +96,10 @@ async function llm(
         if (!['rate', 'offline'].includes(e.message) || n === s.p.retries) break
         if (e.message === 'rate' && s.p.roles[role + 'Fallback'] && choice !== s.p.roles[role + 'Fallback'])
           break
-        for (let sec = Math.ceil(e.retryAfter || 2 ** n); sec > 0; sec--) {
+        // Groq may enforce request and token windows consecutively. Leave room for
+        // the next planning prompt when a browser call consumed the token budget.
+        const margin = e.message === 'rate' && p.preset === 'Groq' && routing ? 3 : 0
+        for (let sec = Math.ceil(e.retryAfter || 2 ** n) + margin; sec > 0; sec--) {
           s.emit({ type: 'retry', reason: e.message, sec })
           await require('node:timers/promises').setTimeout(1000, null, { signal })
         }

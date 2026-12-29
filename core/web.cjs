@@ -89,7 +89,7 @@ async function searchWeb(s, key, query, forCalculation = false) {
       reasoning_effort: 'low',
       tools: [{ type: 'browser_search' }],
       tool_choice: 'required',
-      max_tokens: 4400,
+      max_tokens: forCalculation ? 1400 : 4400,
       messages: [
         {
           role: 'system',
@@ -100,7 +100,7 @@ async function searchWeb(s, key, query, forCalculation = false) {
             ' in 2–5 concise sentences, cite sources with browser citations, no raw links. Today is ' +
             new Date().toISOString().slice(0, 10) +
             (forCalculation
-              ? ' Return only the requested source fact with its exact number, abbreviated unit and citation. Do not do calculations. Omit unrelated figures.'
+              ? ' Return only the requested source fact with its exact number, abbreviated unit and citation. Write numbers without thousands separators, using a decimal point. Do not do calculations. Omit unrelated figures.'
               : ''),
         },
         { role: 'user', content: query },

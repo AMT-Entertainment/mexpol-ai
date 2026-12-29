@@ -174,3 +174,88 @@ test('agent uses cited web values in the isolated statistics worker', async (t) 
     ['search_knowledge', 'web_search', 'run_code', 'calculate'],
   )
 })
+test('turning cross-check blocks conflicting AI readings without using AI-supplied values', async (t) => {
+  const s = chainFixture()
+  t.mock.method(global, 'fetch', async () =>
+    Response.json({
+      choices: [
+        {
+          message: {
+            content: JSON.stringify({
+              material: 'C45',
+              operation: 'roughing',
+              diameter_mm: 30,
+              travel_mm: 70,
+            }),
+          },
+        },
+      ],
+    }),
+  )
+  const a = await converse(s, { question: 'TUB 660 calculate C45 roughing CNMG Ø50 mm length 70 mm' })
+  assert.match(a.headline, /confirm material/)
+  assert.doesNotMatch(a.headline, /rpm/)
+  assert.deepEqual(a.trace[0].result.conflicts, ['diameter_mm'])
+})
+test('explicit fact search precedes calculation and sends only the public subquery', async (t) => {
+  const s = chainFixture()
+  const calls = []
+  t.mock.method(global, 'fetch', async (url, { body }) => {
+    const b = JSON.parse(body)
+    calls.push(b.tools ? 'web' : 'plan')
+    if (b.tools) assert.equal(b.messages[1].content, 'millimeters per inch')
+    const message = b.tools
+      ? {
+          content: '25.4 mm',
+          executed_tools: [
+            { type: 'browser.open', search_results: { results: [{ url: 'https://units.example/' }] } },
+          ],
+        }
+      : { content: JSON.stringify({ action: 'calculate', expression: 'v2 / v1', unit: 'mm' }) }
+    return Response.json({ choices: [{ message }] })
+  })
+  const a = await converse(s, {
+    question: 'Search the web for millimeters per inch then calculate pitch of a 10 TPI thread in mm.',
+  })
+  assert.equal(a.headline, '2.54 mm')
+  assert.deepEqual(calls, ['web', 'plan'])
+})
+test('workpiece diameter does not mask a spindle specification', async (t) => {
+  const s = chainFixture()
+  t.mock.method(global, 'fetch', async () =>
+    Response.json({
+      choices: [
+        {
+          message: {
+            content: JSON.stringify({ action: 'formula', id: 'speedFormula', inputs: { d: 'v1', n: 'v2' } }),
+          },
+        },
+      ],
+    }),
+  )
+  const a = await converse(s, {
+    question: 'TUS 325 calculate cutting speed at maximum spindle speed for diameter 50 mm',
+  })
+  assert.match(a.headline, /345\.57/)
+})
+test('thin spaces in a cited conversion factor preserve all significant digits', async (t) => {
+  const s = chainFixture()
+  t.mock.method(global, 'fetch', async (url, { body }) => {
+    const b = JSON.parse(body)
+    if (!b.tools)
+      assert.deepEqual(JSON.parse(b.messages[1].content).evidence[1].refs, ['v2=1', 'v3=0.45359237kg'])
+    const message = b.tools
+      ? {
+          content: '1 lb = 0.453 592 37 kg',
+          executed_tools: [
+            { type: 'browser.open', search_results: { results: [{ url: 'https://units.example/' }] } },
+          ],
+        }
+      : { content: JSON.stringify({ action: 'calculate', expression: 'v1 * v3', unit: 'kg' }) }
+    return Response.json({ choices: [{ message }] })
+  })
+  const a = await converse(s, {
+    question: 'Search the web for kg per pound then calculate the mass of 10 pounds in kg.',
+  })
+  assert.equal(a.headline, '4.5359237 kg')
+})

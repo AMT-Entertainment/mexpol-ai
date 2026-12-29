@@ -13,7 +13,7 @@ const fields = [
     300,
   ],
   [
-    /over (the )?bed|uber (dem )?bett|nad lozem/,
+    /bed swing|over (the )?bed|uber (dem )?bett|nad lozem/,
     'Swing over bed',
     'Umlaufdurchmesser über Bett',
     'Średnica nad łożem',
@@ -53,7 +53,7 @@ const fields = [
     '1000 / 1500 / 2000 / 3000 / 4000 / 5000',
   ],
   [
-    /spindle (through )?bore|bore.*spindle|spindelbohrung|przelot wrzeciona/,
+    /spindle (through )?bore|bore.*spindle|spindelbohrung|przelot\w* wrzeciona/,
     'Spindle bore',
     'Spindelbohrung',
     'Przelot wrzeciona',
@@ -154,7 +154,7 @@ const fields = [
   ],
 
   [
-    /^(?!.*(?:quill|pinolen|tulei|over|uber|nad |tool|werkzeug)).*(?:diameter|durchmesser|srednica)/,
+    /^(?!.*(?:bore|bed swing|quill|pinolen|tulei|over|uber|nad |tool|werkzeug)).*(?:diameter|durchmesser|srednica)/,
     'Diameter',
     'Durchmesser',
     'Średnica',

@@ -256,7 +256,7 @@ async function converse(s, d) {
     !/^(?:javascript|python)\s*:/i.test(q)
   ) {
     const expert = require('./expert.cjs').run(s, d, base, prev, demo)
-    if (expert) return expert
+    if (expert) return selected ? require('./checkTurn.cjs')(s, key, q, expert) : expert
   }
   const chain = require('./chain.cjs')
   if (selected && !d.formula && !d.photo && !taskWords.test(n) && !hasDrawing(n) && chain.requested(n))
