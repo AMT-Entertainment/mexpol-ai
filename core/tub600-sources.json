@@ -1,0 +1,24 @@
+[
+  {
+    "name": "TUB600_C11MCS_2022.txt",
+    "chunks": [
+      {
+        "page": 13,
+        "text": "MOTOREN  \nLeistung Hauptmotor  kW 11 / 15 \nDrehzahl  min-1 400-2000  \nLeistung Eilgangsmotor  kW 0.55 \nDrehzahl  min-1 2750  \nLeistung Motor der Kühlpumpe  kW 0.09 \nDrehzahl  min-1 2750"
+      },
+      {
+        "page": 15,
+        "text": "Gewicht :  \nSW 1 000 kg 2850  \nslug 196 \nSW 15 00 kg 3000  \nslug 206 \nSW 2 000 kg 3100  \nslug 214 \nSW 3 000 kg 3550  \nslug 245 \nSW 4000 kg 3900  \nslug 270 \nSW 5000 kg 4100  \nslug 283"
+      }
+    ]
+  },
+  {
+    "name": "Mexpol • TUB 600",
+    "url": "https://sites.google.com/view/mexpol-info/ZMM-MEXPOL/konventionelle-stufenlose-drehzahlregelung/tub-600",
+    "chunks": [
+      {
+        "text": "GEWICHT Für 2000 mm Drehlänge kg 3110"
+      }
+    ]
+  }
+]

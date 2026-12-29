@@ -255,6 +255,8 @@ async function converse(s, d) {
     !taskWords.test(n.replace(/wiersz [a-z] kolumn|wiersz i kolumn/g, '')) &&
     !/^(?:javascript|python)\s*:/i.test(q)
   ) {
+    const manual = require('./manualFacts.cjs').run(s, d, base, demo, prev)
+    if (manual) return manual
     const expert = require('./expert.cjs').run(s, d, base, prev, demo)
     if (expert) return selected ? require('./checkTurn.cjs')(s, key, q, expert) : expert
   }
