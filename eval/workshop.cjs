@@ -58,7 +58,21 @@ async function main() {
     const a = await converse(s, { question, machine: selected ? 'demo:TUB 660' : '' }).catch((e) => ({
       headline: 'ERROR ' + e.message,
     }))
-    if (new RegExp(expected.replaceAll('.', '\\.').replaceAll('\\.*', '.*'), 'is').test(a.headline)) pass++
+    if (
+      new RegExp(
+        expected
+          .replace(/(\d),(?=\d)/g, '$1.')
+          .replaceAll('.', '\\.')
+          .replaceAll('\\.*', '.*'),
+        'is',
+      ).test(
+        a.headline
+          .replace(/(\d),(?=\d)/g, '$1.')
+          .replaceAll('obr/min', 'rpm')
+          .replaceAll('mm/obr', 'mm/rev'),
+      )
+    )
+      pass++
     else console.log(question, a.headline.slice(0, 90))
   }
   console.log(pass + '/' + cases.length + ' archived prompts')

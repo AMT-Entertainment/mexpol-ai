@@ -93,13 +93,15 @@ const cases = [
   ],
 ]
 async function main() {
-  const [file, ...only] = process.argv.slice(2)
+  const pl = process.argv[2] === '--pl'
+  if (pl) require('./polish.cjs').forEach((q, i) => (cases[i][0] = q))
+  const [file, ...only] = process.argv.slice(pl ? 3 : 2)
   if (!process.env.GROQ_API_KEY || !file) throw Error('GROQ_API_KEY and output path required')
-  const id = 'openai/gpt-oss-120b'
+  const id = process.env.MEXPOL_EVAL_MODEL === '20b' ? 'openai/gpt-oss-20b' : 'openai/gpt-oss-120b'
   for (const [i, [question, expected, unit, rpm, feed]] of cases.entries()) {
     if (only.length && !only.includes(String(i + 1))) continue
     const p = profile()
-    p.lang = /oblicz/i.test(question) ? 'pl' : 'en'
+    p.lang = pl || /oblicz/i.test(question) ? 'pl' : 'en'
     p.local = false
     p.webSearch = true
     p.retries = 2
@@ -133,7 +135,11 @@ async function main() {
     const live = a.metrics?.filter((x) => x.model === id && x.tokens > 0).length || 0
     const result = a.headline
     const numeric = (v, u) =>
-      [...result.matchAll(/(-?\d+(?:[.,]\d+)?)\s*(mm\/min|m\/min|mm|rpm|min|%|W|kg|m)(?![a-z/])/g)].some(
+      [
+        ...result
+          .replaceAll('obr/min', 'rpm')
+          .matchAll(/(-?\d+(?:[.,]\d+)?)\s*(mm\/min|m\/min|mm|rpm|min|%|W|kg|m)(?![a-z/])/g),
+      ].some(
         (m) =>
           m[2] === u &&
           Math.abs(Number(m[1].replace(',', '.')) - v) <=
@@ -141,6 +147,7 @@ async function main() {
       )
     const ok = !!(
       live &&
+      (!pl || !/roughing|finishing|one pass|out of range|please|cannot/i.test(result)) &&
       numeric(expected, unit) &&
       (rpm
         ? numeric(rpm, 'rpm') &&
@@ -159,6 +166,7 @@ async function main() {
       file,
       JSON.stringify({
         n: i + 1,
+        model: id,
         question,
         expected,
         unit,

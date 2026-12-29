@@ -57,7 +57,7 @@ function run(s, d, base, prev, demo) {
   const diameter = raw.match(
     /(?:\bfi|ø|⌀|średnic\w*|diameter|durchmesser|\bd\s*=)\s*[:=]?\s*(-?\d+(?:\.\d+)?)\s*([a-z"]*)/,
   )
-  const length = raw.match(/(?:\bl\s*=|length|długość|länge)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*mm\b/)
+  const length = raw.match(/(?:\bl\s*=|length|długo(?:ść|ści|ścią)|länge)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*mm\b/)
   const L = Number(length?.[1])
   const material = cards.find((c) => (' ' + n + ' ').includes(' ' + norm(c.material) + ' '))?.material
   const op = /zgrub|zdzier|rough|schrupp/.test(n)
@@ -181,6 +181,22 @@ function run(s, d, base, prev, demo) {
       )
     if (!D && /rpm|obrot|drehzahl|czas|time|dauer/.test(n))
       lines.push(tr('Podaj średnicę w mm.', 'What diameter in mm?', 'Durchmesser in mm?'))
+    if (base.language === 'pl') {
+      for (const [i, row] of rows.entries()) {
+        const prefix = row.material + ' '
+        lines[i] =
+          prefix +
+          '· ' +
+          lines[i]
+            .slice(prefix.length)
+            .replace(/^zgrubne/, 'toczenie zgrubne')
+            .replace(/^wykańczanie/, 'toczenie wykańczające')
+            .replace(/(\d)\.(?=\d)/g, '$1,')
+            .replace('mm/rev', 'mm/obr')
+            .replace(' rpm', ' obr/min')
+            .replace(/TUB(\d+) (\d[^·]+)$/, 'TUB $1 · zakres $2 obr/min')
+      }
+    }
     return answer(lines.join('\n\n'))
   }
   if (

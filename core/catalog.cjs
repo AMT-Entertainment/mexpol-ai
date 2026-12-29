@@ -3,7 +3,7 @@ const models = ['TUS 325', 'TUB 400', 'TUB 600']
 // Values in model order, taken from the respective Mexpol technical tables.
 const fields = [
   [
-    /centre height|center height|spitzenhohe|wysokosc klow/,
+    /centre height|center height|spitzenhohe|wysokosc\w* klow/,
     'Centre height',
     'Spitzenhöhe',
     'Wysokość kłów',
@@ -83,7 +83,7 @@ const fields = [
     120,
   ],
   [
-    /cross.slide travel|travel.*cross.slide|querschlittenweg|planschlittenverfahrweg|przesuw poprzeczny/,
+    /cross.slide travel|travel.*cross.slide|querschlittenweg|planschlittenverfahrweg|przesuw\w* poprzeczn\w*/,
     'Cross slide travel',
     'Querschlittenweg',
     'Przesuw poprzeczny',
@@ -93,7 +93,7 @@ const fields = [
     315,
   ],
   [
-    /top.slide travel|compound slide travel|oberschlitten|przesuw sanek/,
+    /top.slide travel|compound slide travel|oberschlitten|przesuw\w* sanek/,
     'Top slide travel',
     'Oberschlittenweg',
     'Przesuw sanek',
@@ -154,7 +154,7 @@ const fields = [
   ],
 
   [
-    /^(?!.*(?:bore|bed swing|quill|pinolen|tulei|over|uber|nad |tool|werkzeug)).*(?:diameter|durchmesser|srednica)/,
+    /^(?!.*(?:przelot|bore|bed swing|quill|pinolen|tulei|over|uber|nad |tool|werkzeug)).*(?:diameter|durchmesser|srednica)/,
     'Diameter',
     'Durchmesser',
     'Średnica',
