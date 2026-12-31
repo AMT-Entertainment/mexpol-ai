@@ -14,6 +14,8 @@ env:
   DMG_SHA: ${{ inputs.dmg_sha }}
 jobs:
   package:
+    permissions:
+      contents: write
     if: github.ref == 'refs/heads/main' && inputs.sha == github.sha
     name: ${{ matrix.label }}
     strategy:
@@ -37,24 +39,33 @@ jobs:
       - run: npm run build
       - name: Create installer
         run: npx --no-install electron-builder ${{ matrix.target }} --publish never
-      - uses: actions/upload-artifact@v6
-        with:
-          name: Mexpol-AI-${{ matrix.label }}
-          path: |
-            dist/*.exe
-            dist/*.AppImage
-            dist/*.deb
-          if-no-files-found: error
-          compression-level: 0
+      - name: Upload installers directly to the release draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          target=$(gh release view "$tag" --json isDraft,targetCommitish --jq 'select(.isDraft) | .targetCommitish')
+          [[ "$target" == "$REVISION" ]]
+          cd dist
+          extensions=(AppImage deb)
+          if [[ "$RUNNER_OS" == Windows ]]; then extensions=(exe); fi
+          for ext in "${extensions[@]}"; do
+            files=( *."$ext" )
+            [[ ${#files[@]} == 1 && -s "${files[0]}" && "${files[0]}" == *"$VERSION"* ]]
+            file="${files[0]}"
+            name="${file// /.}"
+            if [[ "$file" != "$name" ]]; then mv -- "$file" "$name"; fi
+            gh release upload "$tag" "$name" --clobber
+          done
   publish:
     needs: package
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v5
-        with:
-          merge-multiple: true
       - name: Check draft, verify installers and publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -64,16 +75,12 @@ jobs:
           tag="v$VERSION"
           draft=$(gh release view "$tag" --json isDraft,targetCommitish)
           jq -e --arg sha "$REVISION" '.isDraft and .targetCommitish == $sha' <<< "$draft"
-          gh release download "$tag" --pattern '*.dmg'
+          gh release download "$tag"
           for ext in dmg exe AppImage deb; do
             files=( *."$ext" )
             [[ ${#files[@]} == 1 && -s "${files[0]}" && "${files[0]}" == *"$VERSION"* ]]
           done
           [[ "$(sha256sum *.dmg | cut -d' ' -f1)" == "$DMG_SHA" ]]
-          # GitHub replaces spaces with dots on upload. Hash the final filenames.
-          for file in *.exe *.AppImage *.deb; do
-            if [[ "$file" == *" "* ]]; then mv -- "$file" "${file// /.}"; fi
-          done
           sha256sum *.dmg *.exe *.deb *.AppImage > SHA256SUMS.txt
-          gh release upload "$tag" *.exe *.AppImage *.deb SHA256SUMS.txt --clobber
+          gh release upload "$tag" SHA256SUMS.txt --clobber
           gh release edit "$tag" --draft=false --latest
