@@ -1,0 +1,67 @@
+{
+  "TUS 325": {
+    "name": "TUS 325 • karta techniczna",
+    "chunks": [
+      {
+        "page": 1,
+        "text": "WYPOSAŻENIE STANDARDOWE (NORMALZUBEHÖR)\nUkład chłodzenia (instalacja chłodziwa)\nSzybkowymienny imak nożowy\nLampa maszynowa (oświetlenie stanowiska roboczego)\nWYPOSAŻENIE OPCJONALNE (SONDERZUBEHÖR)\nPodtrzymka stała\nPodtrzymka ruchoma\nUrządzenie do toczenia stożków\nCyfrowy odczyt położenia (LIN)"
+      },
+      {
+        "page": 2,
+        "text": "Szerokość łoża mm 200\nRozstaw kłów mm 500; 750; 1000\nWRZECIONO (SPINDEL)\nKońcówka wrzeciona — DIN 55027 Nr 5\nPrzelot wrzeciona mm 32\nStożek wrzeciona — Morse Nr 5\nWRZECIENNIK (SPINDELSTOCK)\nKONIK (REITSTOCK)\nŚrednica tulei (pinoli) mm 40\nStożek wewnętrzny tulei — Morse Nr 3\nWysuw tulei mm 100\nMASA (GEWICHT)\nDla długości toczenia 1000 mm kg 770"
+      }
+    ]
+  },
+  "TUB 600": {
+    "name": "C11MCS • instrukcja obsługi",
+    "chunks": [
+      {
+        "page": 13,
+        "text": "Spitzenhöhe über Bettführungen  mm 300\nBettführungsbreite  mm 400\nSchallpegel DIN 45635 Teil 1  dB(A)  85\nBrücke abmontiert  mm 800\nNutzbare Länge ohne Brücke, vor der Stirnfläche des 4 -Backen Futters  mm 240\nDurchmesser  der zylindrischen  Spindelbohrung   mm 80\nLeistung Hauptmotor  kW 11 / 15\nLeistung Eilgangsmotor  kW 0.55\nLeistung Motor der Kühlpumpe  kW 0.09"
+      },
+      {
+        "page": 14,
+        "text": "Vorschübanzahl  Nummer  120\nPlanschlittenweg  mm 315\nMax. Oberschlittenweg  mm 130\nREITSTOCK\nPinolendurchmesser  mm 90\nAufnahme  Мorse   5\nPinolenhub  mm 230\nPlanverstellung  mm ±10"
+      }
+    ]
+  },
+  "TUB 660": {
+    "name": "TUB 660 • archiwalna specyfikacja",
+    "chunks": [
+      {
+        "text": "Silnik główny 15 kW (opcja 18,5 kW przy 264–1585 obr./min); silnik szybkiego przesuwu 0,55 kW (2750 obr/min) przy skrzynce suportowej; pompka chłodziwa 0,09 kW; zasilanie 3×230/400 V, 50 Hz (sterowanie 24 V AC).\nŚruba pociągowa Ø50 mm, skok 12 mm (wykonanie metryczne) lub 1/2\" (12,7 mm).\nPodtrzymki: ruchoma Ø20–200 mm, stała I Ø20–200 mm, stała II Ø180–430 mm.\nSzybki przesuw: wzdłużny 3800 mm/min (3,8 m/min), poprzeczny 1900 mm/min (1,9 m/min).\nImak 4-pozycyjny, maks. przekrój trzonka noża 32 × 32 mm (baza do osi wrzeciona 32 mm).\nKonik: przesuw poprzeczny ±10 mm.\nLiniał do stożków: dł. 450 mm, kąt ±10°.",
+        "section": "Opis"
+      },
+      {
+        "text": "wysokość kłów: 330 mm\nmax średnica nad łożem: 660 mm\nmax średnica nad suportem: 420 mm\nmax średnica w wybraniu mostka: 850 mm\nszerokość łoża: 560 mm\nprzelot wrzeciona: 103 mm\nstożek wrzeciona: Metryczny 120 (red. M120 / Morse 6)\nliczba posuwów: 160\nprzesuw poprzeczny: 410 mm\nprzesuw sanek górnych: 150 mm\nśrednica tulei: 105 mm\nstożek tulei: Morse 6\nwysuw tulei: 225 mm\nszerokość maszyny: 1650 mm\nwysokość maszyny: 1500 mm",
+        "section": "Dane techniczne"
+      }
+    ]
+  },
+  "TUB 760": {
+    "name": "TUB 760 • archiwalna specyfikacja",
+    "chunks": [
+      {
+        "text": "Moc wg karty: warianty 18,5 / 22 kW; min. obroty pełnej mocy 30 obr/min; maks. moment 195 / 240 daN·m.\nPodtrzymki: ruchoma Ø20–200 mm, stała I Ø20–200 mm, stała II Ø180–430 mm, stała III Ø200–520 mm.\nUżyteczna długość po wyjęciu mostka przed czołem uchwytu 4-szczęk.: 190 mm.\nSzybki przesuw: wzdłużny 3800 mm/min, poprzeczny 1900 mm/min.\nImak 4-pozycyjny, maks. przekrój trzonka noża 32 × 32 mm (wysokość od bazy imaka do osi wrzeciona 32 mm).\nKonik: przesuw poprzeczny ±10 mm.\nLiniał do stożków (opcja): maks. 450 mm, kąt ±10°.",
+        "section": "Opis"
+      },
+      {
+        "text": "wysokość kłów: 380 mm\nmax średnica nad łożem: 760 mm\nmax średnica nad suportem: 520 mm\nmax średnica w wybraniu mostka: 950 mm\nszerokość łoża: 560 mm\nprzelot wrzeciona: 132 mm\nstożek wrzeciona: Metryczny 140 (tuleja redukcyjna M140 / Morse 6)\nliczba posuwów: 160\nprzesuw poprzeczny: 410 mm\nprzesuw sanek górnych: 150 mm\nśrednica tulei: 105 mm\nstożek tulei: Morse 6\nwysuw tulei: 225 mm\nKońcówka wrzeciona: Size 11",
+        "section": "Dane techniczne"
+      }
+    ]
+  },
+  "TUB 860": {
+    "name": "TUB 860 • archiwalna specyfikacja",
+    "chunks": [
+      {
+        "text": "Silnik główny 18,5 kW (opcja 22 kW); min. obroty pełnej mocy 30 obr/min; maks. moment 195 daN·m (240 daN·m w wersji wzmocnionej).\nSilnik szybkiego przesuwu 0,55 kW, pompka chłodziwa 0,09 kW.\nŚruba pociągowa Ø50 mm, skok 12 mm (wersja metryczna) lub 12,7 mm.\nPodtrzymki: ruchoma Ø50–250 mm, stała IV Ø50–250 mm, stała V Ø220–450 mm, stała VI Ø420–620 mm.\nUżyteczna długość po wyjęciu mostka przed czołem uchwytu 4-szczęk.: 190 mm.\nSzybki przesuw: wzdłużny 3800 mm/min, poprzeczny 1900 mm/min.\nImak 4-pozycyjny, maks. przekrój trzonka noża 32 × 32 mm (wysokość bazy do osi wrzeciona 32 mm).\nKonik: przesuw poprzeczny ±10 mm.\nLiniał do stożków (opcja): maks. 450 mm, kąt ±10°.",
+        "section": "Opis"
+      },
+      {
+        "text": "wysokość kłów: 430 mm\nmax średnica nad łożem: 860 mm\nmax średnica nad suportem: 620 mm\nmax średnica w wybraniu mostka: 1050 mm\nszerokość łoża: 560 mm\nprzelot wrzeciona: 132 mm\nstożek wrzeciona: Metryczny 140 (tuleja redukcyjna M140 / Morse 6)\nliczba posuwów: 160\nprzesuw poprzeczny: 432 mm\nprzesuw sanek górnych: 150 mm\nśrednica tulei: 105 mm\nstożek tulei: Morse 6\nwysuw tulei: 225 mm",
+        "section": "Dane techniczne"
+      }
+    ]
+  }
+}

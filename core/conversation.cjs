@@ -255,6 +255,10 @@ async function converse(s, d) {
     !taskWords.test(n.replace(/wiersz [a-z] kolumn|wiersz i kolumn/g, '')) &&
     !/^(?:javascript|python)\s*:/i.test(q)
   ) {
+    if (selected && /instrukcj|dokumentac|karty technicz|specyfikac|handbuch|datenblatt|manual|document|datasheet/i.test(q)) {
+      const reading = await require('./reader.cjs').run(s, d, key, base, demo)
+      if (reading) return reading
+    }
     const manual = require('./manualFacts.cjs').run(s, d, base, demo, prev)
     if (manual) return manual
     const expert = require('./expert.cjs').run(s, d, base, prev, demo)
@@ -510,6 +514,10 @@ async function converse(s, d) {
         ? 'planFiles'
         : 'planLookup'
   announce(plan)
+  if (selected && !relative && !d.formula && !d.photo && !taskWords.test(n)) {
+    const reading = await require('./reader.cjs').run(s, d, key, base, demo)
+    if (reading) return reading
+  }
   const ctx = understand(s.db, q, d.machine)
   let query = q
   if (previousTechnical && !d.resolved?.machine) {
